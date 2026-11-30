@@ -48,6 +48,9 @@ steps:
 | --- | --- | --- | --- |
 | `version` | yes | the number 1 | Version of the contract format. |
 | `environments` | no | mapping channel → GitHub environment (channels: alpha, beta, rc, latest) | Which GitHub environment the `deliver` job runs in, by release channel (default: production for every tag). With `alpha: staging`, `beta: staging`, `rc: staging`, `latest: production`, a prerelease tag delivers with the secrets and variables of the staging environment and a stable tag with those of production. A channel left out takes the `latest` one. |
+| `image` | no | a container image (verify job), or { verify, deliver } | Runs the job INSIDE this image (GitHub: `container:`, GitLab: `image:`), so any language or toolchain works with nothing installed by the pipeline: JDK, .NET, Ruby, PHP, Elixir, Dart, Swift, C/C++… The image needs a shell and git (or `actions/checkout` falls back to an archive download). `image: maven:3.9-eclipse-temurin-21` is the verify job; `{ verify: …, deliver: … }` sets both. The security and docs jobs stay on the runner. Default: the runner itself. |
+| `env` | no | mapping NAME: value | Variables of the verify and deliver jobs (a step’s own `env` adds to them). Single-line values; secrets as `${{ secrets.NAME }}` on GitHub. |
+| `services` | no | mapping name → { image, env?, ports? } | Service containers next to the verify job (a database, a queue, a mock server…), reachable by their name. Up to 5. |
 | `runtimes` | no | list of 1 to 6 runtime versions, like [22, 24] | The versions of the language runtime the verify job runs on (one job per version). Default: the model’s own matrix. Set it to what your dependencies really support, for example the versions of the `engines` field. |
 | `dependencies` | no | mapping { branch: <name> } | An intermediary branch for dependency updates (Dependabot). Its pull requests go to that branch instead of the default one, where the verify job is ADVISORY (a failure does not block them), so an update is never stuck on its own incompatibility. A pull request from that branch to the default branch then runs the whole blocking pipeline, repair-by-`fix` included: and is where an incompatibility is corrected before it can reach production. `corral work deps` keeps the branch and that pull request in order. |
 | `steps` | yes | mapping step name → how to run it | One entry per step; a step you leave out is simply not run. |
@@ -71,7 +74,7 @@ A step is one of **run | script | use | skip**, plus optional keys:
 | `env` | mapping NAME: value | Environment of the step; NAME in capitals, single-line text values. |
 | `fix` | text | The command that repairs what this step reports (a formatter, `eslint --fix`, a code generator). Only with run or script, only on verify steps. By default the check runs first; if it fails, the fix runs, then the check runs AGAIN, the step passes only if that second check passes, and it warns that the repair exists in the runner only (apply it in your branch: `corral code fix`). |
 | `fix-first` | true \| false | Run the fix BEFORE the check (then the check is the proof). For deterministic repairs where the result, not the failure, is what matters. |
-| `blocking` | true \| false | A failing step stops the pipeline (default true; false for audit, sbom). |
+| `blocking` | true \| false | A failing step stops the pipeline (default true; false for audit, sbom, pentest). |
 
 ### The steps
 
@@ -96,6 +99,7 @@ They run in this order. Standard steps are proposed by `corral ci init`; **optio
 | `codeql` | security | optional | deep static analysis (data flow) | yes | `codeql` |
 | `deps` | security | optional | what a pull request changes in the dependencies (known vulnerabilities, licences) | yes | `dependency-review` |
 | `vulns` | security | optional | vulnerabilities, secrets and misconfigurations found in the files | yes | `trivy` |
+| `pentest` | security | optional | AI penetration test (Strix, opt-in: needs Docker and an LLM key, costs tokens) | no | `strix` |
 | `deliver` | deliver | optional | publish the package (replaces the model’s default publication) | yes | `cloudflare-pages`, `cloudflare-workers`, `docker-push-ghcr`, `expo-eas-build`, `expo-eas-update`, `expo-web`, `npm-publish-private`, `publish-github-packages`, `supabase-deploy` |
 | `docs` | docs | optional | build the documentation site (published to GitHub Pages after the delivery of a tag) | yes | `docs-site` |
 
@@ -105,13 +109,13 @@ They run in this order. Standard steps are proposed by `corral ci init`; **optio
 ### Rules
 
 - A step name must be one of the steps above; any other key is refused. `access`, `workflows`, `db`, `codegen`, `codeql`, `deps`, `vulns`, `deliver` and `docs` are optional: they are never proposed, and exist only when declared (corral ci add <name>).
-- `deliver` replaces the model’s publication (npm publish --provenance --access public): use it for a private package, another registry or a deployment. It is generated for GitHub (and Gitea / Forgejo) workflows.
+- `deliver` replaces the model’s publication (npm publish --provenance --access public): use it for a private package, another registry or a deployment. It is generated for GitHub (and Gitea / Forgejo) workflows. `deliver: { skip: "not published (documentation site)" }` declares that the project is not published to any registry (npm, PyPI, crates…): the job publishes nothing, the release does not look for the package on a registry, and the tag and the GitHub release are the delivery.
 - Untrusted GitHub expressions (event data, branch name, actor, inputs) are refused in run and args: pass them through env.
 - The commands are written into .github/workflows/release.yml (or .gitlab-ci.yml); after editing, run corral ci sync, otherwise the pipeline’s integrity check and `corral release doctor` report the difference.
 
 ## The sub-workflow registry
 
-Corral ships 21 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<name>/action.yml` (GitHub, Gitea, Forgejo) or `ci/lib/<name>/gitlab.yml` (GitLab) with a header `# corral-ci-lib <name> v<version> sha256:…`:
+Corral ships 22 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<name>/action.yml` (GitHub, Gitea, Forgejo) or `ci/lib/<name>/gitlab.yml` (GitLab) with a header `# corral-ci-lib <name> v<version> sha256:…`:
 
 - a copy **without** the header is your own sub-workflow and is never touched;
 - a copy **with** the header and an unchanged body is refreshed by `corral ci update` when the registry moves on;
@@ -137,6 +141,7 @@ Corral ships 21 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<n
 | `sbom` | `sbom` | github, gitlab | Software bill of materials (Syft) |
 | `secrets` | `secrets` | github, gitlab | Secret scan (detect-secrets) |
 | `semgrep` | `sast` | github, gitlab | Static analysis (Semgrep) |
+| `strix` | `pentest` | github | AI penetration test (Strix) |
 | `supabase-db` | `db` | github | Supabase database (migrations, lint, pgTAP, types) |
 | `supabase-deploy` | `deliver` | github | Supabase deployment (migrations and Edge Functions) |
 | `trivy` | `vulns` | github, gitlab | Vulnerabilities, secrets and misconfigurations (Trivy) |
@@ -575,7 +580,7 @@ Lets `npm ci` fetch the private repositories your package.json depends on (git+h
 | --- | --- |
 | Default step | `access` |
 | Forges | github |
-| Version | v1 |
+| Version | v2 |
 | Needs | a secret holding the token (corral vault publish github), declared with `with: token` |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
@@ -608,7 +613,7 @@ Publishes the package as a PRIVATE (restricted) package on npmjs, without proven
 | --- | --- |
 | Default step | `deliver` |
 | Forges | github |
-| Version | v1 |
+| Version | v2 |
 | Needs | npm >= 11.5.1 for trusted publishing (the model installs it), the registry token as a secret when not using trusted publishing |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
@@ -637,13 +642,13 @@ steps:
 
 ### `publish-github-packages`, Private npm publication (GitHub Packages)
 
-Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) with the workflow token: no secret to create, access follows the repository. The package scope must be the owner of the repository. Same safeguards as npm-publish-private. Consumers need a token with read:packages and a `@owner:registry=https://npm.pkg.github.com` line in their .npmrc.
+Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) with the workflow token: no secret to create, access follows the repository. The package scope must be the owner of the repository. Same safeguards as npm-publish-private. Consumers need a token with read:packages and a `@owner:registry=https://npm.pkg.github.com` line in their .npmrc. With workspaces: true, publishes each workspace package of a monorepo.
 
 | Property | Value |
 | --- | --- |
 | Default step | `deliver` |
 | Forges | github |
-| Version | v1 |
+| Version | v3 |
 | Needs | nothing to store: the delivery job is given `packages: write` because of this sub-workflow |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
@@ -655,6 +660,7 @@ Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) w
 | `registry` | `https://npm.pkg.github.com/` | registry URL |
 | `token` | `${{ github.token }}` | token with packages: write (default: the workflow token) |
 | `tag` | - | dist-tag (default: the channel of the tag) |
+| `workspaces` | `false` | true = a monorepo: every non-private workspace package is published, dependencies first (default: false, the root package) |
 | `forbid` | `(^\|/)\.env($\|\.)\|\.(pem\|key\|p12\|pfx)$\|(^\|/)supabase/(\.temp\|\.branches)/\|(^\|/)\.git/\|(^\|/)node_modules/` | regular expression of paths that must never be published (default: .env files, keys, supabase/.temp, .git, node_modules) |
 
 Example:
@@ -701,13 +707,13 @@ steps:
 
 ### `secrets`, Secret scan (detect-secrets)
 
-Fails when something that looks like a credential is committed (keys, tokens, passwords). Prints the file, the line and the kind, never the value. Mark a false positive with a `pragma: allowlist secret` comment on its line.
+Fails when something that looks like a credential is committed (keys, tokens, passwords). Prints the file, the line and the kind, never the value. The keyword detector (a variable named password or token) fails the scan in configuration files and is only reported in source code (annotation and job summary) unless `keywords: all`. Settled in three more ways: a `pragma: allowlist secret` comment on the line, the baseline `.secrets.baseline` (`corral ci secrets --baseline`), or the `tolerate` input for folders of test data.
 
 | Property | Value |
 | --- | --- |
 | Default step | `secrets` |
 | Forges | github, gitlab |
-| Version | v1 |
+| Version | v4 |
 | Needs | Python (pipx) on the runner, which ubuntu-latest has |
 | Third-party actions (pinned by SHA) | none |
 | Container images | `python:3.12` |
@@ -715,7 +721,11 @@ Fails when something that looks like a credential is committed (keys, tokens, pa
 
 | Input (`with:`) | Default | Meaning |
 | --- | --- | --- |
-| `exclude` | `(^\|/)(node_modules\|dist\|build\|coverage\|vendor\|\.git)/\|(^\|/)(package-lock\.json\|pnpm-lock\.yaml\|yarn\.lock\|Cargo\.lock\|poetry\.lock\|go\.sum\|i18n\.lock\.json\|skills-lock\.json\|assets\.index\.json)$\|^documentation/i18n/` | regular expression of paths to skip (default: dependencies, build output and lock files) |
+| `exclude` | - | extended regular expression of more paths to skip (added to the built-in list: dependencies, build output, lock files, the baseline) |
+| `tolerate` | - | extended regular expression of paths where the keyword detector is off (test data); provider keys and high-entropy strings are still reported there |
+| `keywords` | `report` | what the keyword detector does: report (default: fails in configuration files, only reported in source code), all (fails everywhere), config (not looked for in source code), or off; provider keys, private keys and high-entropy strings fail the scan everywhere |
+| `baseline` | `.secrets.baseline` | baseline file of accepted false positives (default: .secrets.baseline); an entry audited as real fails the scan |
+| `mode` | `block` | block (default) or warn |
 
 Example:
 
@@ -760,6 +770,44 @@ steps:
     with:
       config: p/ci
       severity: WARNING
+```
+
+### `strix`, AI penetration test (Strix)
+
+Opt-in. Strix (open source, Apache-2.0) runs the application in a Docker sandbox and attacks it with an AI agent, keeping only the flaws it proves with a working exploit. Needs a Docker runner and an LLM key (secret LLM_API_KEY, model in STRIX_LLM); it costs LLM tokens. Only scan code and systems you own. Without the key (a fork pull request, say) the step does nothing and says so.
+
+| Property | Value |
+| --- | --- |
+| Default step | `pentest` |
+| Forges | github |
+| Version | v1 |
+| Needs | Docker and Python (pipx) on the runner, which ubuntu-latest has; secrets LLM_API_KEY and STRIX_LLM (environment of the step: corral ci strix on sets them); LLM tokens are billed by your provider |
+| Third-party actions (pinned by SHA) | `actions/upload-artifact@cf430e0` v7.0.2 |
+| Container images | none |
+| Extra token permissions | none |
+
+| Input (`with:`) | Default | Meaning |
+| --- | --- | --- |
+| `mode` | `quick` | quick (default, for pull requests), standard or deep |
+| `scope` | `auto` | auto (default), diff (only what the change touches) or full |
+| `instruction` | - | extra guidance for the agent (what to focus on, what is out of bounds) |
+| `fail-on-findings` | `false` | true or false (default false: findings are reported, the step stays green) |
+| `max-budget` | - | spending cap in dollars (optional) |
+| `version` | - | strix-agent version to install (default: latest) |
+
+Example:
+
+```yaml
+version: 1
+steps:
+  install:
+    run: npm ci
+  pentest:
+    use: ci/lib/strix
+    with:
+      mode: quick
+      scope: diff
+      fail-on-findings: "false"
 ```
 
 ### `supabase-db`, Supabase database (migrations, lint, pgTAP, types)
@@ -1000,6 +1048,26 @@ steps:
     run: npm run typecheck
   test:
     run: npm test
+  secrets:
+    use: ci/lib/secrets
+```
+
+### Any other language (Java, .NET, Ruby, PHP, Elixir, Dart, Swift, C/C++…)
+
+The pipeline has built-in toolchains for Node, Python, Go and Rust; for anything else the contract is the same, and `image:` runs the verify job inside the container image that holds your toolchain, so nothing has to be installed by the pipeline. The commands are yours (`corral ci init` proposes them for Maven, Gradle, .NET, Ruby, PHP, CMake and Make). Publishing is a script of yours (`deliver`), and `registry` in `corral.release.json` lets Corral check the publication afterwards.
+
+```yaml
+version: 1
+image: maven:3.9-eclipse-temurin-21
+steps:
+  install:
+    run: "mvn -B -q dependency:resolve"
+  test:
+    run: mvn -B test
+  build:
+    run: mvn -B -q package -DskipTests
+  sast:
+    use: ci/lib/semgrep
   secrets:
     use: ci/lib/secrets
 ```
