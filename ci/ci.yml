@@ -1,6 +1,7 @@
 # CI contract: how THIS project does each standard step. The workflow (.github/workflows/release.yml) is generated from it:
-# after editing, run `corral ci sync`. One of run | script | use | skip per step. See `corral help ci`.
-version: 1
+# after editing, run `corral ci sync`. One of run | script | use | skip per step; each track runs the steps with its own on top. See `corral help ci`.
+version: 2
+kind: node
 runtimes: [22]
 steps:
   install:
@@ -41,3 +42,9 @@ steps:
       build: npm run build
       output: build
       node-version: "22"
+tracks:
+  main:
+    steps:
+      deliver:
+        run: "npm run ci:deliver -- --tag \"$RELEASE_CHANNEL\""
+        registry: npm
