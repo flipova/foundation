@@ -3,14 +3,34 @@ MIT License
 Copyright (c) 2026 Flipova
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+of this software and associated documentation files (the "Software"), excluding
+the Flipova Brand Assets described below, to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software,
+and to permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+**Flipova Brand Assets Exclusion**
+
+Notwithstanding anything to the contrary in this license, all Flipova logos,
+trademarks, brand names, visual identities, and related brand assets located
+within the `website/` directory of this repository are expressly excluded
+from the scope of this MIT License.
+
+These assets remain the exclusive property of Flipova and are not licensed
+for use under the MIT License. Their inclusion in this repository does not
+grant any rights to use, reproduce, modify, distribute, display, or
+commercially exploit them.
+
+Any use of these assets requires prior written authorization from Flipova,
+unless otherwise permitted by applicable law.
+
+This exclusion applies solely to the aforementioned brand assets and does
+not affect the MIT licensing of the software source code or other materials
+within the repository.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
