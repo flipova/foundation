@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:8b1af872b6e73c57 sha256:0ea8109831d04493
+# corral-pipeline v4 kind:node ci:48a45dcadaf01c94 sha256:0ea8109831d04493
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
