@@ -54,6 +54,7 @@ steps:
 | `runtimes` | no | list of 1 to 6 runtime versions, like [22, 24] | The versions of the language runtime the verify job runs on (one job per version). Default: the model’s own matrix. Set it to what your dependencies really support, for example the versions of the `engines` field. |
 | `dependencies` | no | mapping { branch: <name> } | An intermediary branch for dependency updates (Dependabot). Its pull requests go to that branch instead of the default one, where the verify job is ADVISORY (a failure does not block them), so an update is never stuck on its own incompatibility. A pull request from that branch to the default branch then runs the whole blocking pipeline, repair-by-`fix` included: and is where an incompatibility is corrected before it can reach production. `corral work deps` keeps the branch and that pull request in order. |
 | `steps` | yes | mapping step name → how to run it | One entry per step; a step you leave out is simply not run. |
+| `tracks` | no | mapping name → { steps: … } (2 to 6 tracks) | Parallel tracks: the same pipeline run several times side by side, one job per track (docker and static site, say). A track lists only the steps that differ from the top-level `steps`; the others are inherited. The verify and deliver jobs become a matrix over the tracks; the security and docs steps run once. Without `tracks`, the pipeline is the plain one. |
 
 ### A step
 
@@ -92,6 +93,7 @@ They run in this order. Standard steps are proposed by `corral ci init`; **optio
 | `test` | verify | standard | run the tests | yes | - |
 | `db` | verify | optional | check the database (migrations, lint, tests) | yes | `supabase-db` |
 | `build` | verify | standard | build | yes | `docker-build` |
+| `protect` | verify | optional | protect the built code (obfuscation, no source maps), then prove it still works | yes | `protect-js` |
 | `audit` | verify | standard | audit the dependencies | no | - |
 | `sast` | security | standard | static analysis | yes | `semgrep` |
 | `secrets` | security | standard | secret scan | yes | `secrets` |
@@ -115,7 +117,7 @@ They run in this order. Standard steps are proposed by `corral ci init`; **optio
 
 ## The sub-workflow registry
 
-Corral ships 22 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<name>/action.yml` (GitHub, Gitea, Forgejo) or `ci/lib/<name>/gitlab.yml` (GitLab) with a header `# corral-ci-lib <name> v<version> sha256:…`:
+Corral ships 23 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<name>/action.yml` (GitHub, Gitea, Forgejo) or `ci/lib/<name>/gitlab.yml` (GitLab) with a header `# corral-ci-lib <name> v<version> sha256:…`:
 
 - a copy **without** the header is your own sub-workflow and is never touched;
 - a copy **with** the header and an unchanged body is refreshed by `corral ci update` when the registry moves on;
@@ -137,6 +139,7 @@ Corral ships 22 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<n
 | `expo-web` | `deliver` | github | Expo web export and EAS Hosting deployment |
 | `git-auth` | `access` | github | Read access to private git dependencies |
 | `npm-publish-private` | `deliver` | github | Private npm publication (npmjs) |
+| `protect-js` | `protect` | github | Code protection (JavaScript obfuscation) |
 | `publish-github-packages` | `deliver` | github | Private npm publication (GitHub Packages) |
 | `sbom` | `sbom` | github, gitlab | Software bill of materials (Syft) |
 | `secrets` | `secrets` | github, gitlab | Secret scan (detect-secrets) |
@@ -186,7 +189,7 @@ Deploys a directory of static files to Cloudflare Pages (wrangler pages deploy).
 | Default step | `deliver` |
 | Forges | github |
 | Version | v1 |
-| Needs | A Cloudflare API token that can edit Pages (secret), the account identifier (variable), an existing Pages project, and the site already built |
+| Needs | A Cloudflare API token that can edit Pages (secret), the account identifier (variable) and an existing Pages project. It publishes a built directory: when the pipeline's deliver job does not build already, the install and build steps of ci/ci.yml run first |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
 | Extra token permissions | none |
@@ -613,7 +616,7 @@ Publishes the package as a PRIVATE (restricted) package on npmjs, without proven
 | --- | --- |
 | Default step | `deliver` |
 | Forges | github |
-| Version | v2 |
+| Version | v3 |
 | Needs | npm >= 11.5.1 for trusted publishing (the model installs it), the registry token as a secret when not using trusted publishing |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
@@ -640,6 +643,45 @@ steps:
       token: "${{ secrets.NPM_TOKEN }}"
 ```
 
+### `protect-js`, Code protection (JavaScript obfuscation)
+
+Makes the built JavaScript hard to read for people and AI tools (javascript-obfuscator: renamed identifiers, encoded strings, flattened control flow), removes the source maps, can ask AI crawlers not to read a site, then runs your own check on the protected build. A deterrent, not a security boundary: code that runs on a user's machine can always be studied; secrets belong on the server.
+
+| Property | Value |
+| --- | --- |
+| Default step | `protect` |
+| Forges | github |
+| Version | v1 |
+| Needs | a build step that writes the JavaScript (the directory input), and ideally a verify command that runs the protected result |
+| Third-party actions (pinned by SHA) | none |
+| Container images | none |
+| Extra token permissions | none |
+
+| Input (`with:`) | Default | Meaning |
+| --- | --- | --- |
+| `directory` | `dist` | built JavaScript, protected in place (default dist) |
+| `level` | `low` | low (default) \| medium \| high |
+| `target` | `browser` | browser (default) \| node |
+| `exclude` | - | regular expression of files to leave as they are |
+| `verify` | - | command proving the protected build works (strongly advised) |
+| `ai-crawlers` | `keep` | block writes a robots.txt for the AI crawlers; keep (default) |
+| `version` | `4.1.1` | javascript-obfuscator version (default 4.1.1) |
+
+Example:
+
+```yaml
+version: 1
+steps:
+  install:
+    run: npm ci
+  protect:
+    use: ci/lib/protect-js
+    with:
+      directory: dist
+      level: medium
+      verify: node dist/index.js --version
+```
+
 ### `publish-github-packages`, Private npm publication (GitHub Packages)
 
 Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) with the workflow token: no secret to create, access follows the repository. The package scope must be the owner of the repository. Same safeguards as npm-publish-private. Consumers need a token with read:packages and a `@owner:registry=https://npm.pkg.github.com` line in their .npmrc. With workspaces: true, publishes each workspace package of a monorepo.
@@ -648,7 +690,7 @@ Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) w
 | --- | --- |
 | Default step | `deliver` |
 | Forges | github |
-| Version | v3 |
+| Version | v4 |
 | Needs | nothing to store: the delivery job is given `packages: write` because of this sub-workflow |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
