@@ -11,6 +11,8 @@ import {
   type PropInfo,
 } from './catalog';
 import { Code } from './highlight';
+import { Controls, initialValues, jsx } from './playground';
+import { Workbench } from './workbench';
 
 const variants = [...new Set(Object.values(defaultRegistry.themes).map((t) => t.variant))];
 const hashName = () => decodeURIComponent(location.hash.replace(/^#\/?/, ''));
@@ -25,18 +27,18 @@ interface Settings {
 /** What a hidden probe page says about the providers: the showroom itself never loads a provider. */
 function useCoverage(name: string) {
   const [data, setData] = useState<{
+    name: string;
     marks: Record<string, string>;
     counts: Record<string, { native: number; fallback: number }>;
   } | null>(null);
   useEffect(() => {
-    setData(null);
     const on = (e: MessageEvent) => {
       if (e.data?.source === 'showroom' && e.data.type === 'coverage' && e.data.name === name) setData(e.data);
     };
     addEventListener('message', on);
     return () => removeEventListener('message', on);
   }, [name]);
-  return data;
+  return data?.name === name ? data : null;
 }
 
 function Probe({ name }: { name: string }) {
@@ -104,18 +106,19 @@ export function App() {
       </aside>
       <main className="main">
         <header className="bar">
-          <label>
-            Provider
-            <select
-              value={settings.provider}
-              onChange={(e) => setSettings({ ...settings, provider: e.target.value as ProviderName })}
-            >
-              {PROVIDERS.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
-          </label>
-          <label>
+          <div className="seg" role="radiogroup" aria-label="Provider">
+            {PROVIDERS.map((p) => (
+              <button
+                key={p}
+                role="radio"
+                aria-checked={settings.provider === p}
+                onClick={() => setSettings({ ...settings, provider: p })}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+          <label className="field">
             Theme
             <select value={settings.variant} onChange={(e) => setSettings({ ...settings, variant: e.target.value })}>
               {variants.map((v) => (
@@ -127,8 +130,9 @@ export function App() {
             className="toggle"
             onClick={() => setSettings({ ...settings, mode: settings.mode === 'light' ? 'dark' : 'light' })}
             aria-pressed={settings.mode === 'dark'}
+            title="Switch between the light and the dark mode"
           >
-            {settings.mode === 'light' ? 'Light' : 'Dark'}
+            {settings.mode === 'light' ? 'Light mode' : 'Dark mode'}
           </button>
         </header>
         {current ? <Page key={current.name} info={current} settings={settings} /> : <Home settings={settings} />}
@@ -155,41 +159,53 @@ function Home({ settings }: { settings: Settings }) {
           to flipova.
         </p>
       )}
-      <div className="cards">
-        {components.map((c) => (
-          <a key={c.name} className="tile" href={`#/${c.name}`}>
-            <b>{c.name}</b>
-            <span>{c.category}</span>
-          </a>
-        ))}
-      </div>
+      {categories.map((cat) => (
+        <div key={cat} className="family">
+          <h2>{cat}</h2>
+          <div className="cards">
+            {components
+              .filter((c) => c.category === cat)
+              .map((c) => (
+                <a key={c.name} className="tile" href={`#/${c.name}`}>
+                  <b>{c.name}</b>
+                  <span>{c.props.length} props</span>
+                </a>
+              ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
 
-/** The component, rendered in a page of its own (see preview.tsx), sized to what it shows. */
-function Frame({ info, view, settings }: { info: ComponentInfo; view: 'example' | 'playground'; settings: Settings }) {
-  const [height, setHeight] = useState(180);
-  const ref = React.useRef<HTMLIFrameElement>(null);
-  useEffect(() => {
-    const on = (e: MessageEvent) => {
-      if (e.source === ref.current?.contentWindow && e.data?.source === 'showroom' && e.data.type === 'height')
-        setHeight(Math.max(120, e.data.height));
-    };
-    addEventListener('message', on);
-    return () => removeEventListener('message', on);
-  }, []);
-  const src = `${base}?preview=${info.name}&view=${view}&provider=${settings.provider}&mode=${settings.mode}&variant=${encodeURIComponent(settings.variant)}`;
+function CopyImport({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
   return (
-    <iframe ref={ref} className="frame" title={`${info.name}, ${settings.provider}`} src={src} style={{ height }} />
+    <div className="import">
+      <code>{text}</code>
+      <button
+        onClick={() => {
+          void navigator.clipboard?.writeText(text).then(() => {
+            setDone(true);
+            setTimeout(() => setDone(false), 1200);
+          });
+        }}
+      >
+        {done ? 'Copied' : 'Copy'}
+      </button>
+    </div>
   );
 }
 
 function Page({ info, settings }: { info: ComponentInfo; settings: Settings }) {
   const ex = exampleOf(info.name);
   const [tab, setTab] = useState<'example' | 'playground'>('example');
+  const [full, setFull] = useState(false);
   const playable = canPlay(info, ex?.playground ?? {});
+  const view = tab === 'playground' && playable ? 'playground' : 'example';
+  const [values, setValues] = useState(() => initialValues(info, ex?.playground ?? {}));
   const cov = useCoverage(info.name);
+  const controls = view === 'playground' ? <Controls info={info} values={values} onChange={setValues} /> : null;
   return (
     <section className="page">
       <Probe name={info.name} />
@@ -198,9 +214,34 @@ function Page({ info, settings }: { info: ComponentInfo; settings: Settings }) {
       <p className="lead">
         {info.doc || `The ${info.name} of the contract (${info.interface}), rendered by the provider chosen above.`}
       </p>
-      <pre className="code import">
-        <code>{`import { ${info.name} } from '@flipova/foundation/ui';`}</code>
-      </pre>
+
+      <Workbench
+        info={info}
+        view={view}
+        settings={settings}
+        values={values}
+        full={full}
+        setFull={setFull}
+        side={controls}
+        tabs={
+          <div className="wb-seg" role="tablist" aria-label="View">
+            <button role="tab" aria-selected={tab === 'example'} onClick={() => setTab('example')}>
+              Example
+            </button>
+            {playable && (
+              <button role="tab" aria-selected={tab === 'playground'} onClick={() => setTab('playground')}>
+                Playground
+              </button>
+            )}
+          </div>
+        }
+      />
+      {!full && controls}
+      {view === 'playground' && <Code code={jsx(info.name, values)} />}
+      {tab === 'example' && <Source title="Example" file={`showroom/examples/${info.name}.example.tsx`} open />}
+
+      <h2>Use it</h2>
+      <CopyImport text={`import { ${info.name} } from '@flipova/foundation/ui';`} />
       <ul className="coverage" aria-label="Implementation per provider">
         {PROVIDERS.map((p) => (
           <li key={p} className={`m-${cov?.marks[p] ?? 'wait'}`}>
@@ -209,24 +250,6 @@ function Page({ info, settings }: { info: ComponentInfo; settings: Settings }) {
           </li>
         ))}
       </ul>
-
-      <div className="tabs" role="tablist">
-        <button role="tab" aria-selected={tab === 'example'} onClick={() => setTab('example')}>
-          Example
-        </button>
-        {playable && (
-          <button role="tab" aria-selected={tab === 'playground'} onClick={() => setTab('playground')}>
-            Playground
-          </button>
-        )}
-      </div>
-      <Frame
-        key={`${tab}-${settings.provider}`}
-        info={info}
-        view={tab === 'playground' && playable ? 'playground' : 'example'}
-        settings={settings}
-      />
-      {tab === 'example' && <Source title="Example" file={`showroom/examples/${info.name}.example.tsx`} open />}
 
       <h2>Props</h2>
       <PropsTable props={info.props} />

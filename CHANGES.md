@@ -25,6 +25,12 @@
     (react-native-web 0.21's `findNodeHandle` throws on the native file).
   - Dead imports and statements removed; the documentation (README, DOCS.md, public documents v1.1) states the supported versions, the
     dependency model and the new troubleshooting entries.
+
+- **Showroom: a bigger, resizable stage, with full screen.** The stage is an iframe of exactly the size of the viewport you
+  choose (drag handles with keyboard support, width and height fields, Phone / Tablet / Laptop presets, swap, reload, open on its
+  own, full screen with Escape), so overlays, media queries and window dimensions are held inside it. The playground controls and
+  the JSX moved from the preview page to the showroom (the preview only renders the props it receives). New layout: dark sidebar,
+  provider segmented control, family-grouped home, copyable import. Three React Compiler lint errors of the showroom are fixed.
 - **The showroom: a living page for all the components.** `npm run showroom:dev` / `showroom:build`. For each of the 57
   components of the contract: the real component rendered with the provider (flipova, gluestack, reusables, paper, tamagui)
   and the theme (light/dark, every variant) you pick, a playground whose controls are generated from its props, an

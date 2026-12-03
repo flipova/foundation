@@ -222,6 +222,12 @@ npm run showroom:build    # builds it into website/static/showroom (the docs bui
 npm run showroom:gen      # rewrites the catalogue from the contract (and the stub of a new example)
 ```
 
+The stage is a resizable viewport: drag its right edge, bottom edge or corner (or focus a handle and use the arrow keys,
+Shift for bigger steps), type a width and a height, take a preset (Phone 390 × 844, Tablet 768 × 1024, Laptop 1280 × 800) or
+swap the two. The component runs in an iframe of exactly that size, so what it draws is held inside it: media queries and
+`useWindowDimensions` see the stage, and a modal, a drawer or a toast covers the stage, never the page. The full screen
+button enlarges the stage to the whole screen (Escape leaves it) and puts the playground controls beside it.
+
 Nothing is copied by hand: `showroom/src/generated/catalog.json` is read from `components/contract/types.ts` (props, types,
 the options of each union) and the page shows the sources and the coverage of the real files and adapters, so they cannot
 drift. Adding a component to the contract fails `npm run showroom:gen:check` (CI) until the catalogue is regenerated, the
