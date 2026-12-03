@@ -254,7 +254,7 @@
     "dom-helpers": "^6.0.1",
     "immer": "^10.1.1",
     "lucide-react": ">=0.400.0",
-    "motion": "^12.40.0",
+    "motion": "^14.14.0",
     "qrcode": "^1.5.4",
     "react": ">=18.0.0",
     "react-aria": "^3.52.1",
