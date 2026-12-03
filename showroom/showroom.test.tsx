@@ -5,6 +5,8 @@ import { UI_NAMES } from '../components/contract';
 import { FlipovaProvider } from '../components/providers';
 import { flipova } from '../components/providers/flipova';
 import catalog from './src/generated/catalog.json';
+import { initialValues, jsx } from './src/playground';
+import type { ComponentInfo } from './src/catalog';
 
 /**
  * The showroom is generated from the contract and its examples are real code: this keeps the two honest. A component
@@ -43,5 +45,19 @@ describe('showroom', () => {
       </FlipovaProvider>,
     );
     expect(container).toBeTruthy();
+  });
+
+  it('starts the playground from the example, then from a sample of each required prop', () => {
+    const info = catalog.components.find((c) => c.name === 'Button') as unknown as ComponentInfo;
+    const v = initialValues(info, { variant: 'outline', onPress: () => undefined });
+    expect(v.variant).toBe('outline');
+    expect(v).not.toHaveProperty('onPress');
+  });
+
+  it('writes the JSX of the current props, leaving out what cannot be pasted', () => {
+    expect(jsx('Button', { children: 'Save', variant: 'outline', disabled: true, onPress: () => undefined })).toBe(
+      '<Button variant="outline" disabled>Save</Button>',
+    );
+    expect(jsx('Box', {})).toBe('<Box />');
   });
 });

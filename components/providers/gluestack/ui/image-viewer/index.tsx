@@ -356,6 +356,9 @@ const SlidableImageGallery = React.memo(function SlidableImageGallery({
       setLocalIndex(currentIndex);
       prevCurrentIndexRef.current = currentIndex;
     }
+    // Keyed on the index the parent asks for, by design: it is compared with prevCurrentIndexRef, and the index the user
+    // swipes to (localIndex) must not send the list back.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex]);
 
   // Handle scroll - track position without updating state

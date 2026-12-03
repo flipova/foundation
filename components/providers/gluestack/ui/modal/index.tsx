@@ -3,7 +3,7 @@
 import React from 'react';
 import { createModal } from '@gluestack-ui/core/modal/creator';
 import { Pressable, View, ScrollView } from 'react-native';
-import Animated, { FadeIn, FadeOut, ZoomIn, ZoomOut, Easing } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, ZoomIn, Easing } from 'react-native-reanimated';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 import { withStyleContext, useStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import { cssInterop } from 'nativewind';

@@ -11,8 +11,8 @@ export function Code({ code }: { code: string }) {
   const out: React.ReactNode[] = [];
   let m: RegExpExecArray | null;
   let i = 0;
-  TOKEN.lastIndex = 0;
-  while ((m = TOKEN.exec(code))) {
+  const token = new RegExp(TOKEN.source, 'g');
+  while ((m = token.exec(code))) {
     const [text, comment, str, word, num, tag] = m;
     const cls = comment
       ? 'tk-c'

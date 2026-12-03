@@ -83,7 +83,7 @@ const CATALOGUE_MAP: Record<string, UiName> = {
 const NOT_COMPONENTS = ['gluestack-ui-provider'];
 
 /**
- * gluestack modules the test environment cannot load even with the animation libraries stubbed (test-support/):
+ * gluestack modules the test environment cannot load even with the animation libraries stubbed (build/stubs/):
  * a wrapper for them could not be verified, so none is declared.
  */
 const GLUESTACK_UNVERIFIABLE: Partial<Record<UiName, string>> = {

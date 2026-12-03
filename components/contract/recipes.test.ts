@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultRegistry, resolveTheme, REQUIRED_ROLES, themeIdFor, withAlpha } from './theme';
+import { defaultRegistry, resolveTheme, REQUIRED_ROLES, themeIdFor } from './theme';
 import {
   alertRecipe,
   avatarRecipe,
@@ -16,6 +16,7 @@ import {
   tabsRecipe,
   textareaRecipe,
   toastRecipe,
+  onColor,
 } from './recipes';
 
 const themes = Object.keys(defaultRegistry.themes).map((id) => resolveTheme(id));
@@ -76,8 +77,24 @@ describe('recipes: the values come from the theme', () => {
     expect(alertRecipe({ variant: 'success' }, t).accent).toBe(t.colors.success);
     expect(alertRecipe({ variant: 'error' }, t).accent).toBe(t.colors.error);
     expect(toastRecipe({ variant: 'warning' }, t).accent).toBe(t.colors.warning);
-    expect(toastRecipe({}, t).accent).toBe(t.colors.border);
-    expect(alertRecipe({ variant: 'info' }, t).container.backgroundColor).toBe(withAlpha(t.colors.info, 0.1));
+    expect(toastRecipe({}, t).accent).toBe(t.colors.primary);
+  });
+  it('alerts and toasts are a solid card of the theme, with one coloured badge: no border, no tint, no side bar', () => {
+    for (const r of [alertRecipe({ variant: 'error' }, t), toastRecipe({ variant: 'error' }, t)]) {
+      expect(r.container).not.toHaveProperty('borderWidth');
+      expect(r.container).not.toHaveProperty('borderLeftWidth');
+      expect(String(r.container.backgroundColor)).toMatch(/^#/);
+      expect(r.icon.backgroundColor).toBe(t.colors.error);
+    }
+    expect(alertRecipe({}, t).container.backgroundColor).toBe(t.colors.muted);
+    expect(toastRecipe({}, t).container.backgroundColor).toBe(t.colors.popover);
+  });
+  it('the mark on a badge is the colour that reads best on it', () => {
+    expect(onColor('#ffffff')).toBe('#111827');
+    expect(onColor('#000000')).toBe('#ffffff');
+    expect(onColor(t.colors.info)).toBe('#ffffff');
+    expect(onColor('#d97706')).toBe('#ffffff');
+    expect(onColor('#facc15')).toBe('#111827');
   });
   it('checkbox, radio and tabs mark their active state with the primary colour', () => {
     expect(checkboxRecipe({ checked: true }, t).box.backgroundColor).toBe(t.colors.primary);
