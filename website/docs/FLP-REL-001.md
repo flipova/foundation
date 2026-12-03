@@ -4,15 +4,15 @@ title: "Notes de version"
 sidebar_label: "Notes de version"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-REL-001_34_Notes_de_Version_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-REL-001_34_Notes_de_Version_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Notes de version |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Résumé
 
@@ -35,6 +35,9 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 - Showroom : une zone de rendu redimensionnable et plein écran, dans laquelle tout ce que le composant dessine reste contenu.
 - Optimisation : un `Button` importé pèse environ 4 ko gzip (13 ko avant), `adapter` devient facultatif, un composant de bibliothèque qui plante est remplacé par celui de flipova (`onComponentError`), une erreur de thème ne fait plus tomber l'application en production, et `npx flipova-design doctor` contrôle l'installation.
 - `npm run layout:check` : la racine du dépôt est fermée, chaque entrée y est justifiée.
+- Une seule commande à retenir : `npx flipova-design`, sans argument, ouvre l'éditeur. Il couvre les documents XML (manifeste, jetons, thèmes, en pages ou en texte), l'état de santé du projet avec le bouton qui corrige chaque problème, et toutes les commandes de l'outil avec leurs options. Sans terminal (script, intégration continue), la commande affiche l'aide et s'arrête avec le code 2. Nouvelle commande `flipova-design help`.
+- Dépôt réorganisé : `components/` devient `src/`, l'outillage passe de `design/tools/` à `cli/` (une commande par fichier, la logique dans `core/`, l'éditeur dans `gui/`), `design/` ne contient plus que les documents XML, les scripts sont rangés en `guards/`, `generate/` et `ci/`. La carte du dépôt est générée et contrôlée, et chaque dossier fermé a son `README.md`.
+- L'éditeur : page Projet, pages Couleurs, Échelles et Thèmes, page Documents (édition du XML en texte, refus d'un XML mal formé avec sa ligne), page Commandes. Un fichier modifié sur le disque pendant que l'éditeur est ouvert est relu tout seul s'il n'y a rien d'enregistré en attente, et signalé sinon. La politique de sécurité de la page n'autorise plus de script en ligne.
 
 ## 3. Corrections
 
@@ -52,6 +55,7 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 | Les thèmes ne sont plus livrés ; seul un point de départ neutre l'est. | Tous les utilisateurs de la série 2.x. | `npx flipova-design adopt` puis `npx flipova-design gen`. |
 | Le catalogue gluestack est déplacé vers `providers/gluestack/ui`. | Imports directs de composants gluestack. | Utiliser les composants unifiés ou le sous-chemin `@flipova/foundation/providers/gluestack/ui`. |
 | `components/ui` devient la couche unifiée. | Imports internes de l'ancien dossier. | Importer depuis la racine ou depuis `/ui`. |
+| Les sources sont dans `src/` (et non `components/`), la CLI dans `cli/` (et non `design/tools/`). | Les outils qui lisaient ces chemins du dépôt ; les imports `@flipova/foundation/...` ne changent pas. | Adapter les chemins ; la commande `flipova-design` est inchangée. |
 | Les outils Python et `design/documentation.xml` sont supprimés. | Scripts qui les appelaient. | Utiliser la CLI Node `flipova-design`. |
 | `react` devient `>=19.0.0 <20` et `react-native` `>=0.78.0` (c'était `>=18` et `>=0.72`, jamais testés ensemble). | Applications en React 18 ou en React Native avant 0.78. | Passer à React 19 et React Native 0.78+, ou rester sur la série précédente. |
 | `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker` et `react-native-web` passent de dépendances à dépendances homologues facultatives. | Applications qui utilisaient le fournisseur gluestack sans les installer elles-mêmes. | Les installer dans l'application (`npx expo install …` ou `npm install …`) : une seule copie, la leur. |
@@ -65,7 +69,7 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 
 ## 6. Compatibilité
 
-Node.js 22 ou supérieur pour l'outillage ; React 19 (19.0 à 19.x) et React Native 0.78+ (testé avec 0.88) ; react-native-web 0.21+ sur le web. Les bibliothèques de fournisseurs sont facultatives. Un mélange de versions hors de cette plage n'est pas testé.
+Node.js 20 ou supérieur pour l'outillage ; React 19 (19.0 à 19.x) et React Native 0.78+ (testé avec 0.88) ; react-native-web 0.21+ sur le web. Les bibliothèques de fournisseurs sont facultatives. Un mélange de versions hors de cette plage n'est pas testé.
 
 ## 7. Mettre à jour
 

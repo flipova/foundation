@@ -46,7 +46,7 @@ const config: Config = {
         { href: 'https://github.com/flipova/foundation', label: 'GitHub', position: 'right' as const },
       ],
     },
-    footer: { style: 'dark', copyright: "flipova · foundation · documentation v1.1" },
+    footer: { style: 'dark', copyright: "flipova · foundation · documentation v1.2" },
     prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula },
     colorMode: { respectPrefersColorScheme: true },
   } satisfies Preset.ThemeConfig,

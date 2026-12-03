@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- **One command: `npx flipova-design` opens the editor, and the repository is reorganised.**
+  - _The editor does it all._ Without an argument, a terminal opens it (a script or CI gets the usage and exit code 2, so nothing
+    starts a server unattended; `npx flipova-design --no-open --port N` still works). Pages: **Project** (the saved documents
+    valid? generated files up to date? environment right? each problem with the button that fixes it, the app wiring `init` adds,
+    where things are), **Preview**, **Colours**, **Scales**, **Themes**, **Documents** (`manifest.xml`, `tokens.xml`, `themes.xml`
+    as text, malformed XML refused with its line; the schema and the index read-only) and **Commands** (every command with its
+    options and its output; a flag that overwrites files asks to be confirmed). The first run adopts the starter themes and
+    generates `theme/`. A file changed on disk under the editor is followed when nothing is unsaved, reported otherwise.
+    The server runs commands through `cli/bin.js` with only the flags a command declares, and the page now has a policy without
+    inline script (its modules are served from a fixed list). New command `flipova-design help`; `adopt --force` is available.
+  - _`cli/`._ `design/tools/` becomes `cli/`: `commands/` (one file per command, listed once in `commands/index.js`, which the
+    help, the editor and the dispatch all read), `core/` (XML, XSD, generation, rules, lint, doctor), `gui/` (server, working
+    copy, preview, project health; `page/` is plain ES modules, no build step), `templates/` (what `init` and `adopt` write).
+    `design/` holds only the XML documents. The `flipova-design` command is unchanged.
+  - _`src/`._ `components/` becomes `src/` and the entry point `index.ts` moves into it (the published sub-paths and `dist/`
+    are unchanged). Scripts are grouped into `scripts/guards/`, `scripts/generate/` and `scripts/ci/`. The showroom owns its
+    Tailwind config; the root `postcss.config.js`, `globals.css` and `gluestack-ui.config.json` (a path on one developer's
+    machine) are removed, `nativewind-env.d.ts` moves into `src/`.
+  - _A map that cannot drift._ `scripts/guards/check-layout.js` holds one table: what every root entry is for and what is
+    allowed inside `src/`, `cli/`, `design/`, `build/` and `scripts/`. It fails on anything not listed and writes the map in
+    `DOCS.md` and the `README.md` of each closed directory (`npm run layout:update`, `layout:map`).
+  - _Documentation v1.2_ (03/12/2026): the editor guide, the reference (`help`, `adopt --force`, `--sync-version`, `--verbose`),
+    the contribution guide (new layout), the FAQ, the release notes, Node 20.
 - **Optimisation of the package (one package, no split).**
   - _Per-component bundling:_ every unified component is wired to its own flipova implementation, so importing `Button` costs
     about 3.7 kB gzip (it cost 13.3 kB, as much as the 57 components). `FlipovaProvider`'s `adapter` is now optional: without

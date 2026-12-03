@@ -4,15 +4,15 @@ title: "Guides pratiques"
 sidebar_label: "Guides pratiques"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-GUI-001_29_Guides_Pratiques_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-GUI-001_29_Guides_Pratiques_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Guides pratiques |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Introduction
 
@@ -38,15 +38,18 @@ Ces guides supposent que l'installation du guide de démarrage est faite (regist
 
 ## 3. Éditer le thème avec l'interface graphique
 
-**Objectif** : modifier couleurs, échelles et thèmes sans éditer le XML à la main.
+**Objectif** : gérer tout le design depuis une seule commande, sans éditer le XML à la main ni retenir les autres commandes.
 
-**Prérequis** : registres adoptés (`npx flipova-design adopt`).
+**Prérequis** : aucun. La première fois, l'éditeur copie les thèmes de départ dans le projet (`adopt`) et génère les fichiers du dossier `theme/` (`gen`).
 
-1. Lancez l'éditeur : `npx flipova-design gui` (option `--port N` pour fixer le port, `--no-open` pour ne pas ouvrir le navigateur).
-2. Modifiez dans les onglets Couleurs, Échelles ou Thèmes ; les changements restent dans une copie de travail.
-3. Cliquez sur Valider (mêmes contrôles que l'intégration continue, sur une copie temporaire), puis sur Enregistrer.
+1. Lancez l'éditeur : `npx flipova-design` (options `--port N` pour fixer le port, `--no-open` pour ne pas ouvrir le navigateur). Dans un script ou en intégration continue, il n'y a pas de terminal : la commande affiche l'aide et s'arrête, rien ne démarre.
+2. Page Projet : elle dit si les documents sont valides, si les fichiers générés sont à jour et si l'environnement est correct. Chaque problème indique ce qui ne va pas et propose le bouton qui le corrige.
+3. Pages Couleurs, Échelles et Thèmes : modifiez les valeurs ; les changements restent dans une copie de travail.
+4. Page Documents : éditez en texte `manifest.xml`, `tokens.xml` ou `themes.xml` pour tout ce que les pages précédentes ne couvrent pas. Un XML mal formé est refusé avec sa ligne, et le curseur s'y place. Le schéma et l'index canonique sont affichés en lecture seule. Appliquer (ou Ctrl/Cmd + Entrée) met la modification dans la copie de travail.
+5. Page Commandes : lancez `init`, `adopt`, `where`, `doctor`, `gen`, `check`, `verify`, `canonical`, `lint` ou `pipeline` avec leurs options, et lisez ce que chacune a affiché. Une option qui écrase des fichiers demande une confirmation. Ces commandes lisent les fichiers du disque : enregistrez d'abord vos modifications.
+6. Cliquez sur Valider (mêmes contrôles que l'intégration continue, sur une copie temporaire), puis sur Enregistrer.
 
-**Résultat** : les registres XML sont écrits et les fichiers du dossier `theme/` sont régénérés. Annuler abandonne la copie de travail.
+**Résultat** : les registres XML sont écrits et les fichiers du dossier `theme/` sont régénérés. Annuler abandonne la copie de travail. Si un fichier change sur le disque pendant que l'éditeur est ouvert (une commande, votre éditeur de texte), l'éditeur le relit tout seul tant que vous n'avez rien d'enregistré en attente, et vous le signale sinon.
 
 ## 4. Vérifier la couverture d'un fournisseur
 

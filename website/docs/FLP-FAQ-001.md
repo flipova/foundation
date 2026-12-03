@@ -4,15 +4,15 @@ title: "Dépannage et FAQ"
 sidebar_label: "Dépannage et FAQ"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-FAQ-001_32_Depannage_et_FAQ_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-FAQ-001_32_Depannage_et_FAQ_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Dépannage et FAQ |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Avant de demander de l'aide
 
@@ -25,8 +25,11 @@ sidebar_label: "Dépannage et FAQ"
 
 | **Symptôme** | **Cause probable** | **Solution** |
 |--------------|--------------------|--------------|
+| `npx flipova-design` affiche l'aide au lieu d'ouvrir l'éditeur | Il n'y a pas de terminal (script, intégration continue, redirection). | Lancer la commande dans un terminal, ou utiliser une commande précise (`npx flipova-design pipeline`). |
+| L'éditeur ne s'ouvre pas dans le navigateur | Aucun navigateur n'est disponible (machine distante). | Lire l'adresse affichée dans le terminal, ou lancer `npx flipova-design --no-open --port 4000` et rediriger le port. |
+| L'éditeur dit « Changed on disk » | Un fichier a changé pendant que vous aviez des modifications en attente. | Cliquer sur Relire pour repartir du disque, ou enregistrer d'abord. |
 | `gen --check` échoue | Un fichier généré ne correspond plus aux registres. | Lancer `npx flipova-design gen` et valider les fichiers produits. |
-| « missing role » au démarrage | Votre thème n'a pas l'un des 27 rôles de couleur obligatoires. | Ajouter le rôle dans l'onglet Thèmes de l'interface graphique ou dans `themes.xml`. |
+| « missing role » au démarrage | Votre thème n'a pas l'un des 27 rôles de couleur obligatoires. | Ajouter le rôle dans la page Thèmes de l'interface graphique ou dans `themes.xml`. |
 | Tamagui refuse un nom de jeton | `true` ou `none` sont réservés. | L'adaptateur renomme `none` en `zero` ; utilisez ce nom côté tamagui. |
 | Un composant ne ressemble pas à la bibliothèque choisie | Cette bibliothèque ne le fournit pas, il est servi par flipova. | Consulter la couverture avec `coverageOf(adaptateur)` ou `COMPONENTS.md`. |
 | Module introuvable (`react-native-paper`…) | La dépendance facultative du fournisseur n'est pas installée. | L'installer avec npm. |

@@ -4,15 +4,15 @@ title: "Référence"
 sidebar_label: "Référence"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-REF-001_31_Reference_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-REF-001_31_Reference_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Référence |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Utilisation générale
 
@@ -20,7 +20,7 @@ sidebar_label: "Référence"
 npx flipova-design <commande> [options]
 ```
 
-Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil liste les commandes disponibles.
+Les arguments entre crochets sont facultatifs. `npx flipova-design` sans commande ouvre l'éditeur graphique (la seule commande à retenir) ; sans terminal (script, intégration continue), il affiche l'aide et s'arrête avec le code 2. Une commande inconnue liste les commandes disponibles.
 
 ## 2. Commandes
 
@@ -28,7 +28,7 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 |--------------|----------|-------------|
 | `init` (alias `inject`) | Injecte le câblage de l'application, sans jamais écraser (`--force` pour écraser). | `npx flipova-design init` |
 | `adopt` | Copie les registres dans l'application, qui devient propriétaire de son design. | `npx flipova-design adopt` |
-| `gui` | Éditeur web local des registres. | `npx flipova-design gui --port 4000` |
+| `gui` | Éditeur web local : documents XML, thèmes, aperçu, état du projet et toutes les commandes ci-dessous. C'est ce que fait `npx flipova-design` seul. | `npx flipova-design gui --port 4000` |
 | `gen` | Compile les registres vers `theme/` ; `--check` échoue en cas de dérive ; `--list` liste les fichiers. | `npx flipova-design gen --check` |
 | `check` | Règles de déterminisme et validation XSD ; `--list-rules` liste les règles. | `npx flipova-design check` |
 | `verify` | Vérifie que l'index canonique validé correspond aux registres. | `npx flipova-design verify` |
@@ -37,6 +37,7 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 | `pipeline` | Enchaîne gen, check, verify et lint. | `npx flipova-design pipeline` |
 | `where` | Affiche les chemins résolus (diagnostic). | `npx flipova-design where` |
 | `doctor` | Contrôle l'installation : une seule copie de React et de chaque module natif, versions, dépendances homologues. | `npx flipova-design doctor` |
+| `help` | Affiche les commandes et leurs options. | `npx flipova-design help` |
 
 ## 3. Options
 
@@ -47,7 +48,9 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 | `--check` | drapeau (`gen`) | désactivé | Échoue si les fichiers générés ont dérivé. |
 | `--list` | drapeau (`gen`) | désactivé | Liste les fichiers produits. |
 | `--list-rules` | drapeau (`check`) | désactivé | Liste les règles de contrôle. |
-| `--force` | drapeau (`init`) | désactivé | Écrase les fichiers injectés. |
+| `--force` | drapeau (`init`, `adopt`) | désactivé | Écrase les fichiers injectés (`init`) ou le dossier `design/` existant (`adopt`). |
+| `--sync-version` | drapeau (`check`) | désactivé | Propage la version du manifeste dans chaque fichier de registre. |
+| `--verbose` | drapeau (`check`, `lint`) | désactivé | Détaille chaque règle ou chaque fichier contrôlé. |
 
 ## 4. Configuration
 
