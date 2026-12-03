@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "flipova/foundation",
+  "name": "@flipova/foundation",
+  "description": "Foundation of the Flipova design system: a provider-agnostic UI contract (57 components), five providers (flipova, gluestack, reusables, paper, tamagui), and a registry-driven theming toolchain with a local GUI.",
+  "type": "library",
+  "stack": [
+    "node"
+  ],
+  "version": "3.1.0",
+  "channel": "stable",
+  "license": "MIT",
+  "lifecycle": "active",
+  "owners": [
+    "@dadflip"
+  ],
+  "links": {
+    "tracker": "https://github.com/flipova/foundation/issues"
+  },
+  "dependsOn": [],
+  "deliverables": [
+    {
+      "kind": "npm",
+      "name": "@flipova/foundation"
+    }
+  ],
+  "environments": [
+    "dev",
+    "staging",
+    "prod"
+  ]
+}
