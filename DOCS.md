@@ -17,13 +17,13 @@ toolchain that turns your XML design registries into theme files. No layout, no 
 
 ## 1. What it is
 
-| Piece        | Where                    | What it is                                                                                                        |
-| ------------ | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| Contract     | `components/contract`    | Props of 57 components and one pure **recipe** per visual component: theme in, exact style values out.            |
-| Providers    | `components/providers/*` | Adapters that hand the recipes' values to a library: `flipova`, `gluestack`, `reusables`, `paper`, `tamagui`.     |
-| Unified `ui` | `components/ui`          | `import { Button } from '@flipova/foundation'`: renders the chosen provider's component, falls back to flipova's. |
-| Theme        | `components/theme`       | Generated from **your** XML registries (`design/`). The package ships only a neutral starter.                     |
-| Toolchain    | `design/tools`           | `flipova-design`: adopt, gen, check, verify, lint, pipeline, gui. Node only, no dependency.                       |
+| Piece        | Where             | What it is                                                                                                        |
+| ------------ | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Contract     | `src/contract`    | Props of 57 components and one pure **recipe** per visual component: theme in, exact style values out.            |
+| Providers    | `src/providers/*` | Adapters that hand the recipes' values to a library: `flipova`, `gluestack`, `reusables`, `paper`, `tamagui`.     |
+| Unified `ui` | `src/ui`          | `import { Button } from '@flipova/foundation'`: renders the chosen provider's component, falls back to flipova's. |
+| Theme        | `src/theme`       | Generated from **your** XML registries (`design/`). The package ships only a neutral starter.                     |
+| Toolchain    | `cli`             | `flipova-design`: adopt, gen, check, verify, lint, pipeline, gui. Node only, no dependency.                       |
 
 Design rule: the recipes are the single source of the design. Providers never invent a value; parity between providers
 is tested on **resolved values** (colours, radii, spacings, sizes), not on pixels.
@@ -79,7 +79,7 @@ import { Button, Card, Heading, Text, VStack } from '@flipova/foundation';
   which are native; [COMPONENTS.md](COMPONENTS.md) is the full table.
 - Straight to one library: import from the provider sub-path
   (`@flipova/foundation/providers/gluestack/ui` is the whole gluestack catalogue).
-- Props are the same everywhere (`components/contract/types.ts`). `space` is a step of the spacing scale (`"4"` = 16).
+- Props are the same everywhere (`src/contract/types.ts`). `space` is a step of the spacing scale (`"4"` = 16).
 - Icon is a text glyph; Calendar and DateTimePicker work on `YYYY-MM-DD` strings; `Portal` content is drawn by the
   flipova provider's host.
 
@@ -88,23 +88,33 @@ import { Button, Card, Heading, Text, VStack } from '@flipova/foundation';
 Your design lives in four XML files in `design/` (`tokens.xml`, `themes.xml`, `manifest.xml`, `schema.xsd`). The package
 imposes no theme. A theme must define the 27 required colour roles (`REQUIRED_ROLES`); a missing role is refused, naming it.
 
-| Command                                         | Does                                                                             |
-| ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| `npx flipova-design adopt`                      | Copy the registries into the app.                                                |
-| `npx flipova-design gui [--port N] [--no-open]` | Local web editor (see below).                                                    |
-| `npx flipova-design gen [--check\|--list]`      | Compile registries → `theme/` files; `--check` fails if they drifted.            |
-| `npx flipova-design check [--list-rules]`       | Determinism rules + XSD.                                                         |
-| `npx flipova-design verify`                     | The committed canonical index matches the registries.                            |
-| `npx flipova-design lint`                       | XSD-validate every registry file.                                                |
-| `npx flipova-design pipeline`                   | gen, check, verify, lint.                                                        |
-| `npx flipova-design where`                      | Print the resolved paths (diagnostics).                                          |
-| `npx flipova-design doctor`                     | Check the install: one copy of React and of each native module, versions, peers. |
+| Command                                                | Does                                                                             |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `npx flipova-design adopt`                             | Copy the registries into the app.                                                |
+| `npx flipova-design` (or `gui [--port N] [--no-open]`) | The local web editor: documents, themes, preview and every command (see below).  |
+| `npx flipova-design gen [--check\|--list]`             | Compile registries → `theme/` files; `--check` fails if they drifted.            |
+| `npx flipova-design check [--list-rules]`              | Determinism rules + XSD.                                                         |
+| `npx flipova-design verify`                            | The committed canonical index matches the registries.                            |
+| `npx flipova-design lint`                              | XSD-validate every registry file.                                                |
+| `npx flipova-design pipeline`                          | gen, check, verify, lint.                                                        |
+| `npx flipova-design where`                             | Print the resolved paths (diagnostics).                                          |
+| `npx flipova-design doctor`                            | Check the install: one copy of React and of each native module, versions, peers. |
 
-**The GUI** (`gui`) serves a page on `127.0.0.1` with a token in the URL; nothing leaves the machine. Tabs: Preview
-(components rendered with the theme, light/dark), Colours (palettes, shade generator), Scales (spacing, radii, font
-sizes…), Themes (roles per theme, add/remove), Messages. Edits stay in a working copy until **Save**; **Validate** runs the
-same checks as CI on a temporary copy; **Revert** drops the working copy. Save validates first, then writes the registries
-and regenerates `theme/`. The Preview currently shows the 20 core components.
+**The editor** (`npx flipova-design`, no argument; `gui` is the same thing with options) serves a page on `127.0.0.1` with a
+token in the URL; nothing leaves the machine. Pages: Project (health of the saved files, each problem with the button that
+fixes it, app wiring, where things are), Preview (components rendered with the theme, light/dark), Colours (palettes, shade
+generator), Scales (spacing, radii, font sizes…), Themes (roles per theme, add/remove), Documents (the three XML files as
+text, the schema and the index read-only) and Commands (every command with its options and its output). Edits stay in a
+working copy until **Save**; **Validate** runs the same checks as CI on a temporary copy; **Revert** drops the working copy.
+Save validates first, then writes the registries and regenerates `theme/`. The Project and Commands pages read the files
+on disk, so they say when you have unsaved changes. A file changed on disk under the editor is followed when nothing is
+unsaved and reported otherwise.
+
+How it is built (`cli/gui/`): `server.js` is the HTTP layer (loopback, token, fixed list of documents, pages and commands, a
+policy without inline script), `workspace.js` the working copy, `project.js` the health checks and the command runner, and
+`page/` plain ES modules with no build step. It runs commands through `cli/bin.js` as a terminal would and passes only the
+flags the command declares in `cli/commands/`, so the editor cannot do anything the command line cannot. Without a terminal
+(a script, CI), `npx flipova-design` prints the usage and exits 2: nothing starts a server unattended.
 
 ## 5. Providers and coverage
 
@@ -116,7 +126,7 @@ and regenerates `theme/`. The Preview currently shows the 20 core components.
 | paper     |     31 |                         17 |                      14 |                26 |
 | tamagui   |     32 |                         20 |                      12 |                25 |
 
-Regenerate the table after touching an adapter: `npm run components:doc`. The test `components/alignment.test.ts`
+Regenerate the table after touching an adapter: `npm run components:doc`. The test `src/alignment.test.ts`
 fails when the table, the catalogue, the contract, flipova or the unified `ui` disagree.
 
 ## 6. Architecture and rules
@@ -131,7 +141,7 @@ fails when the table, the catalogue, the contract, flipova or the unified `ui` d
   lists once the components flipova serves for the chosen library.
 - **A hole in a registry is a development error, not a production crash.** `resolveTheme` and `px` throw in development
   with the file to edit and the command to run; in production the bundled starter fills the missing role, token or theme,
-  silently. `isDev` (`components/contract/dev.ts`) decides.
+  silently. `isDev` (`src/contract/dev.ts`) decides.
 - **The package contract is checked at the end of `npm run build`**: `deps:check` (what is imported is declared), `web:check`
   (`dist/web` stands alone and server-renders), `publint` and `attw` (the `exports` map resolves, with types, for CommonJS,
   ESM, bundlers and the legacy `node10` resolution), `size:check` (budgets) and `api:check` (a snapshot of the public names).
@@ -140,51 +150,101 @@ fails when the table, the catalogue, the contract, flipova or the unified `ui` d
   (one copy per app); why `/web/*` is a second build, not a condition (a web app that imports a native provider next to the
   web ui would load two contracts: `browser` stays unused until every provider has a web build); why the adapters are not
   shaken out of the package (an adapter is a registry, so it is `/* @__PURE__ */` and only kept when imported).
-- **The gluestack catalogue** (`components/providers/gluestack/ui`) is copied from gluestack-ui, adapted to the contract
+- **The gluestack catalogue** (`src/providers/gluestack/ui`) is copied from gluestack-ui, adapted to the contract
   (hooks, web variants, accordion and tabs fixes of the audit). It is excluded from the strict `any` rule and from `knip`'s export
   check; its web variants (`index.web.tsx`) are real, picked by web bundlers. Update it by diffing a fresh `npx gluestack-ui`
   copy against the folder, never by overwriting.
 
 ### Repository map
 
-Where a thing goes, so that nothing is added "next to" something else to make it work:
+Where a thing goes, so that nothing is added "next to" something else to make it work. This map is **generated** from
+`scripts/guards/check-layout.js` (`npm run layout:update`) and checked by `npm run layout:check`; every directory below that
+is closed also has a `README.md` with its own table.
+
+<!-- layout:start -->
 
 ```
-index.ts            the package entry point
-components/         PUBLISHED. contract/ (types + recipes), providers/ (one folder per library), ui/ (the unified
-                    components), theme/ (generated from your registries)
-design/             the XML registries, the schema, and its toolchain (design/tools)
-build/              HOW IT COMPILES. web.ts is the single source of the web compilation rules (react-native -> react-native-web,
-                    .web.js first, JSX in libraries, stand-ins), read by vitest, the showroom and tsup;
-                    stubs/ holds the stand-ins of native modules; vitest.setup.ts
-scripts/            guards (boundary, deps, web, layout, docs) and generators, each runnable alone
-showroom/           the living page; examples/ has one hand-written file per component, src/generated/ is generated
-documentation/      the public documents (French, versioned) -> website/ (generated by Corral)
-ci/, .github/       the CI contract and what Corral generates from it: never edited by hand
+# The package (what is published)
+src/                  PUBLISHED. The library: the contract, the providers, the unified components, the generated theme
+  index.ts            the package entry point (the unified layer)
+  contract/           types and recipes: what a component looks like, as pure functions of the theme
+  providers/          the provider and one folder per library (flipova, gluestack, reusables, paper, tamagui)
+  ui/                 the unified components: one name, whichever library is chosen
+  theme/              design-theme.ts, generated from the registries by `gen`
+  alignment.test.ts   every component of the contract exists in every provider (writes COMPONENTS.md)
+  nativewind-env.d.ts the NativeWind types the gluestack sources need
+design/               The XML design documents the theme is built from: what `adopt` copies into an app
+  manifest.xml        where the registries are, where the outputs go, the determinism rules
+  tokens.xml          the raw values: colours, spacing, radii, type, shadows, motion
+  themes.xml          the themes and the token each colour role uses
+  schema.xsd          the schema the three files must satisfy
+  canonical.index.txt the sorted index of the registries (`verify` detects drift with it)
+cli/                  PUBLISHED. flipova-design: the one command (it opens the editor) and the commands behind it
+  bin.js              the entry: picks the command, opens the editor when there is none
+  context.js          where the package, the project, the registries and the outputs are
+  commands/           one file per command, and index.js: the list the help, the editor and the dispatch share
+  core/               the logic on the registries: XML, XSD, generation, rules, lint, doctor (no I/O choices here)
+  gui/                the editor: server.js (HTTP), workspace.js (the working copy), preview.js, project.js, page/ (the UI)
+  templates/          the files `init` and `adopt` write into an app
+  test/               the toolchain tests (not published)
+
+# How it is built, checked and shown
+build/                How it compiles: the web rules (web.ts), the native stand-ins (stubs/) and the test setup
+  web.ts              the single source of the web compilation rules, read by vitest, the showroom and tsup
+  stubs/              stand-ins of native modules, each with its reason in its header
+  vitest.setup.ts     the test setup
+scripts/              Scripts, grouped by what they do, each runnable on its own
+  guards/             checks that fail CI: boundary, deps, web, size, api, consumer, layout, docs (and their tests)
+  generate/           generators of committed files (the showroom catalogue)
+  ci/                 everything CI runs, in one list (ci-verify.js)
+showroom/             The living page of every component (Vite); examples/ has one hand-written file per component
+website/              The documentation site (Docusaurus), generated from documentation/
+documentation/        The public documents, in French, versioned
+
+# Repository conventions and what Corral writes
+ci/                   The CI contract (ci.yml), written by Corral
+.github/              Workflows, issue templates, Dependabot: generated by Corral
+.vscode/              Editor settings
+package.json/         npm
+package-lock.json/    npm
+tsconfig.json/        TypeScript
+tsup.config.ts/       The package build (tsup looks for it here)
+vitest.config.ts/     The tests (vitest looks for it here)
+eslint.config.mjs/    ESLint
+.gitattributes/       git
+.gitignore/           git
+.npmrc/               npm
+.prettierignore/      Prettier
+.prettierrc.json/     Prettier
+corral.product.json/  Corral: the product
+corral.release.json/  Corral: the release
+ENVIRONMENT.md/       Corral: the environment
+CHANGES.md/           The changelog
+COMPONENTS.md/        Generated: the components and their coverage per provider
+DOCS.md/              The maintainer documentation (it holds the map below)
+README.md/            The entry document
+LICENSE/              The license
 ```
+
+<!-- layout:end -->
 
 Rules that keep it that way:
 
 - **One place per concern.** Web compilation lives in `build/web.ts` and nowhere else; a tool that needs a rule imports it. A
   fix made in only one of vitest, the showroom or tsup is a bug in the layout, not a fix.
 - **A stand-in is a file in `build/stubs/`, with the reason in its header**, not a branch in a component.
-- **The root is closed.** `npm run layout:check` (in `npm test`) lists every top-level entry with its purpose and fails on a new
-  one: put it in `build/`, `scripts/` or a package directory, or give it a line in `scripts/check-layout.js`.
-- **Generated files say so** and have a `:check` twin in CI (`design:gen:check`, `showroom:gen:check`, `corral ci check`).
-
-```
-components/
-  theme/       generated from the registries
-  contract/    types.ts + recipes/ (pure functions)
-  providers/   provider.tsx, rn-base/, flipova/, gluestack/, reusables/, paper/, tamagui/
-  ui/          the unified components
-design/        registries (XML), schema, toolchain (tools/)
-```
+- **The root and the code directories are closed.** `npm run layout:check` (in `npm test`) fails on a file or folder that is not
+  in the map, at the root and inside `src/`, `cli/`, `design/`, `build/` and `scripts/`: put it where it belongs, or give it a
+  line in `MAP` with its reason.
+- **One command per file.** A command of `flipova-design` is a file in `cli/commands/` listed in `cli/commands/index.js`;
+  the help, the editor (which lists and runs them) and `bin.js` read that list, so there is nothing else to update.
+- **Generated files say so** and have a `:check` twin in CI (`design:gen:check`, `showroom:gen:check`, `layout:check`,
+  `corral ci check`).
 
 `npm run boundary` enforces: layers `theme < contract < providers-core < provider/<lib>`; the unified `ui` imports only
 core, flipova, contract and theme; a provider never imports another provider nor `ui`; the flipova provider imports only
 `react` and `react-native` (and has no colour literal); optional peers are imported only in their own provider; no
-`@flipova/*` import and no frontend folder name under `components/`.
+`@flipova/*` import and no frontend folder name under `src/`.
 
 **Dependency model** (`npm run deps:check`, part of `npm test`, reads the built `dist/`). What the published package imports must be
 declared, in the right place:
@@ -195,7 +255,7 @@ declared, in the right place:
 - `dependencies` are the pure-JavaScript libraries the gluestack catalogue is built on (`@gluestack-ui/core`, `@gluestack-ui/utils`,
   `@gorhom/bottom-sheet`, `@legendapp/motion`, `@expo/html-elements`, `tailwind-variants`) and four modules the gluestack packages
   import without declaring them (`clsx`, `dom-helpers`, `react-stately`, `tailwind-merge`: listed with their reason in
-  `scripts/check-deps.js`). A dependency nothing imports, or a name that is both dependency and peer, fails.
+  `scripts/guards/check-deps.js`). A dependency nothing imports, or a name that is both dependency and peer, fails.
 - The root, `/ui`, `/providers` and `/providers/flipova` reach only `react` and `react-native`.
 - `dist/web` (the `/web/*` exports) is the same four entry points plus `/contract`, compiled by the second `tsup` config: a plugin
   rewrites `react-native` to `react-native-web` (`noExternal: ['react-native']` is what lets the plugin see it, tsup otherwise
@@ -225,7 +285,7 @@ its own, stamped with a fingerprint on its first line (`# corral-pipeline v4 kin
 `npm ci`, then `npm run ci:verify`), `security` (CodeQL), `deliver` (release tags only), `summary`. Everything specific to
 foundation lives in `package.json`, not in the YAML:
 
-- `ci:verify` = `node scripts/ci-verify.js` (lint, format, types, build, tests, design registry up to date, design pipeline,
+- `ci:verify` = `node scripts/ci/ci-verify.js` (lint, format, types, build, tests, design registry up to date, design pipeline,
   `npm pack --dry-run`; every step runs, the exit code says if any failed). Add a check there.
 - `ci:deliver` = `npm run deploy --` (npm trusted publishing with provenance; receives `--tag <channel>`).
 

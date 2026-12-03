@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { Calendar } from '../../components/ui';
+import { Calendar } from '../../src/ui';
 
 export default function Example() {
   const [date, setDate] = useState('2026-12-24');

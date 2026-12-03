@@ -55,16 +55,16 @@ export default defineConfig([
   // ── React Native Entry Point (builds for both native and web via React Native web) ──────────────────────────
   {
     entry: {
-      index: 'index.ts',
-      'ui/index': 'components/ui/index.ts',
-      'contract/index': 'components/contract/index.ts',
-      'providers/index': 'components/providers/index.ts',
-      'providers/flipova/index': 'components/providers/flipova/index.tsx',
-      'providers/gluestack/index': 'components/providers/gluestack/index.tsx',
-      'providers/gluestack/ui/index': 'components/providers/gluestack/ui/index.ts',
-      'providers/paper/index': 'components/providers/paper/index.tsx',
-      'providers/tamagui/index': 'components/providers/tamagui/index.tsx',
-      'providers/reusables/index': 'components/providers/reusables/index.tsx',
+      index: 'src/index.ts',
+      'ui/index': 'src/ui/index.ts',
+      'contract/index': 'src/contract/index.ts',
+      'providers/index': 'src/providers/index.ts',
+      'providers/flipova/index': 'src/providers/flipova/index.tsx',
+      'providers/gluestack/index': 'src/providers/gluestack/index.tsx',
+      'providers/gluestack/ui/index': 'src/providers/gluestack/ui/index.ts',
+      'providers/paper/index': 'src/providers/paper/index.tsx',
+      'providers/tamagui/index': 'src/providers/tamagui/index.tsx',
+      'providers/reusables/index': 'src/providers/reusables/index.tsx',
     },
     format: ['cjs', 'esm'],
     dts: true,
@@ -86,11 +86,11 @@ export default defineConfig([
   // module (gluestack, paper, tamagui, reusables) are styled by the app's own toolchain and have no web build here.
   {
     entry: {
-      index: 'index.ts',
-      'ui/index': 'components/ui/index.ts',
-      'contract/index': 'components/contract/index.ts',
-      'providers/index': 'components/providers/index.ts',
-      'providers/flipova/index': 'components/providers/flipova/index.tsx',
+      index: 'src/index.ts',
+      'ui/index': 'src/ui/index.ts',
+      'contract/index': 'src/contract/index.ts',
+      'providers/index': 'src/providers/index.ts',
+      'providers/flipova/index': 'src/providers/flipova/index.tsx',
     },
     format: ['cjs', 'esm'],
     dts: false, // the types are those of the native build (same sources): see "exports" in package.json

@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { ImageViewer, Button } from '../../components/ui';
+import { ImageViewer, Button } from '../../src/ui';
 
 const photo =
   'data:image/svg+xml;utf8,' +

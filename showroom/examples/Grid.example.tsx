@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Grid, Card, Text } from '../../components/ui';
+import { Grid, Card, Text } from '../../src/ui';
 
 export default function Example() {
   return (

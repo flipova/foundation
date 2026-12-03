@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { PROVIDERS, type Mode, type ProviderName, type UiName } from '../../components/contract';
-import { FlipovaProvider, useResolvedTheme, type ProviderAdapter } from '../../components/providers';
-import { rnBase } from '../../components/providers/rn-base';
-import * as ui from '../../components/ui';
-import { coverageOf } from '../../components/ui';
+import { PROVIDERS, type Mode, type ProviderName, type UiName } from '../../src/contract';
+import { FlipovaProvider, useResolvedTheme, type ProviderAdapter } from '../../src/providers';
+import { rnBase } from '../../src/providers/rn-base';
+import * as ui from '../../src/ui';
+import { coverageOf } from '../../src/ui';
 import { adapters } from './adapters';
 import { canPlay, components, exampleOf, type ComponentInfo } from './catalog';
 import { initialValues } from './playground';

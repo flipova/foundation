@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Accordion } from '../../components/ui';
+import { Accordion } from '../../src/ui';
 
 export default function Example() {
   return (

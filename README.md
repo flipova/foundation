@@ -6,7 +6,7 @@
 UI components for React Native (iOS, Android) and Web, with **one design applied to everything**.
 Write `<Button>` once; choose which library renders it (Flipova's own, gluestack, React Native
 Reusables, React Native Paper, Tamagui) in one line; the look comes from your own XML themes,
-which you edit visually with `npx flipova-design gui`.
+which you edit visually: run `npx flipova-design`, the one command to remember.
 
 ## Quick start
 
@@ -30,9 +30,8 @@ To make the design yours, and to choose another component library:
 
 ```bash
 npm install @flipova/foundation
-npx flipova-design adopt     # copies the neutral starter themes into your project, writes theme/provider.tsx
-npx flipova-design gui       # edit colours, scales and themes visually (or edit design/*.xml by hand)
-npm run design:gen           # -> theme/design-theme.ts (+ Tailwind artifacts)
+npx flipova-design           # the one command: opens the editor (the first time, it copies the starter themes into
+                             # your project and writes theme/provider.tsx). Save writes your XML and theme/*.
 ```
 
 ```tsx
@@ -80,7 +79,7 @@ resolve a library's `.web.js` before its `.js` (Metro, webpack and Vite with the
 ## Where things are
 
 ```
-components/
+src/
   theme/          design-theme.ts       generated from your XML: every colour of every theme, every scale
   contract/       what a component is   props (types.ts) + recipes/ (one pure function per component: the exact
                                         colours, radii, spacings, sizes) + theme resolution
@@ -93,7 +92,8 @@ components/
     paper/        React Native Paper      adapter (31 native)
     tamagui/      Tamagui                 adapter (32 native)
   ui/             the unified components   import { Button } from '@flipova/foundation' (or '/ui')
-design/           the XML registries, the schema, and the toolchain (tools/: CLI, generator, checker, GUI)
+design/           the XML design documents: tokens, themes, manifest, schema (data only)
+cli/              flipova-design: commands/ (one file each), core/ (generator, checker), gui/ (the editor)
 ```
 
 **The unified `ui`** renders, for each component, the one the chosen library offers, with the design
@@ -117,7 +117,7 @@ Native itself (View, ScrollView, FlatList, SectionList, VirtualizedList, SafeAre
 StatusBar, RefreshControl, InputAccessoryView, Image, ImageBackground, Pressable, Box): no library replaces them,
 so they live once in `providers/rn-base` and every adapter that does not wrap its own serves that one.
 
-**Alignment check** (`components/alignment.test.ts`, part of `npm test`): every directory of the gluestack catalogue
+**Alignment check** (`src/alignment.test.ts`, part of `npm test`): every directory of the gluestack catalogue
 must be mapped to a contract name (a new one fails until it is), the mapping is one to one with `UI_NAMES`, flipova
 has a file for every name, the unified `ui` exports every name, adapters declare only names of the contract, and
 `COMPONENTS.md` is up to date (`npm run components:doc` rewrites it).
@@ -130,7 +130,7 @@ wrapper, not the animation. Components gluestack has but that still fall back (A
 Tabs, Toast, Tooltip...) are listed with the reason in COMPONENTS.md; adding a wrapper is: write it in the adapter,
 add it to its `components`, `npm run components:doc`.
 
-Props are the same on every provider (`components/contract/types.ts`). Icons are text glyphs (no SVG
+Props are the same on every provider (`src/contract/types.ts`). Icons are text glyphs (no SVG
 dependency), Calendar and DateTimePicker work on dates only (`YYYY-MM-DD`), and `Portal` content is drawn by the
 flipova provider's host.
 
@@ -190,29 +190,41 @@ rename, add and recolour themes freely; a light/dark pair shares a `variant`
 - **Tokens** (`design/tokens.xml`): colour palettes, spacing, radii, type sizes and weights, shadows, opacity, motion.
 - **Themes** (`design/themes.xml`): each theme maps roles to palette colours (`$ref.tokens.color.primary.600`) or to a literal colour.
 
-### `npx flipova-design gui`
+### `npx flipova-design`: the editor
 
-A local editor (nothing leaves your machine; it listens on 127.0.0.1 with a one-time token):
+One command, no argument. It opens a local editor (nothing leaves your machine: it listens on 127.0.0.1 with a one-time
+token) and everything the other commands do is in it:
 
+- **Project**: is everything in order (documents valid, generated files up to date, environment right)? Each problem
+  says what is wrong and has the button that fixes it. It also shows what an app still needs (`init`) and where things are.
 - **Preview**: every component, drawn from the real recipes, in the theme you pick, updated as you edit.
-- **Colours**: edit any shade; build a whole palette from one colour; add or remove colours.
-- **Scales**: spacing, radii, font sizes, weights, line heights, opacity, durations, z-index, breakpoints.
-- **Themes**: add (copy), rename, change mode/variant, delete; map every role to a colour with a picker.
-- Edits live in a working copy. **Save** validates first (determinism rules, XSD, required roles), then writes
-  your XML, the canonical index and the generated files. **Revert** drops the working copy.
+- **Colours**, **Scales**, **Themes**: edit any shade or palette, spacing, radii, type sizes, and map every role of every
+  theme to a colour with a picker.
+- **Documents**: `manifest.xml`, `tokens.xml` and `themes.xml` as text, for what the pages above do not cover; the schema
+  and the canonical index are shown read-only. Malformed XML is refused with its line, and the cursor goes there.
+- **Commands**: `init`, `adopt`, `where`, `doctor`, `gen`, `check`, `verify`, `canonical`, `lint`, `pipeline`, with their
+  options and what each printed. A flag that overwrites files asks for confirmation.
+- Edits live in a working copy. **Save** validates first (determinism rules, XSD, required roles), then writes your XML,
+  the canonical index and the generated files. **Revert** drops the working copy. A file changed on disk while the editor
+  is open (a command, your text editor) is followed when you have nothing unsaved, and reported when you do.
 - The preview needs the built package (`dist/`); the published package has it.
+
+In a script or CI there is no terminal, so `npx flipova-design` alone prints the usage and exits 2; every command stays
+available as `npx flipova-design <command>`.
 
 Edits are made in the text of the XML (comments and layout are kept), so the diff is what a careful hand edit would give.
 
 ## The XML toolchain
 
-Plain Node (>= 18, no dependency, no Python): `npx flipova-design <command>`.
+Plain Node (>= 20, no dependency, no Python): `npx flipova-design` opens the editor; `npx flipova-design <command>` runs one command.
 
 | Command                                | What it does                                                                                        |
 | :------------------------------------- | :-------------------------------------------------------------------------------------------------- |
 | `init`                                 | inject app-level wiring (Tailwind/PostCSS/CSS files, `design:*` scripts); never overwrites          |
 | `adopt`                                | copy the registries into the project, rewrite the outputs into `theme/`, write `theme/provider.tsx` |
-| `gui [--port N] [--no-open]`           | the visual editor (adopts first if the project has not)                                             |
+| `gui [--port N] [--no-open]`           | the visual editor, what `npx flipova-design` alone does (adopts and generates first if needed)      |
+| `doctor`                               | check the install: one copy of React and of each native module, versions, peers                     |
+| `help`                                 | print the commands and their options                                                                |
 | `gen [--check]`                        | compile the registries into `design-theme.ts`, `config.ts`, `tokens.js`                             |
 | `check`, `verify`, `canonical`, `lint` | determinism rules, canonical index, XSD                                                             |
 | `pipeline`                             | gen, check, verify, lint                                                                            |
@@ -247,7 +259,7 @@ Switch (ripple, switch geometry): what is guaranteed there is what is passed to 
 Foundation is the bottom of the stack: primitives and the design. Layouts, sections, auth screens, mockups
 and effects live in the frontend package, and foundation depends on no other `@flipova/*` package.
 `npm run boundary` (run by `npm test` and CI) reads the imports and fails on: another `@flipova/*` import; a
-frontend folder under `components/`; a layer importing one above it (`theme` < `contract` < `providers` <
+frontend folder under `src/`; a layer importing one above it (`theme` < `contract` < `providers` <
 `ui`, where `ui` reaches only the flipova provider); a provider importing another; an optional peer imported
 outside its own provider; the flipova provider importing anything but `react` and `react-native`.
 
@@ -279,14 +291,14 @@ swap the two. The component runs in an iframe of exactly that size, so what it d
 `useWindowDimensions` see the stage, and a modal, a drawer or a toast covers the stage, never the page. The full screen
 button enlarges the stage to the whole screen (Escape leaves it) and puts the playground controls beside it.
 
-Nothing is copied by hand: `showroom/src/generated/catalog.json` is read from `components/contract/types.ts` (props, types,
+Nothing is copied by hand: `showroom/src/generated/catalog.json` is read from `src/contract/types.ts` (props, types,
 the options of each union) and the page shows the sources and the coverage of the real files and adapters, so they cannot
 drift. Adding a component to the contract fails `npm run showroom:gen:check` (CI) until the catalogue is regenerated, the
-component has a family in `scripts/gen-showroom.js` and an example in `showroom/examples/<Name>.example.tsx`; the example
+component has a family in `scripts/generate/gen-showroom.js` and an example in `showroom/examples/<Name>.example.tsx`; the example
 is the code the page shows, and it must render (`showroom/showroom.test.tsx`).
 
 Each preview runs in a page of its own (an iframe), because a provider brings global styles of its own (tamagui) or
-needs its own CSS (gluestack and reusables are styled by Tailwind classes, compiled here with `tailwind.config.js`).
+needs its own CSS (gluestack and reusables are styled by Tailwind classes, compiled here with `showroom/tailwind.config.js`).
 On the web the showroom puts those classes on the DOM node itself instead of NativeWind: the look is the one of an app,
 not a proof of NativeWind.
 

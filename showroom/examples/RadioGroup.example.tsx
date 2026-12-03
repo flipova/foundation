@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { RadioGroup } from '../../components/ui';
+import { RadioGroup } from '../../src/ui';
 
 export default function Example() {
   const [value, setValue] = useState('monthly');

@@ -6,15 +6,7 @@ import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
   {
-    ignores: [
-      'dist/**',
-      'node_modules/**',
-      'website/**',
-      'design/tools/**',
-      'scripts/**',
-      'coverage/**',
-      '*.config.js',
-    ],
+    ignores: ['dist/**', 'node_modules/**', 'website/**', 'cli/**', 'scripts/**', 'coverage/**', '*.config.js'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -56,14 +48,19 @@ export default tseslint.config(
   {
     // `any` is an error in the code this package writes (contract, flipova, unified ui, showroom): they are typed today and stay
     // so. The vendored gluestack catalogue keeps it as a warning, capped by `--max-warnings` in `npm run lint` so that it only goes down.
-    files: ['components/contract/**', 'components/providers/flipova/**', 'components/ui/**', 'showroom/**'],
+    files: ['src/contract/**', 'src/providers/flipova/**', 'src/ui/**', 'showroom/**'],
     ignores: ['**/*.test.{ts,tsx}'],
     rules: { '@typescript-eslint/no-explicit-any': 'error' },
   },
   {
-    // Presets et configs CommonJS du dépôt (tailwind.config.js, tokens.js…).
+    // Presets et configs CommonJS du dépôt (showroom/tailwind.config.js, tokens.js, the CLI…).
     files: ['**/*.js', '**/*.cjs'],
     rules: { 'no-undef': 'off' },
+  },
+  {
+    // The Tailwind config is read by Tailwind itself, as CommonJS, and cannot be an ES module.
+    files: ['showroom/tailwind.config.js'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   prettier,
 );

@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Link } from '../../components/ui';
+import { Link } from '../../src/ui';
 
 export default function Example() {
   return <Link href="https://github.com/flipova/foundation">foundation on GitHub</Link>;

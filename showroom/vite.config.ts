@@ -29,7 +29,7 @@ export default defineConfig(({ command }) => ({
   css: {
     postcss: {
       plugins: [
-        require('tailwindcss')({ config: path.resolve(root, 'tailwind.config.js') }),
+        require('tailwindcss')({ config: path.resolve(__dirname, 'tailwind.config.js') }),
         require('autoprefixer')(),
       ],
     },

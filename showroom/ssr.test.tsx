@@ -2,8 +2,8 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import { UI_NAMES } from '../components/contract';
-import { FlipovaProvider } from '../components/providers';
+import { UI_NAMES } from '../src/contract';
+import { FlipovaProvider } from '../src/providers';
 
 /**
  * Server rendering (Next.js, Remix, any SSR): there is no window and no document, as in a real server. Every example must

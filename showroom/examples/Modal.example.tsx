@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { Modal, Button, Text } from '../../components/ui';
+import { Modal, Button, Text } from '../../src/ui';
 
 export default function Example() {
   const [visible, setVisible] = useState(false);

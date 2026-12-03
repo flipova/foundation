@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Spinner, HStack } from '../../components/ui';
+import { Spinner, HStack } from '../../src/ui';
 
 export default function Example() {
   return (

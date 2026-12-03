@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Heading, VStack } from '../../components/ui';
+import { Heading, VStack } from '../../src/ui';
 
 export default function Example() {
   return (

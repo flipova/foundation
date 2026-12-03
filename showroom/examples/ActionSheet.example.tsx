@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { ActionSheet, Button } from '../../components/ui';
+import { ActionSheet, Button } from '../../src/ui';
 
 export default function Example() {
   const [visible, setVisible] = useState(false);

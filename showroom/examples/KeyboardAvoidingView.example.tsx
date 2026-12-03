@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { KeyboardAvoidingView, Input } from '../../components/ui';
+import { KeyboardAvoidingView, Input } from '../../src/ui';
 
 export default function Example() {
   return (
