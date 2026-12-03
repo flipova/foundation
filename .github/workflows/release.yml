@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:48a45dcadaf01c94 sha256:50c54913b6e8cb99
+# corral-pipeline v4 kind:node ci:f1af49fbc478c1d7 sha256:0bbda6cbcc9802e1
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -110,7 +110,9 @@ jobs:
       - name: typecheck
         run: npm run typecheck
       - name: codegen
-        run: "npm run design:gen:check"
+        run: |
+          npm run design:gen:check
+          npm run showroom:gen:check
       - name: test
         run: npm test
       - name: build
@@ -248,8 +250,8 @@ jobs:
         uses: ./ci/lib/docs-site
         with:
           directory: website
-          install: "npm ci || npm install --no-audit --no-fund"
-          build: npm run build
+          install: "(cd .. && npm ci) && (npm ci || npm install --no-audit --no-fund)"
+          build: "(cd .. && npm run showroom:build) && npm run build"
           output: build
           node-version: "22"
   pages:

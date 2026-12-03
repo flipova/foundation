@@ -14,3 +14,4 @@ dist/
 .env.local
 .env.*.local
 !.env.example
+website/static/showroom/
