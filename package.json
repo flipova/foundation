@@ -16,74 +16,104 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "browser": "./dist/index.js",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "default": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     },
     "./ui": {
-      "types": "./dist/ui/index.d.ts",
-      "browser": "./dist/ui/index.js",
-      "import": "./dist/ui/index.mjs",
-      "require": "./dist/ui/index.js",
-      "default": "./dist/ui/index.js"
+      "import": {
+        "types": "./dist/ui/index.d.mts",
+        "default": "./dist/ui/index.mjs"
+      },
+      "require": {
+        "types": "./dist/ui/index.d.ts",
+        "default": "./dist/ui/index.js"
+      }
     },
     "./contract": {
-      "types": "./dist/contract/index.d.ts",
-      "browser": "./dist/contract/index.js",
-      "import": "./dist/contract/index.mjs",
-      "require": "./dist/contract/index.js",
-      "default": "./dist/contract/index.js"
+      "import": {
+        "types": "./dist/contract/index.d.mts",
+        "default": "./dist/contract/index.mjs"
+      },
+      "require": {
+        "types": "./dist/contract/index.d.ts",
+        "default": "./dist/contract/index.js"
+      }
     },
     "./providers": {
-      "types": "./dist/providers/index.d.ts",
-      "browser": "./dist/providers/index.js",
-      "import": "./dist/providers/index.mjs",
-      "require": "./dist/providers/index.js",
-      "default": "./dist/providers/index.js"
+      "import": {
+        "types": "./dist/providers/index.d.mts",
+        "default": "./dist/providers/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/index.d.ts",
+        "default": "./dist/providers/index.js"
+      }
     },
     "./providers/flipova": {
-      "types": "./dist/providers/flipova/index.d.ts",
-      "browser": "./dist/providers/flipova/index.js",
-      "import": "./dist/providers/flipova/index.mjs",
-      "require": "./dist/providers/flipova/index.js",
-      "default": "./dist/providers/flipova/index.js"
+      "import": {
+        "types": "./dist/providers/flipova/index.d.mts",
+        "default": "./dist/providers/flipova/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/flipova/index.d.ts",
+        "default": "./dist/providers/flipova/index.js"
+      }
     },
     "./providers/gluestack": {
-      "types": "./dist/providers/gluestack/index.d.ts",
-      "browser": "./dist/providers/gluestack/index.js",
-      "import": "./dist/providers/gluestack/index.mjs",
-      "require": "./dist/providers/gluestack/index.js",
-      "default": "./dist/providers/gluestack/index.js"
+      "import": {
+        "types": "./dist/providers/gluestack/index.d.mts",
+        "default": "./dist/providers/gluestack/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/gluestack/index.d.ts",
+        "default": "./dist/providers/gluestack/index.js"
+      }
     },
     "./providers/gluestack/ui": {
-      "types": "./dist/providers/gluestack/ui/index.d.ts",
-      "browser": "./dist/providers/gluestack/ui/index.js",
-      "import": "./dist/providers/gluestack/ui/index.mjs",
-      "require": "./dist/providers/gluestack/ui/index.js",
-      "default": "./dist/providers/gluestack/ui/index.js"
+      "import": {
+        "types": "./dist/providers/gluestack/ui/index.d.mts",
+        "default": "./dist/providers/gluestack/ui/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/gluestack/ui/index.d.ts",
+        "default": "./dist/providers/gluestack/ui/index.js"
+      }
     },
     "./providers/paper": {
-      "types": "./dist/providers/paper/index.d.ts",
-      "browser": "./dist/providers/paper/index.js",
-      "import": "./dist/providers/paper/index.mjs",
-      "require": "./dist/providers/paper/index.js",
-      "default": "./dist/providers/paper/index.js"
+      "import": {
+        "types": "./dist/providers/paper/index.d.mts",
+        "default": "./dist/providers/paper/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/paper/index.d.ts",
+        "default": "./dist/providers/paper/index.js"
+      }
     },
     "./providers/tamagui": {
-      "types": "./dist/providers/tamagui/index.d.ts",
-      "browser": "./dist/providers/tamagui/index.js",
-      "import": "./dist/providers/tamagui/index.mjs",
-      "require": "./dist/providers/tamagui/index.js",
-      "default": "./dist/providers/tamagui/index.js"
+      "import": {
+        "types": "./dist/providers/tamagui/index.d.mts",
+        "default": "./dist/providers/tamagui/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/tamagui/index.d.ts",
+        "default": "./dist/providers/tamagui/index.js"
+      }
     },
     "./providers/reusables": {
-      "types": "./dist/providers/reusables/index.d.ts",
-      "browser": "./dist/providers/reusables/index.js",
-      "import": "./dist/providers/reusables/index.mjs",
-      "require": "./dist/providers/reusables/index.js",
-      "default": "./dist/providers/reusables/index.js"
+      "import": {
+        "types": "./dist/providers/reusables/index.d.mts",
+        "default": "./dist/providers/reusables/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/reusables/index.d.ts",
+        "default": "./dist/providers/reusables/index.js"
+      }
     },
     "./tokens": {
       "types": "./components/providers/gluestack/ui/gluestack-ui-provider/tokens.d.ts",
@@ -91,34 +121,54 @@
       "default": "./components/providers/gluestack/ui/gluestack-ui-provider/tokens.js"
     },
     "./web": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/web/index.mjs",
-      "require": "./dist/web/index.js",
-      "default": "./dist/web/index.js"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/web/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/web/index.js"
+      }
     },
     "./web/ui": {
-      "types": "./dist/ui/index.d.ts",
-      "import": "./dist/web/ui/index.mjs",
-      "require": "./dist/web/ui/index.js",
-      "default": "./dist/web/ui/index.js"
+      "import": {
+        "types": "./dist/ui/index.d.mts",
+        "default": "./dist/web/ui/index.mjs"
+      },
+      "require": {
+        "types": "./dist/ui/index.d.ts",
+        "default": "./dist/web/ui/index.js"
+      }
     },
     "./web/contract": {
-      "types": "./dist/contract/index.d.ts",
-      "import": "./dist/web/contract/index.mjs",
-      "require": "./dist/web/contract/index.js",
-      "default": "./dist/web/contract/index.js"
+      "import": {
+        "types": "./dist/contract/index.d.mts",
+        "default": "./dist/web/contract/index.mjs"
+      },
+      "require": {
+        "types": "./dist/contract/index.d.ts",
+        "default": "./dist/web/contract/index.js"
+      }
     },
     "./web/providers": {
-      "types": "./dist/providers/index.d.ts",
-      "import": "./dist/web/providers/index.mjs",
-      "require": "./dist/web/providers/index.js",
-      "default": "./dist/web/providers/index.js"
+      "import": {
+        "types": "./dist/providers/index.d.mts",
+        "default": "./dist/web/providers/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/index.d.ts",
+        "default": "./dist/web/providers/index.js"
+      }
     },
     "./web/providers/flipova": {
-      "types": "./dist/providers/flipova/index.d.ts",
-      "import": "./dist/web/providers/flipova/index.mjs",
-      "require": "./dist/web/providers/flipova/index.js",
-      "default": "./dist/web/providers/flipova/index.js"
+      "import": {
+        "types": "./dist/providers/flipova/index.d.mts",
+        "default": "./dist/web/providers/flipova/index.mjs"
+      },
+      "require": {
+        "types": "./dist/providers/flipova/index.d.ts",
+        "default": "./dist/web/providers/flipova/index.js"
+      }
     }
   },
   "publishConfig": {
@@ -143,7 +193,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup && npm run package:check",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build && npm run typecheck",
@@ -152,8 +202,8 @@
     "boundary:test": "node --test scripts/boundary.test.js",
     "docs:check": "node scripts/check-docs.js",
     "docs:test": "node --test scripts/docs.test.js",
-    "test": "npm run design:test && npm run boundary:test && npm run boundary && npm run layout:check && npm run deps:check && npm run web:check && npm run docs:test && npm run docs:check && vitest run",
-    "lint": "eslint .",
+    "test": "npm run design:test && npm run boundary:test && npm run boundary && npm run layout:check && npm run knip && npm run docs:test && npm run docs:check && vitest run --coverage",
+    "lint": "eslint . --max-warnings 365",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "design:gen": "node design/tools/cli.js gen",
@@ -175,7 +225,16 @@
     "showroom:build": "vite build --config showroom/vite.config.ts",
     "deps:check": "node scripts/check-deps.js",
     "web:check": "node scripts/check-web.js",
-    "layout:check": "node scripts/check-layout.js"
+    "layout:check": "node scripts/check-layout.js",
+    "build:only": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
+    "package:check": "npm run deps:check && npm run web:check && npm run publint && npm run attw && npm run size:check && npm run api:check",
+    "publint": "publint --strict",
+    "attw": "attw --pack . --ignore-rules cjs-resolves-to-esm --exclude-entrypoints ./tokens",
+    "size:check": "node scripts/check-size.js",
+    "api:check": "node scripts/check-api.js",
+    "api:update": "node scripts/check-api.js --update",
+    "knip": "knip",
+    "consumer:check": "node scripts/check-consumer.js"
   },
   "peerDependencies": {
     "@react-native-community/datetimepicker": ">=8.0.0",
@@ -185,14 +244,14 @@
     "expo-glass-effect": ">=55.0.0",
     "nativewind": ">=4.1.23",
     "react": ">=19.0.0 <20",
+    "react-dom": ">=19.0.0 <20",
     "react-native": ">=0.78.0",
     "react-native-gesture-handler": ">=2.16.1",
     "react-native-paper": ">=5.15.0",
     "react-native-reanimated": ">=3.16.0",
     "react-native-safe-area-context": ">=5.0.0",
     "react-native-svg": ">=15.0.0",
-    "react-native-web": ">=0.21.0",
-    "react-dom": ">=19.0.0 <20"
+    "react-native-web": ">=0.21.0"
   },
   "peerDependenciesMeta": {
     "@react-native-community/datetimepicker": {
@@ -236,9 +295,9 @@
     }
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.0",
     "@eslint/js": "^9.0.0",
     "@react-native-community/datetimepicker": "^9.2.1",
-    "@react-native/assets-registry": "^0.88.0",
     "@rn-primitives/switch": "^1.5.2",
     "@tamagui/core": "^3.2.2",
     "@testing-library/dom": "^10.4.2",
@@ -246,25 +305,24 @@
     "@testing-library/react": "^16.3.2",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.0.0",
-    "@types/prompts": "^2.4.9",
-    "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
-    "@types/uuid": "^10.0.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^10.6.1",
+    "esbuild": "^0.27.0",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-react": "^7.37.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "expo-glass-effect": "^57.0.4",
-    "fast-check": "^4.6.0",
     "happy-dom": "21.0.4",
     "js-yaml": "^5.2.1",
     "jsdom": "^29.1.1",
-    "lottie-react": "^2.4.1",
+    "knip": "^5.0.0",
     "nativewind": "^4.2.7",
     "postcss": "^8.5.28",
     "prettier": "^3.3.0",
-    "prompts": "^2.4.2",
+    "publint": "^0.3.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-native": "^0.88.1",
@@ -274,13 +332,11 @@
     "react-native-safe-area-context": "^5.10.1",
     "react-native-svg": "^15.15.5",
     "react-native-web": "^0.21.4",
-    "readable-stream": "^4.7.0",
     "tailwindcss": "^3.4.19",
-    "ts-morph": "^28.0.0",
     "tsup": "^8.5.0",
     "typescript": "^5.3.0",
     "typescript-eslint": "^8.0.0",
-    "uuid": "^14.0.2",
+    "vite": "^8.0.0",
     "vitest": "^4.1.2"
   },
   "keywords": [
@@ -320,6 +376,100 @@
     "url": "https://github.com/flipova/foundation/issues"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
+  },
+  "typesVersions": {
+    "*": {
+      "ui": [
+        "dist/ui/index.d.ts"
+      ],
+      "contract": [
+        "dist/contract/index.d.ts"
+      ],
+      "providers": [
+        "dist/providers/index.d.ts"
+      ],
+      "providers/flipova": [
+        "dist/providers/flipova/index.d.ts"
+      ],
+      "providers/gluestack": [
+        "dist/providers/gluestack/index.d.ts"
+      ],
+      "providers/gluestack/ui": [
+        "dist/providers/gluestack/ui/index.d.ts"
+      ],
+      "providers/paper": [
+        "dist/providers/paper/index.d.ts"
+      ],
+      "providers/tamagui": [
+        "dist/providers/tamagui/index.d.ts"
+      ],
+      "providers/reusables": [
+        "dist/providers/reusables/index.d.ts"
+      ],
+      "web": [
+        "dist/index.d.ts"
+      ],
+      "web/ui": [
+        "dist/ui/index.d.ts"
+      ],
+      "web/contract": [
+        "dist/contract/index.d.ts"
+      ],
+      "web/providers": [
+        "dist/providers/index.d.ts"
+      ],
+      "web/providers/flipova": [
+        "dist/providers/flipova/index.d.ts"
+      ],
+      "tokens": [
+        "components/providers/gluestack/ui/gluestack-ui-provider/tokens.d.ts"
+      ]
+    }
+  },
+  "sideEffects": false,
+  "type": "commonjs",
+  "knip": {
+    "entry": [
+      "components/**/index.{ts,tsx}",
+      "components/**/*.test.{ts,tsx}",
+      "scripts/*.js",
+      "design/tools/test/*.test.js",
+      "showroom/examples/*.example.tsx"
+    ],
+    "project": [
+      "components/**",
+      "build/**",
+      "scripts/**",
+      "design/tools/**",
+      "showroom/**",
+      "*.ts",
+      "*.js"
+    ],
+    "ignore": [
+      "build/stubs/**",
+      "components/**/*.web.tsx",
+      "components/theme/design-theme.ts",
+      "showroom/react-native-web-shim.tsx"
+    ],
+    "ignoreDependencies": [
+      "clsx",
+      "dom-helpers",
+      "react-stately",
+      "tailwind-merge",
+      "tailwind-variants",
+      "@types/js-yaml",
+      "expo"
+    ],
+    "ignoreIssues": {
+      "design/tools/lib/**": [
+        "exports",
+        "types"
+      ],
+      "components/providers/gluestack/**": [
+        "exports",
+        "types"
+      ]
+    }
   }
 }

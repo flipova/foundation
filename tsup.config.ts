@@ -16,6 +16,11 @@ const yamlPlugin = {
   },
 };
 
+// The maps point at the sources, which the package publishes (`components/`): copying them into every map doubled the package.
+const noSourcesContent = (options: { sourcesContent?: boolean }) => {
+  options.sourcesContent = false;
+};
+
 // Packages that must stay external (peer-resolved in the consumer's app)
 // rather than bundled into dist.
 const nativeExternal = [
@@ -71,6 +76,7 @@ export default defineConfig([
     external: sharedExternal,
     outDir: 'dist',
     esbuildPlugins: [yamlPlugin],
+    esbuildOptions: noSourcesContent,
   },
 
   // ── Web build: the same sources compiled for the web ────────────────────────────────────────────────────────
@@ -99,6 +105,7 @@ export default defineConfig([
     outDir: 'dist/web',
     esbuildPlugins: [yamlPlugin, esbuildReactNativeWeb],
     esbuildOptions(options) {
+      noSourcesContent(options);
       options.resolveExtensions = packageWebExtensions;
     },
   },

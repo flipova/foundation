@@ -31,7 +31,7 @@ const ROOT = {
   'tsconfig.json': 'TypeScript',
   'tsup.config.ts': 'the package build (tsup looks for it here)',
   'vitest.config.ts': 'the tests (vitest looks for it here)',
-  'eslint.config.js': 'ESLint',
+  'eslint.config.mjs': 'ESLint',
   'tailwind.config.js': 'Tailwind: the showroom and gluestack classes',
   'postcss.config.js': 'PostCSS, for Tailwind',
   'gluestack-ui.config.json': 'the gluestack CLI',

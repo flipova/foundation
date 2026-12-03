@@ -7,6 +7,7 @@
  *   npx flipova-design adopt           copy the registries into the project (it then owns its design system)
  *   npx flipova-design gui [--port N] [--no-open]   edit the registries visually (local, nothing leaves the machine)
  *   npx flipova-design where           print the resolved paths (diagnostics)
+ *   npx flipova-design doctor          check the install: one copy of React and of each native module, versions, peers
  *   npx flipova-design gen [--check|--list]   compile tokens/themes -> config.ts + tokens.js
  *   npx flipova-design check [--list-rules] [--sync-version] [-v]   determinism rules + XSD
  *   npx flipova-design verify          the committed canonical index matches the registries
@@ -418,19 +419,22 @@ function main() {
     printWhere();
     return 0;
   }
+  if (command === 'doctor') return require('./lib/doctor').run({ root: PROJECT_ROOT });
   if (command === 'adopt') {
     adopt(args.includes('--force'));
     return 0;
   }
   if (command === 'gui') return gui(args);
   if (command === undefined) {
-    process.stderr.write('Usage: npx flipova-design <init|adopt|gui|where|gen|check|verify|canonical|lint|pipeline>\n');
+    process.stderr.write(
+      'Usage: npx flipova-design <init|adopt|gui|where|doctor|gen|check|verify|canonical|lint|pipeline>\n',
+    );
     return 2;
   }
   const code = tool(command, args);
   if (code === null) {
     process.stderr.write(
-      `Unknown command: ${command}\nAvailable: init, inject, adopt, gui, where, gen, check, verify, canonical, lint, pipeline\n`,
+      `Unknown command: ${command}\nAvailable: init, inject, adopt, gui, where, doctor, gen, check, verify, canonical, lint, pipeline\n`,
     );
     return 2;
   }

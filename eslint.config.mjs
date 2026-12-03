@@ -54,6 +54,13 @@ export default tseslint.config(
     },
   },
   {
+    // `any` is an error in the code this package writes (contract, flipova, unified ui, showroom): they are typed today and stay
+    // so. The vendored gluestack catalogue keeps it as a warning, capped by `--max-warnings` in `npm run lint` so that it only goes down.
+    files: ['components/contract/**', 'components/providers/flipova/**', 'components/ui/**', 'showroom/**'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-explicit-any': 'error' },
+  },
+  {
     // Presets et configs CommonJS du dépôt (tailwind.config.js, tokens.js…).
     files: ['**/*.js', '**/*.cjs'],
     rules: { 'no-undef': 'off' },
