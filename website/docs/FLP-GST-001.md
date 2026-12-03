@@ -17,7 +17,7 @@ sidebar_label: "Démarrer avec Foundation"
 ## 1. Avant de commencer
 
 - Node.js 22 ou supérieur et npm.
-- Une application React Native (Expo ou non) avec React 18+ et React Native 0.72+.
+- Une application React Native (Expo ou non) avec React 19 et React Native 0.78+ (le package est testé avec React 19.3 et React Native 0.88). Sur le web, react-native-web 0.21+.
 - Un dépôt git propre est recommandé : `adopt` et `gen` créent des fichiers dans votre projet.
 
 Durée estimée : 10 minutes.

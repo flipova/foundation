@@ -4,8 +4,10 @@ import { Toast, VStack } from '../../components/ui';
 export default function Example() {
   return (
     <VStack space="2">
+      <Toast title="Alex started following you" description="Just now" />
       <Toast title="Saved" description="Your changes are live." variant="success" />
-      <Toast title="Offline" description="We will retry." variant="warning" />
+      <Toast title="Offline" description="We will retry when you are back." variant="warning" />
+      <Toast title="Upload failed" description="The file is larger than 10 MB." variant="error" />
     </VStack>
   );
 }

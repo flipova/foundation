@@ -23,7 +23,7 @@ export const AnimatedHeight: React.FC<AnimatedHeightProps> = ({ isExpanded, chil
   // Update progress when isExpanded changes
   React.useEffect(() => {
     progress.value = withTiming(isExpanded ? 1 : 0, { duration });
-  }, [isExpanded, duration]);
+  }, [isExpanded, duration, progress]);
 
   const animatedStyle = useAnimatedStyle(() => {
     const height = progress.value * measuredHeight.value;

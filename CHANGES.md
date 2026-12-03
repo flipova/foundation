@@ -2,6 +2,49 @@
 
 ## Unreleased
 
+- **Alerts and toasts: a new look.** No border, no transparent tint, no side bar any more: a solid card in the theme's own colour
+  (`muted` for an alert, `popover` and a soft shadow for a toast, light and dark) and one coloured element, a round badge with a
+  mark (`i`, `✓`, `!`, `✕`), the way a social app's notifications look. `FeedbackRecipe` gains `icon`, `glyph` and `content`; new
+  `feedbackMark` and `onColor` (white on the badge unless it is so light that white falls under 3:1). _Breaking for a recipe's
+  reader:_ a plain toast's `accent` is now the brand colour (it was the border colour).
+- **Structure.** One place for the web compilation rules, `build/web.ts`, read by vitest, the showroom and tsup (they each carried
+  a copy of the aliases, the extensions and the JSX plugin). `test-support/` becomes `build/stubs/`, `vitest.setup.ts` moves to
+  `build/`. New `npm run layout:check` (in `npm test`): every entry at the root is listed with its purpose, a new one fails. DOCS.md has
+  the repository map and its rules. The showroom shows the web import next to the React Native one.
+- **Compilation for the web.** New exports `@flipova/foundation/web`, `/web/ui`, `/web/contract`, `/web/providers` and
+  `/web/providers/flipova`: the same sources compiled with `react-native` rewritten to `react-native-web` and the `.web.tsx` variants
+  first, so a web app (Vite, webpack, Next.js, server rendering) needs no alias, Babel plugin or resolver setting. `react-dom` is a new
+  optional peer. `npm run web:check` (in `npm test`) fails on a `react-native` import in `dist/web` or when it does not server-render.
+  `npm run build` now empties `dist/` first. The providers with a native module have no web build.
+- **Audit: dependency model, React / React Native mixing, security.** _Breaking for some apps, see below._
+  - `react` becomes `>=19.0.0 <20` and `react-native` `>=0.78.0` (they were `>=18` and `>=0.72`, never tested together: the
+    package is built and tested with React 19.3 and React Native 0.88). react-native-web goes from 0.19 (which accepts React 18 only)
+    to 0.21.
+  - **`react`, the native modules and `react-native-web` are no longer dependencies.** `react-native-reanimated`,
+    `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker` and
+    `react-native-web` are optional peers (the app owns the one copy; an app using only flipova installs none of them).
+    `npm run deps:check` (in `npm test`) fails when the built package imports something undeclared, when a native module or React is a
+    dependency, when a name is both, or when a dependency is imported by nothing.
+  - 15 dependencies nobody imported are removed (`@dnd-kit/*`, `@radix-ui/*`, `motion`, `lottie-react`, `qrcode`, `zustand`, `immer`,
+    `lucide-react`, `react-aria`, `class-variance-authority`, `csstype`, `@gluestack/ui-next-adapter`…). `@gluestack-ui/core` goes from
+    4.0.0-alpha to 5.x. `@types/react-native` (an empty stub) is removed.
+  - `npm audit`: 0 vulnerabilities for the package (was 9, one high: `ws`) and for `website/` (was 24, 17 critical: `serialize-javascript`,
+    `uuid`, `websocket-driver`, `tinypool`, through overrides).
+  - **Hooks.** The gluestack `TabsList` called hooks conditionally (5 violations of the rules of hooks) and four effects had missing or
+    superfluous dependencies: fixed. `rules-of-hooks` and `exhaustive-deps` are now lint errors (the React Compiler rules of
+    eslint-plugin-react-hooks 7 are warnings).
+  - **Web.** The gluestack web provider (`index.web.tsx`) did not export `createGluestackUIProvider` nor the theme contexts that the adapter
+    imports (a crash on web bundlers only) and called `classList.remove` with an empty string, which browsers reject: both fixed, and a test
+    compares the exports of the two variants. The test and showroom resolvers take a library's `.web.js` first, as a web bundler does
+    (react-native-web 0.21's `findNodeHandle` throws on the native file).
+  - Dead imports and statements removed; the documentation (README, DOCS.md, public documents v1.1) states the supported versions, the
+    dependency model and the new troubleshooting entries.
+
+- **Showroom: a bigger, resizable stage, with full screen.** The stage is an iframe of exactly the size of the viewport you
+  choose (drag handles with keyboard support, width and height fields, Phone / Tablet / Laptop presets, swap, reload, open on its
+  own, full screen with Escape), so overlays, media queries and window dimensions are held inside it. The playground controls and
+  the JSX moved from the preview page to the showroom (the preview only renders the props it receives). New layout: dark sidebar,
+  provider segmented control, family-grouped home, copyable import. Three React Compiler lint errors of the showroom are fixed.
 - **The showroom: a living page for all the components.** `npm run showroom:dev` / `showroom:build`. For each of the 57
   components of the contract: the real component rendered with the provider (flipova, gluestack, reusables, paper, tamagui)
   and the theme (light/dark, every variant) you pick, a playground whose controls are generated from its props, an

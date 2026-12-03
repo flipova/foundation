@@ -46,7 +46,15 @@ Dans le dossier `design/` de votre application (quatre fichiers XML). Le package
 
 **Le package fonctionne-t-il sur le web ?**
 
-Le fournisseur flipova cible React Native. Les tests s'exécutent avec react-native-web, mais le rendu sur appareil n'est pas vérifié.
+Le fournisseur flipova cible React Native et fonctionne sur le web avec react-native-web 0.21+. Le showroom (`npm run showroom:dev`) rend les 57 composants avec les cinq fournisseurs dans un navigateur. Le rendu sur appareil n'est pas vérifié par les tests.
+
+**J'ai l'erreur « Invalid hook call » ou deux copies de React.**
+
+L'application a plus d'une copie de `react` (souvent par un lien local ou un monorepo). `npm ls react` doit n'en montrer qu'une. Le package ne dépend ni de `react` ni de `react-native` : ce sont des dépendances homologues, c'est à votre application de n'en garder qu'une.
+
+**Sur le web : « findNodeHandle is not supported on web ».**
+
+react-native-web 0.21 refuse `findNodeHandle`. Les bibliothèques fournissent une variante `.web` qui n'en a pas besoin : votre bundler web doit résoudre les extensions `.web.js` avant `.js` (c'est le cas de Metro avec le web, de webpack avec `resolve.extensions` et de Vite si vous les ajoutez).
 
 ## 4. Obtenir de l'aide
 

@@ -3,7 +3,6 @@
 import React, { useCallback, useMemo } from 'react';
 import { View, Pressable, TextInput, Text, Platform, Modal } from 'react-native';
 import DateTimePickerNative from '@react-native-community/datetimepicker';
-import { tva } from '@gluestack-ui/utils/nativewind-utils';
 import { withStyleContext, useStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { createDateTimePicker, DateTimePickerProvider, useDateTimePicker } from './creator';

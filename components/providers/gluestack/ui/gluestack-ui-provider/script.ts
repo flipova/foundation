@@ -12,7 +12,7 @@ export const script = (mode: string, themeId: string, modeClass: string) => {
     // the light/dark CLASS is kept alongside it so Tailwind's dark: variants
     // keep working while a seasonal palette is mounted.
     documentElement.setAttribute('data-theme', themeId);
-    documentElement.classList.remove('light', 'dark', modeClass);
+    documentElement.classList.remove('light', 'dark', ...(modeClass ? [modeClass] : []));
     documentElement.classList.add(resolved);
     if (themeId !== resolved) {
       documentElement.classList.add(modeClass);

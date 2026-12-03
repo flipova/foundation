@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { createCalendar, type ICalendarProps, type CalendarMode, type CalendarMarkers } from './creator';
+import { createCalendar, type ICalendarProps } from './creator';
 import { cssInterop } from 'nativewind';
 import {
   calendarStyle,

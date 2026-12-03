@@ -15,6 +15,7 @@ const Animated = {
   createAnimatedComponent: passthrough,
 };
 export default Animated;
+export const useAnimatedScrollHandler = (_handlers?: unknown) => undefined;
 export const useSharedValue = <T,>(v: T) => React.useRef({ value: v }).current;
 export const useAnimatedStyle = (fn: () => object) => fn();
 export const withTiming = <T,>(v: T) => v;

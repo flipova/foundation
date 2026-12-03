@@ -36,7 +36,14 @@ export default tseslint.config(
     settings: { react: { version: 'detect' } },
     rules: {
       ...react.configs.recommended.rules,
-      ...reactHooks.configs.recommended.rules,
+      // The two classic rules are errors: a hook called conditionally, or a missing dependency, is a real bug, and the code
+      // is clean today, so the CI keeps it that way. The React Compiler rules of v7 stay warnings: they flag patterns the
+      // compiler cannot optimise (Reanimated's `shared.value = x` is reported as a mutation, which it is not).
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+      'react-hooks/immutability': 'warn',
+      'react-hooks/refs': 'warn',
+      'react-hooks/set-state-in-effect': 'warn',
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
       'no-undef': 'off', // TypeScript s'en charge
@@ -44,9 +51,6 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       // Dette : composants anonymes (à nommer).
       'react/display-name': 'warn',
-      // ⚠️ BUGS RÉELS (hooks appelés conditionnellement) : à corriger en priorité,
-      // puis à repasser en `error` pour que la CI les empêche de revenir.
-      'react-hooks/rules-of-hooks': 'warn',
     },
   },
   {

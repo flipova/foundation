@@ -41,6 +41,21 @@ export default () => (
 Switch library by changing `flipova` to `paper`, `tamagui`, `reusables` or `gluestack`
 (each imported from `@flipova/foundation/providers/<name>`). Nothing else changes.
 
+## Compatibility
+
+|                | Supported                             |
+| :------------- | :------------------------------------ |
+| React          | 19 (`>=19.0.0 <20`), tested with 19.3 |
+| React Native   | `>=0.78`, tested with 0.88            |
+| Web            | react-native-web `>=0.21`             |
+| Node (tooling) | 22 or later                           |
+
+Outside that range nothing is tested. `react` and `react-native` are **peer dependencies and never dependencies**: an app has
+exactly one copy of each, and so of every native module (reanimated, gesture-handler, safe-area-context, svg, datetimepicker),
+which are optional peers needed only by the gluestack provider. The root, `/ui`, `/providers` and `/providers/flipova` need
+nothing but `react` and `react-native`. `npm run deps:check` verifies this on the built package. On the web, your bundler must
+resolve a library's `.web.js` before its `.js` (Metro, webpack and Vite with the extensions do).
+
 ## Where things are
 
 ```
@@ -89,7 +104,7 @@ has a file for every name, the unified `ui` exports every name, adapters declare
 Honest limits: four gluestack modules (bottomsheet, date-time-picker, image-viewer, slider) cannot be loaded by
 the test environment (native-only or missing dependencies), so no gluestack wrapper is declared for them. The
 animation libraries gluestack's overlays use (react-native-reanimated, @legendapp/motion) are replaced in tests by
-stand-ins in `test-support/` (plain views, no animation): what is verified is the gluestack component and its
+stand-ins in `build/stubs/` (plain views, no animation): what is verified is the gluestack component and its
 wrapper, not the animation. Components gluestack has but that still fall back (Accordion, Menu, Popover, Select,
 Tabs, Toast, Tooltip...) are listed with the reason in COMPONENTS.md; adding a wrapper is: write it in the adapter,
 add it to its `components`, `npm run components:doc`.
@@ -111,6 +126,26 @@ Only that sub-path imports the library, which is an **optional peer dependency**
 | `@flipova/foundation/providers/reusables` | React Native Reusables | `@rn-primitives/switch` |
 | `@flipova/foundation/providers/paper`     | React Native Paper     | `react-native-paper`    |
 | `@flipova/foundation/providers/tamagui`   | Tamagui                | `@tamagui/core`         |
+
+### Compiled for the web
+
+Every other entry point above is the React Native build: a web app has to alias `react-native` to `react-native-web` itself.
+The `/web/*` entries are the same sources compiled for the web, so it needs nothing:
+
+```tsx
+import { Button, FlipovaProvider } from '@flipova/foundation/web';
+```
+
+| Sub-path                                                                       | Same code as                                                     |
+| :----------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| `/web`, `/web/ui`, `/web/contract`, `/web/providers`, `/web/providers/flipova` | the root, `/ui`, `/contract`, `/providers`, `/providers/flipova` |
+
+`react-native` is compiled to `react-native-web` and a component's `.web.tsx` variant wins over its native file, so Vite, webpack
+and Next.js (server rendering included) import it with no alias, no Babel plugin and no resolver setting. Peers: `react`,
+`react-dom` and `react-native-web` (>= 0.21). Pick one family: `/web/*` has its own contract and adapters, so do not mix
+`/web/ui` with `/providers`. gluestack, paper, tamagui and reusables are styled by the app's own toolchain and have no web
+build here. `npm run web:check` verifies `dist/web` (no `react-native` import, and it server-renders as CommonJS and as an ES
+module with `react-native` made unreachable).
 
 ## The design is yours
 
@@ -207,6 +242,12 @@ npm run showroom:build    # builds it into website/static/showroom (the docs bui
 npm run showroom:gen      # rewrites the catalogue from the contract (and the stub of a new example)
 ```
 
+The stage is a resizable viewport: drag its right edge, bottom edge or corner (or focus a handle and use the arrow keys,
+Shift for bigger steps), type a width and a height, take a preset (Phone 390 × 844, Tablet 768 × 1024, Laptop 1280 × 800) or
+swap the two. The component runs in an iframe of exactly that size, so what it draws is held inside it: media queries and
+`useWindowDimensions` see the stage, and a modal, a drawer or a toast covers the stage, never the page. The full screen
+button enlarges the stage to the whole screen (Escape leaves it) and puts the playground controls beside it.
+
 Nothing is copied by hand: `showroom/src/generated/catalog.json` is read from `components/contract/types.ts` (props, types,
 the options of each union) and the page shows the sources and the coverage of the real files and adapters, so they cannot
 drift. Adding a component to the contract fails `npm run showroom:gen:check` (CI) until the catalogue is regenerated, the
@@ -223,7 +264,7 @@ not a proof of NativeWind.
 - [DOCS.md](DOCS.md): the maintainer guide (setup, architecture, tests, releasing, conformity).
 - [COMPONENTS.md](COMPONENTS.md): the generated coverage table of the five providers.
 - [The showroom](#the-showroom): every component, live, with its code, props and sources.
-- Public documentation: `documentation/v1.0/` (French, written from the public templates of `flipova.assets` with
+- Public documentation: `documentation/v1.1/` (French, written from the public templates of `flipova.assets` with
   `corral docs`) published as a Docusaurus site from `website/` (`corral docs docusaurus --repo foundation`).
 - `npm run docs:check` keeps all of the above consistent with the code (see [DOCS.md](DOCS.md#11-public-documentation)).
 

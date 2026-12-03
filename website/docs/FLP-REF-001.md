@@ -60,6 +60,11 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 | `@flipova/foundation/providers` | Cœur des fournisseurs | Non |
 | `@flipova/foundation/providers/flipova` | Fournisseur flipova (57 composants) | Non |
 | `@flipova/foundation/providers/gluestack` | Adaptateur gluestack | Non |
+| `@flipova/foundation/web` | Version compilée pour le web (index, composants, FlipovaProvider, hooks) : `react-native` devient `react-native-web` | Non |
+| `@flipova/foundation/web/ui` | Version compilée pour le web (composants unifiés) : `react-native` devient `react-native-web` | Non |
+| `@flipova/foundation/web/contract` | Version compilée pour le web (types et recettes) : `react-native` devient `react-native-web` | Non |
+| `@flipova/foundation/web/providers` | Version compilée pour le web (cœur des fournisseurs) : `react-native` devient `react-native-web` | Non |
+| `@flipova/foundation/web/providers/flipova` | Version compilée pour le web (fournisseur flipova) : `react-native` devient `react-native-web` | Non |
 | `@flipova/foundation/providers/gluestack/ui` | Catalogue gluestack complet | Non |
 | `@flipova/foundation/providers/paper` | Adaptateur react-native-paper | Non |
 | `@flipova/foundation/providers/tamagui` | Adaptateur tamagui | Non |
@@ -77,7 +82,11 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 
 Hooks : `useResolvedTheme`, `useAdapter`, `useProviderName`, `useComponents`.
 
-**Dépendances facultatives** : `react-native-paper`, `@tamagui/core`, `@rn-primitives/switch`, `nativewind`, `lucide-react`, `expo`, `expo-glass-effect`, `react-dom`.
+**Dépendances homologues obligatoires** : `react` (19.x) et `react-native` (0.78+). Elles ne sont jamais des dépendances du package : deux copies de React provoquent l'erreur « Invalid hook call », deux copies d'un module natif un plantage.
+
+**Compilation web.** `/web/*` est le même code que la racine, `/ui`, `/contract`, `/providers` et `/providers/flipova`, compilé avec `react-native-web` : une application Vite, webpack ou Next.js (rendu serveur compris) l'importe sans alias, sans plugin Babel et sans réglage de résolution. Elle demande `react`, `react-dom` et `react-native-web` (≥ 0.21). Il faut choisir une famille et s'y tenir : le contrat et les adaptateurs de `/web/*` ne sont pas ceux de `/ui`, donc on ne mélange pas `@flipova/foundation/web/ui` avec `@flipova/foundation/providers`. Les fournisseurs gluestack, paper, tamagui et reusables n'ont pas de version compilée : ils sont habillés par la chaîne de build de l'application. `npm run web:check` vérifie le dossier `dist/web`.
+
+**Dépendances homologues facultatives** : `react-native-paper`, `@tamagui/core`, `@rn-primitives/switch`, `nativewind`, `expo`, `expo-glass-effect`, `react-native-web`, et, pour le fournisseur gluestack, `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker`. La racine, `/ui`, `/providers` et `/providers/flipova` n'importent que `react` et `react-native` ; `npm run deps:check` le vérifie sur le package construit.
 
 ## 5. Codes de sortie et erreurs
 

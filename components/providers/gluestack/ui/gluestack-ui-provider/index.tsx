@@ -74,7 +74,7 @@ export function createGluestackUIProvider(theme: GluestackTheme) {
     // back to the mode keeps a theme set without variants working untouched.
     const resolvedMode = mode === 'system' ? (colorScheme ?? 'light') : mode;
     const themeId = resolveThemeId(variantMap, variant, resolvedMode);
-    const mountedTheme = React.useMemo(() => ({ themeId, themeIds }), [themeId, themeIds]);
+    const mountedTheme = React.useMemo(() => ({ themeId, themeIds }), [themeId]);
 
     return (
       <View
