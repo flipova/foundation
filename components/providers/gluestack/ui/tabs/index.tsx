@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef, useMemo } from 'react';
 import { createTabs, TabsContext } from './creator';
 import { PrimitiveIcon, UIIcon } from '@gluestack-ui/core/icon/creator';
 import { tva, withStyleContext, useStyleContext, type VariantProps } from '@gluestack-ui/utils/nativewind-utils';
@@ -17,7 +17,7 @@ import { TabsAnimatedIndicator } from './TabsAnimatedIndicator';
 const SCOPE = 'TABS';
 const AnimatedView = Animated.createAnimatedComponent(View);
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
-Platform.OS === 'web' ? (cssInterop as any)(AnimatedView, { className: { target: 'style' } }) : AnimatedView;
+if (Platform.OS === 'web') (cssInterop as any)(AnimatedView, { className: { target: 'style' } });
 /** Styles */
 
 const tabsStyle = tva({
@@ -143,9 +143,11 @@ const TabsList = React.forwardRef<React.ComponentRef<typeof UITabs.List>, ITabsL
 
     const flatListRef = useRef<any>(null);
 
-    if (!context) return null;
-
-    const { orientation, setScrollOffset, selectedKey, listRef } = context;
+    // Every hook runs on every render (rules of hooks): the missing-context exit comes after the last of them.
+    const orientation = context?.orientation;
+    const setScrollOffset = context?.setScrollOffset;
+    const selectedKey = context?.selectedKey;
+    const listRef = context?.listRef;
 
     // Shared value for indicator sync
     const animatedScrollOffset = useSharedValue(0);
@@ -187,19 +189,18 @@ const TabsList = React.forwardRef<React.ComponentRef<typeof UITabs.List>, ITabsL
     }, [selectedKey, orientation, children]);
 
     /**
-     * Native animated scroll handler (ONLY for iOS / Android)
+     * Native animated scroll handler (ONLY used on iOS / Android). The hook itself is always called; only its use
+     * depends on the platform.
      */
-    const nativeScrollHandler =
-      Platform.OS === 'web'
-        ? undefined
-        : useAnimatedScrollHandler({
-            onScroll: (event) => {
-              'worklet';
-              const x = event.contentOffset.x;
-              animatedScrollOffset.value = x;
-              runOnJS(setScrollOffset)(x);
-            },
-          });
+    const animatedScrollHandler = useAnimatedScrollHandler({
+      onScroll: (event) => {
+        'worklet';
+        const x = event.contentOffset.x;
+        animatedScrollOffset.value = x;
+        if (setScrollOffset) runOnJS(setScrollOffset)(x);
+      },
+    });
+    const nativeScrollHandler = Platform.OS === 'web' ? undefined : animatedScrollHandler;
 
     /**
      * Web scroll handler (JS thread)
@@ -207,7 +208,7 @@ const TabsList = React.forwardRef<React.ComponentRef<typeof UITabs.List>, ITabsL
     const handleWebScroll = (e: any) => {
       const x = e.nativeEvent.contentOffset.x;
       animatedScrollOffset.value = x;
-      setScrollOffset(x);
+      setScrollOffset?.(x);
     };
 
     /**
@@ -224,6 +225,8 @@ const TabsList = React.forwardRef<React.ComponentRef<typeof UITabs.List>, ITabsL
         indicator: childArray.find((child: any) => child?.type?.displayName === 'TabsIndicator'),
       };
     }, [children]);
+
+    if (!context) return null;
 
     if (orientation === 'horizontal') {
       return (

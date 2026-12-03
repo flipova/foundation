@@ -34,7 +34,8 @@ export default defineConfig(({ command }) => ({
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'production'),
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js', '.mjs', '.json'],
+    // the `.web.js` of a library is what a web bundler picks (see vitest.config.ts); the vendored `.web.tsx` stay out
+    extensions: ['.web.mjs', '.web.js', '.web.jsx', '.tsx', '.ts', '.js', '.mjs', '.jsx', '.json'],
     alias: {
       'react-native': path.resolve(__dirname, 'react-native-web-shim.tsx'),
       'react-native-paper': 'react-native-paper/lib/module/index.js',

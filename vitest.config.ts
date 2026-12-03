@@ -19,6 +19,9 @@ export default defineConfig({
   // React Native code is exercised through react-native-web: same components, a DOM to render into.
   // react-native-paper's CommonJS entry would `require('react-native')` behind the alias's back: take its ES build.
   resolve: {
+    // a library's `.web.js` file is the one a web bundler picks (gluestack's findNodeHandle, for one: react-native-web 0.21 throws on the
+    // native one). Only the JS ones: the `.web.tsx` of the vendored gluestack catalogue are not part of what the adapter loads.
+    extensions: ['.web.mjs', '.web.js', '.web.jsx', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
     alias: {
       'react-native': 'react-native-web',
       'react-native-paper': 'react-native-paper/lib/module/index.js',
