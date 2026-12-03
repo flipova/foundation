@@ -40,7 +40,11 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 # 3. Corrections
 
 - Le fournisseur reçoit désormais le thème par la propriété `theme` ; la documentation indiquait à tort `registry`.
-- Les dépendances `react-native` (obligatoire), `nativewind` et `lucide-react` (facultatives) sont déclarées correctement comme dépendances homologues.
+- Les dépendances `react-native` (obligatoire) et `nativewind` (facultative) sont déclarées correctement comme dépendances homologues.
+- Le Tabs gluestack appelait des hooks de façon conditionnelle (règle des hooks) : tous les hooks s'exécutent maintenant à chaque rendu.
+- Le fournisseur gluestack pour le web (`index.web.tsx`) n'exportait pas `createGluestackUIProvider` ni les contextes de thème que l'adaptateur importe, et `classList.remove` recevait une chaîne vide, ce que les navigateurs refusent : les deux sont corrigés, et un test compare les exports des deux variantes.
+- Les dépendances que le package n'importe pas (`@dnd-kit/*`, `@radix-ui/*`, `motion`, `lottie-react`, `qrcode`, `zustand`, `immer`, `lucide-react`, `react-aria`…) sont retirées : elles alourdissaient chaque application sans servir.
+- Les failles connues des dépendances (npm audit) sont corrigées, pour le package comme pour le site de documentation.
 <!-- corral:section:end id="sec-3" -->
 
 <!-- corral:section:start id="sec-4" type="section" title="Changements incompatibles et migration" level="1" order="4" after="sec-3" -->
@@ -52,6 +56,8 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 | Le catalogue gluestack est déplacé vers `providers/gluestack/ui`. | Imports directs de composants gluestack. | Utiliser les composants unifiés ou le sous-chemin `@flipova/foundation/providers/gluestack/ui`. |
 | `components/ui` devient la couche unifiée. | Imports internes de l'ancien dossier. | Importer depuis la racine ou depuis `/ui`. |
 | Les outils Python et `design/documentation.xml` sont supprimés. | Scripts qui les appelaient. | Utiliser la CLI Node `flipova-design`. |
+| `react` devient `>=19.0.0 <20` et `react-native` `>=0.78.0` (c'était `>=18` et `>=0.72`, jamais testés ensemble). | Applications en React 18 ou en React Native avant 0.78. | Passer à React 19 et React Native 0.78+, ou rester sur la série précédente. |
+| `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker` et `react-native-web` passent de dépendances à dépendances homologues facultatives. | Applications qui utilisaient le fournisseur gluestack sans les installer elles-mêmes. | Les installer dans l'application (`npx expo install …` ou `npm install …`) : une seule copie, la leur. |
 <!-- corral:section:end id="sec-4" -->
 
 <!-- corral:section:start id="sec-5" type="section" title="Dépréciations" level="1" order="5" after="sec-4" -->
@@ -65,7 +71,7 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 <!-- corral:section:start id="sec-6" type="section" title="Compatibilité" level="1" order="6" after="sec-5" -->
 # 6. Compatibilité
 
-Node.js 22 ou supérieur pour l'outillage ; React 18+ et React Native 0.72+. Les bibliothèques de fournisseurs sont facultatives.
+Node.js 22 ou supérieur pour l'outillage ; React 19 (19.0 à 19.x) et React Native 0.78+ (testé avec 0.88) ; react-native-web 0.21+ sur le web. Les bibliothèques de fournisseurs sont facultatives. Un mélange de versions hors de cette plage n'est pas testé.
 <!-- corral:section:end id="sec-6" -->
 
 <!-- corral:section:start id="sec-7" type="section" title="Mettre à jour" level="1" order="7" after="sec-6" -->

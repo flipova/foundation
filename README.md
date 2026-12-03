@@ -41,6 +41,21 @@ export default () => (
 Switch library by changing `flipova` to `paper`, `tamagui`, `reusables` or `gluestack`
 (each imported from `@flipova/foundation/providers/<name>`). Nothing else changes.
 
+## Compatibility
+
+|                | Supported                             |
+| :------------- | :------------------------------------ |
+| React          | 19 (`>=19.0.0 <20`), tested with 19.3 |
+| React Native   | `>=0.78`, tested with 0.88            |
+| Web            | react-native-web `>=0.21`             |
+| Node (tooling) | 22 or later                           |
+
+Outside that range nothing is tested. `react` and `react-native` are **peer dependencies and never dependencies**: an app has
+exactly one copy of each, and so of every native module (reanimated, gesture-handler, safe-area-context, svg, datetimepicker),
+which are optional peers needed only by the gluestack provider. The root, `/ui`, `/providers` and `/providers/flipova` need
+nothing but `react` and `react-native`. `npm run deps:check` verifies this on the built package. On the web, your bundler must
+resolve a library's `.web.js` before its `.js` (Metro, webpack and Vite with the extensions do).
+
 ## Where things are
 
 ```
@@ -223,7 +238,7 @@ not a proof of NativeWind.
 - [DOCS.md](DOCS.md): the maintainer guide (setup, architecture, tests, releasing, conformity).
 - [COMPONENTS.md](COMPONENTS.md): the generated coverage table of the five providers.
 - [The showroom](#the-showroom): every component, live, with its code, props and sources.
-- Public documentation: `documentation/v1.0/` (French, written from the public templates of `flipova.assets` with
+- Public documentation: `documentation/v1.1/` (French, written from the public templates of `flipova.assets` with
   `corral docs`) published as a Docusaurus site from `website/` (`corral docs docusaurus --repo foundation`).
 - `npm run docs:check` keeps all of the above consistent with the code (see [DOCS.md](DOCS.md#11-public-documentation)).
 

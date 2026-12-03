@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- **Audit: dependency model, React / React Native mixing, security.** _Breaking for some apps, see below._
+  - `react` becomes `>=19.0.0 <20` and `react-native` `>=0.78.0` (they were `>=18` and `>=0.72`, never tested together: the
+    package is built and tested with React 19.3 and React Native 0.88). react-native-web goes from 0.19 (which accepts React 18 only)
+    to 0.21.
+  - **`react`, the native modules and `react-native-web` are no longer dependencies.** `react-native-reanimated`,
+    `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker` and
+    `react-native-web` are optional peers (the app owns the one copy; an app using only flipova installs none of them).
+    `npm run deps:check` (in `npm test`) fails when the built package imports something undeclared, when a native module or React is a
+    dependency, when a name is both, or when a dependency is imported by nothing.
+  - 15 dependencies nobody imported are removed (`@dnd-kit/*`, `@radix-ui/*`, `motion`, `lottie-react`, `qrcode`, `zustand`, `immer`,
+    `lucide-react`, `react-aria`, `class-variance-authority`, `csstype`, `@gluestack/ui-next-adapter`…). `@gluestack-ui/core` goes from
+    4.0.0-alpha to 5.x. `@types/react-native` (an empty stub) is removed.
+  - `npm audit`: 0 vulnerabilities for the package (was 9, one high: `ws`) and for `website/` (was 24, 17 critical: `serialize-javascript`,
+    `uuid`, `websocket-driver`, `tinypool`, through overrides).
+  - **Hooks.** The gluestack `TabsList` called hooks conditionally (5 violations of the rules of hooks) and four effects had missing or
+    superfluous dependencies: fixed. `rules-of-hooks` and `exhaustive-deps` are now lint errors (the React Compiler rules of
+    eslint-plugin-react-hooks 7 are warnings).
+  - **Web.** The gluestack web provider (`index.web.tsx`) did not export `createGluestackUIProvider` nor the theme contexts that the adapter
+    imports (a crash on web bundlers only) and called `classList.remove` with an empty string, which browsers reject: both fixed, and a test
+    compares the exports of the two variants. The test and showroom resolvers take a library's `.web.js` first, as a web bundler does
+    (react-native-web 0.21's `findNodeHandle` throws on the native file).
+  - Dead imports and statements removed; the documentation (README, DOCS.md, public documents v1.1) states the supported versions, the
+    dependency model and the new troubleshooting entries.
 - **The showroom: a living page for all the components.** `npm run showroom:dev` / `showroom:build`. For each of the 57
   components of the contract: the real component rendered with the provider (flipova, gluestack, reusables, paper, tamagui)
   and the theme (light/dark, every variant) you pick, a playground whose controls are generated from its props, an

@@ -77,7 +77,9 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 
 Hooks : `useResolvedTheme`, `useAdapter`, `useProviderName`, `useComponents`.
 
-**Dépendances facultatives** : `react-native-paper`, `@tamagui/core`, `@rn-primitives/switch`, `nativewind`, `lucide-react`, `expo`, `expo-glass-effect`, `react-dom`.
+**Dépendances homologues obligatoires** : `react` (19.x) et `react-native` (0.78+). Elles ne sont jamais des dépendances du package : deux copies de React provoquent l'erreur « Invalid hook call », deux copies d'un module natif un plantage.
+
+**Dépendances homologues facultatives** : `react-native-paper`, `@tamagui/core`, `@rn-primitives/switch`, `nativewind`, `expo`, `expo-glass-effect`, `react-native-web`, et, pour le fournisseur gluestack, `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker`. La racine, `/ui`, `/providers` et `/providers/flipova` n'importent que `react` et `react-native` ; `npm run deps:check` le vérifie sur le package construit.
 
 ## 5. Codes de sortie et erreurs
 
