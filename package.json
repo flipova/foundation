@@ -307,7 +307,7 @@
     "@rn-primitives/switch": "^1.5.2",
     "@tamagui/core": "^3.2.2",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.0.0",
