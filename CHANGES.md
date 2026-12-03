@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 3.2.0
 
 - **One command: `npx flipova-design` opens the editor, and the repository is reorganised.**
   - _The editor does it all._ Without an argument, a terminal opens it (a script or CI gets the usage and exit code 2, so nothing
@@ -103,7 +103,7 @@
 
 Versions follow SemVer with the channels `alpha → beta → rc → stable` (see [DOCS.md](DOCS.md#8-releasing-with-corral)).
 
-## 3.0.0 (next, breaking)
+## 3.0.0 (breaking)
 
 A new architecture: one UI contract, five providers, themes that belong to the app.
 

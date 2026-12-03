@@ -18,9 +18,9 @@ Nouveautés · Corrections · Migration
 <!-- corral:section:start id="sec-1" type="section" title="Résumé" level="1" order="1" after="cover" -->
 # 1. Résumé
 
-Version : <!--auto:product.version-->2.4.4<!--/auto-->
+Version : <!--auto:product.version-->3.2.0<!--/auto-->
 
-La version 3.0.0 (en préparation) introduit une nouvelle architecture : un contrat unique de 57 composants, cinq fournisseurs et des thèmes qui appartiennent à l'application. Elle comporte des changements incompatibles avec la série 2.x.
+La série 3 (3.0, 3.1 puis 3.2, version actuelle) apporte une nouvelle architecture : un contrat unique de 57 composants, cinq fournisseurs et des thèmes qui appartiennent à l'application. Elle comporte des changements incompatibles avec la série 2.x, détaillés à la section 4. La version 3.2.0 ajoute l'éditeur à commande unique (`npx flipova-design`), la compilation web, l'optimisation du package et la réorganisation du dépôt.
 <!-- corral:section:end id="sec-1" -->
 
 <!-- corral:section:start id="sec-2" type="section" title="Nouveautés" level="1" order="2" after="sec-1" -->

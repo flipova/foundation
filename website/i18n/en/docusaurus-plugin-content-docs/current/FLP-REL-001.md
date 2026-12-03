@@ -22,9 +22,9 @@ What's new · Fixes · Migration
 
 ## 1. Summary
 
-Version: 2.4.4
+Version : 3.2.0
 
-Version 3.0.0 (in preparation) introduces a new architecture: a single contract of 57 components, five providers and themes that belong to the application. It contains changes that are incompatible with the 2.x series.
+La série 3 (3.0, 3.1 puis 3.2, version actuelle) apporte une nouvelle architecture : un contrat unique de 57 composants, cinq fournisseurs et des thèmes qui appartiennent à l'application. Elle comporte des changements incompatibles avec la série 2.x, détaillés à la section 4. La version 3.2.0 ajoute l'éditeur à commande unique (`npx flipova-design`), la compilation web, l'optimisation du package et la réorganisation du dépôt.
 
 ## 2. What's new
 

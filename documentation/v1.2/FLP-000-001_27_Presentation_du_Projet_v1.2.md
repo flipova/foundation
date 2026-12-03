@@ -18,7 +18,7 @@ Outil · Bibliothèque · Documentation publique
 <!-- corral:section:start id="sec-1" type="section" title="En bref" level="1" order="1" after="cover" -->
 # 1. En bref
 
-<!--auto:product.description-->Provider-agnostic UI contract and design toolchain: 57 components over flipova, gluestack, reusables, paper and tamagui, themed from the app's own XML registries.<!--/auto-->
+<!--auto:product.description-->Foundation of the Flipova design system: a provider-agnostic UI contract (57 components), five providers (flipova, gluestack, reusables, paper, tamagui), and a registry-driven theming toolchain with a local GUI.<!--/auto-->
 
 Foundation est la couche de base d'une application React Native : un contrat unique de 57 composants, cinq fournisseurs (flipova, gluestack, reusables, paper, tamagui) et l'outillage qui transforme les registres de design XML de votre application en fichiers de thème. Vous écrivez `<Button>` une seule fois ; la bibliothèque qui le dessine se choisit en une ligne.
 
