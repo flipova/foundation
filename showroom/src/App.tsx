@@ -241,7 +241,10 @@ function Page({ info, settings }: { info: ComponentInfo; settings: Settings }) {
       {tab === 'example' && <Source title="Example" file={`showroom/examples/${info.name}.example.tsx`} open />}
 
       <h2>Use it</h2>
+      <p className="hint">React Native</p>
       <CopyImport text={`import { ${info.name} } from '@flipova/foundation/ui';`} />
+      <p className="hint">Web, compiled with react-native-web: no alias to configure</p>
+      <CopyImport text={`import { ${info.name} } from '@flipova/foundation/web/ui';`} />
       <ul className="coverage" aria-label="Implementation per provider">
         {PROVIDERS.map((p) => (
           <li key={p} className={`m-${cov?.marks[p] ?? 'wait'}`}>

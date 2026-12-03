@@ -681,3 +681,9 @@ body.embedded {
     scroll-behavior: smooth;
   }
 }
+
+.hint {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
