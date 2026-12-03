@@ -1,9 +1,9 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
-import { UI_NAMES } from '../components/contract';
-import { FlipovaProvider } from '../components/providers';
-import { flipova } from '../components/providers/flipova';
+import { UI_NAMES } from '../src/contract';
+import { FlipovaProvider } from '../src/providers';
+import { flipova } from '../src/providers/flipova';
 import catalog from './src/generated/catalog.json';
 import { initialValues, jsx } from './src/playground';
 import type { ComponentInfo } from './src/catalog';

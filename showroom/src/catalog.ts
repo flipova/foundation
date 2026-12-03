@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { UiName } from '../../components/contract';
+import type { UiName } from '../../src/contract';
 import generated from './generated/catalog.json';
 
 export interface PropInfo {
@@ -28,11 +28,7 @@ const examples = import.meta.glob('../examples/*.example.tsx', { eager: true }) 
   { default: ComponentType; playground?: Record<string, unknown> }
 >;
 const sources = import.meta.glob(
-  [
-    '../examples/*.example.tsx',
-    '../../components/providers/flipova/components/*.tsx',
-    '../../components/contract/recipes/*.ts',
-  ],
+  ['../examples/*.example.tsx', '../../src/providers/flipova/components/*.tsx', '../../src/contract/recipes/*.ts'],
   { query: '?raw', import: 'default' },
 ) as Record<string, () => Promise<string>>;
 

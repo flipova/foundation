@@ -16,7 +16,7 @@
   gluestack-ui / nativewind CSS variable names (the part after the two-dash
   prefix), so the design registry and the runtime theme config speak the same
   language: `flipova-design gen` turns this file into the CSS variables of
-  components/providers/gluestack/ui/gluestack-ui-provider/config.ts.
+  src/providers/gluestack/ui/gluestack-ui-provider/config.ts.
 
   ROLE NAMING:
   A role id is a CSS variable name without its two-dash prefix, e.g. the role

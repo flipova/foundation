@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { InputAccessoryView, Text } from '../../components/ui';
+import { InputAccessoryView, Text } from '../../src/ui';
 
 export default function Example() {
   return (

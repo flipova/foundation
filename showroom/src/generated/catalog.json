@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "components/contract/types.ts",
+  "generatedFrom": "src/contract/types.ts",
   "components": [
     {
       "name": "Accordion",
@@ -54,8 +54,8 @@
           "kind": "array"
         }
       ],
-      "implementation": "components/providers/flipova/components/Accordion.tsx",
-      "recipe": "components/contract/recipes/accordion.ts"
+      "implementation": "src/providers/flipova/components/Accordion.tsx",
+      "recipe": "src/contract/recipes/accordion.ts"
     },
     {
       "name": "ActionSheet",
@@ -106,7 +106,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/ActionSheet.tsx",
+      "implementation": "src/providers/flipova/components/ActionSheet.tsx",
       "recipe": null
     },
     {
@@ -150,8 +150,8 @@
           ]
         }
       ],
-      "implementation": "components/providers/flipova/components/Alert.tsx",
-      "recipe": "components/contract/recipes/feedback.ts"
+      "implementation": "src/providers/flipova/components/Alert.tsx",
+      "recipe": "src/contract/recipes/feedback.ts"
     },
     {
       "name": "AlertDialog",
@@ -223,8 +223,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/AlertDialog.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/AlertDialog.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "Avatar",
@@ -274,8 +274,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Avatar.tsx",
-      "recipe": "components/contract/recipes/avatar.ts"
+      "implementation": "src/providers/flipova/components/Avatar.tsx",
+      "recipe": "src/contract/recipes/avatar.ts"
     },
     {
       "name": "Badge",
@@ -311,8 +311,8 @@
           ]
         }
       ],
-      "implementation": "components/providers/flipova/components/Badge.tsx",
-      "recipe": "components/contract/recipes/badge.ts"
+      "implementation": "src/providers/flipova/components/Badge.tsx",
+      "recipe": "src/contract/recipes/badge.ts"
     },
     {
       "name": "BottomSheet",
@@ -356,7 +356,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/BottomSheet.tsx",
+      "implementation": "src/providers/flipova/components/BottomSheet.tsx",
       "recipe": null
     },
     {
@@ -380,7 +380,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Box.tsx",
+      "implementation": "src/providers/flipova/components/Box.tsx",
       "recipe": null
     },
     {
@@ -460,8 +460,8 @@
           ]
         }
       ],
-      "implementation": "components/providers/flipova/components/Button.tsx",
-      "recipe": "components/contract/recipes/button.ts"
+      "implementation": "src/providers/flipova/components/Button.tsx",
+      "recipe": "src/contract/recipes/button.ts"
     },
     {
       "name": "Calendar",
@@ -523,8 +523,8 @@
           ]
         }
       ],
-      "implementation": "components/providers/flipova/components/Calendar.tsx",
-      "recipe": "components/contract/recipes/calendar.ts"
+      "implementation": "src/providers/flipova/components/Calendar.tsx",
+      "recipe": "src/contract/recipes/calendar.ts"
     },
     {
       "name": "Card",
@@ -558,8 +558,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Card.tsx",
-      "recipe": "components/contract/recipes/card.ts"
+      "implementation": "src/providers/flipova/components/Card.tsx",
+      "recipe": "src/contract/recipes/card.ts"
     },
     {
       "name": "Center",
@@ -582,8 +582,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Center.tsx",
-      "recipe": "components/contract/recipes/layout.ts"
+      "implementation": "src/providers/flipova/components/Center.tsx",
+      "recipe": "src/contract/recipes/layout.ts"
     },
     {
       "name": "Checkbox",
@@ -641,8 +641,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Checkbox.tsx",
-      "recipe": "components/contract/recipes/checkbox.ts"
+      "implementation": "src/providers/flipova/components/Checkbox.tsx",
+      "recipe": "src/contract/recipes/checkbox.ts"
     },
     {
       "name": "DateTimePicker",
@@ -707,7 +707,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/DateTimePicker.tsx",
+      "implementation": "src/providers/flipova/components/DateTimePicker.tsx",
       "recipe": null
     },
     {
@@ -735,8 +735,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Divider.tsx",
-      "recipe": "components/contract/recipes/divider.ts"
+      "implementation": "src/providers/flipova/components/Divider.tsx",
+      "recipe": "src/contract/recipes/divider.ts"
     },
     {
       "name": "Drawer",
@@ -784,8 +784,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Drawer.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/Drawer.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "Fab",
@@ -845,8 +845,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Fab.tsx",
-      "recipe": "components/contract/recipes/fab.ts"
+      "implementation": "src/providers/flipova/components/Fab.tsx",
+      "recipe": "src/contract/recipes/fab.ts"
     },
     {
       "name": "FlatList",
@@ -897,7 +897,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/FlatList.tsx",
+      "implementation": "src/providers/flipova/components/FlatList.tsx",
       "recipe": null
     },
     {
@@ -956,8 +956,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/FormControl.tsx",
-      "recipe": "components/contract/recipes/formcontrol.ts"
+      "implementation": "src/providers/flipova/components/FormControl.tsx",
+      "recipe": "src/contract/recipes/formcontrol.ts"
     },
     {
       "name": "Grid",
@@ -994,8 +994,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Grid.tsx",
-      "recipe": "components/contract/recipes/layout.ts"
+      "implementation": "src/providers/flipova/components/Grid.tsx",
+      "recipe": "src/contract/recipes/layout.ts"
     },
     {
       "name": "Heading",
@@ -1040,8 +1040,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Heading.tsx",
-      "recipe": "components/contract/recipes/heading.ts"
+      "implementation": "src/providers/flipova/components/Heading.tsx",
+      "recipe": "src/contract/recipes/heading.ts"
     },
     {
       "name": "HStack",
@@ -1071,7 +1071,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/HStack.tsx",
+      "implementation": "src/providers/flipova/components/HStack.tsx",
       "recipe": null
     },
     {
@@ -1141,8 +1141,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Icon.tsx",
-      "recipe": "components/contract/recipes/icon.ts"
+      "implementation": "src/providers/flipova/components/Icon.tsx",
+      "recipe": "src/contract/recipes/icon.ts"
     },
     {
       "name": "Image",
@@ -1206,8 +1206,8 @@
           "kind": "number"
         }
       ],
-      "implementation": "components/providers/flipova/components/Image.tsx",
-      "recipe": "components/contract/recipes/layout.ts"
+      "implementation": "src/providers/flipova/components/Image.tsx",
+      "recipe": "src/contract/recipes/layout.ts"
     },
     {
       "name": "ImageBackground",
@@ -1237,7 +1237,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/ImageBackground.tsx",
+      "implementation": "src/providers/flipova/components/ImageBackground.tsx",
       "recipe": null
     },
     {
@@ -1282,8 +1282,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/ImageViewer.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/ImageViewer.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "Input",
@@ -1355,8 +1355,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Input.tsx",
-      "recipe": "components/contract/recipes/input.ts"
+      "implementation": "src/providers/flipova/components/Input.tsx",
+      "recipe": "src/contract/recipes/input.ts"
     },
     {
       "name": "InputAccessoryView",
@@ -1379,7 +1379,7 @@
           "kind": "node"
         }
       ],
-      "implementation": "components/providers/flipova/components/InputAccessoryView.tsx",
+      "implementation": "src/providers/flipova/components/InputAccessoryView.tsx",
       "recipe": null
     },
     {
@@ -1403,7 +1403,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/KeyboardAvoidingView.tsx",
+      "implementation": "src/providers/flipova/components/KeyboardAvoidingView.tsx",
       "recipe": null
     },
     {
@@ -1441,8 +1441,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Link.tsx",
-      "recipe": "components/contract/recipes/link.ts"
+      "implementation": "src/providers/flipova/components/Link.tsx",
+      "recipe": "src/contract/recipes/link.ts"
     },
     {
       "name": "LiquidGlass",
@@ -1465,8 +1465,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/LiquidGlass.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/LiquidGlass.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "Menu",
@@ -1496,8 +1496,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Menu.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/Menu.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "Modal",
@@ -1541,8 +1541,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Modal.tsx",
-      "recipe": "components/contract/recipes/modal.ts"
+      "implementation": "src/providers/flipova/components/Modal.tsx",
+      "recipe": "src/contract/recipes/modal.ts"
     },
     {
       "name": "Popover",
@@ -1586,8 +1586,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Popover.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/Popover.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "Portal",
@@ -1603,7 +1603,7 @@
           "kind": "node"
         }
       ],
-      "implementation": "components/providers/flipova/components/Portal.tsx",
+      "implementation": "src/providers/flipova/components/Portal.tsx",
       "recipe": null
     },
     {
@@ -1648,7 +1648,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Pressable.tsx",
+      "implementation": "src/providers/flipova/components/Pressable.tsx",
       "recipe": null
     },
     {
@@ -1691,8 +1691,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Progress.tsx",
-      "recipe": "components/contract/recipes/progress.ts"
+      "implementation": "src/providers/flipova/components/Progress.tsx",
+      "recipe": "src/contract/recipes/progress.ts"
     },
     {
       "name": "RadioGroup",
@@ -1754,7 +1754,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/RadioGroup.tsx",
+      "implementation": "src/providers/flipova/components/RadioGroup.tsx",
       "recipe": null
     },
     {
@@ -1778,7 +1778,7 @@
           "kind": "function"
         }
       ],
-      "implementation": "components/providers/flipova/components/RefreshControl.tsx",
+      "implementation": "src/providers/flipova/components/RefreshControl.tsx",
       "recipe": null
     },
     {
@@ -1802,7 +1802,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/SafeAreaView.tsx",
+      "implementation": "src/providers/flipova/components/SafeAreaView.tsx",
       "recipe": null
     },
     {
@@ -1833,7 +1833,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/ScrollView.tsx",
+      "implementation": "src/providers/flipova/components/ScrollView.tsx",
       "recipe": null
     },
     {
@@ -1871,7 +1871,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/SectionList.tsx",
+      "implementation": "src/providers/flipova/components/SectionList.tsx",
       "recipe": null
     },
     {
@@ -1937,8 +1937,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Select.tsx",
-      "recipe": "components/contract/recipes/select.ts"
+      "implementation": "src/providers/flipova/components/Select.tsx",
+      "recipe": "src/contract/recipes/select.ts"
     },
     {
       "name": "Skeleton",
@@ -1975,8 +1975,8 @@
           "kind": "other"
         }
       ],
-      "implementation": "components/providers/flipova/components/Skeleton.tsx",
-      "recipe": "components/contract/recipes/skeleton.ts"
+      "implementation": "src/providers/flipova/components/Skeleton.tsx",
+      "recipe": "src/contract/recipes/skeleton.ts"
     },
     {
       "name": "Slider",
@@ -2041,8 +2041,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Slider.tsx",
-      "recipe": "components/contract/recipes/slider.ts"
+      "implementation": "src/providers/flipova/components/Slider.tsx",
+      "recipe": "src/contract/recipes/slider.ts"
     },
     {
       "name": "Spinner",
@@ -2077,8 +2077,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Spinner.tsx",
-      "recipe": "components/contract/recipes/spinner.ts"
+      "implementation": "src/providers/flipova/components/Spinner.tsx",
+      "recipe": "src/contract/recipes/spinner.ts"
     },
     {
       "name": "StatusBar",
@@ -2099,7 +2099,7 @@
           ]
         }
       ],
-      "implementation": "components/providers/flipova/components/StatusBar.tsx",
+      "implementation": "src/providers/flipova/components/StatusBar.tsx",
       "recipe": null
     },
     {
@@ -2156,8 +2156,8 @@
           "kind": "boolean"
         }
       ],
-      "implementation": "components/providers/flipova/components/Switch.tsx",
-      "recipe": "components/contract/recipes/switch.ts"
+      "implementation": "src/providers/flipova/components/Switch.tsx",
+      "recipe": "src/contract/recipes/switch.ts"
     },
     {
       "name": "Table",
@@ -2194,8 +2194,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Table.tsx",
-      "recipe": "components/contract/recipes/table.ts"
+      "implementation": "src/providers/flipova/components/Table.tsx",
+      "recipe": "src/contract/recipes/table.ts"
     },
     {
       "name": "Tabs",
@@ -2232,8 +2232,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Tabs.tsx",
-      "recipe": "components/contract/recipes/tabs.ts"
+      "implementation": "src/providers/flipova/components/Tabs.tsx",
+      "recipe": "src/contract/recipes/tabs.ts"
     },
     {
       "name": "Text",
@@ -2304,8 +2304,8 @@
           "kind": "boolean"
         }
       ],
-      "implementation": "components/providers/flipova/components/Text.tsx",
-      "recipe": "components/contract/recipes/text.ts"
+      "implementation": "src/providers/flipova/components/Text.tsx",
+      "recipe": "src/contract/recipes/text.ts"
     },
     {
       "name": "Textarea",
@@ -2377,8 +2377,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Textarea.tsx",
-      "recipe": "components/contract/recipes/textarea.ts"
+      "implementation": "src/providers/flipova/components/Textarea.tsx",
+      "recipe": "src/contract/recipes/textarea.ts"
     },
     {
       "name": "Toast",
@@ -2429,8 +2429,8 @@
           ]
         }
       ],
-      "implementation": "components/providers/flipova/components/Toast.tsx",
-      "recipe": "components/contract/recipes/feedback.ts"
+      "implementation": "src/providers/flipova/components/Toast.tsx",
+      "recipe": "src/contract/recipes/feedback.ts"
     },
     {
       "name": "Tooltip",
@@ -2460,8 +2460,8 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/Tooltip.tsx",
-      "recipe": "components/contract/recipes/overlay.ts"
+      "implementation": "src/providers/flipova/components/Tooltip.tsx",
+      "recipe": "src/contract/recipes/overlay.ts"
     },
     {
       "name": "View",
@@ -2484,7 +2484,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/View.tsx",
+      "implementation": "src/providers/flipova/components/View.tsx",
       "recipe": null
     },
     {
@@ -2536,7 +2536,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/VirtualizedList.tsx",
+      "implementation": "src/providers/flipova/components/VirtualizedList.tsx",
       "recipe": null
     },
     {
@@ -2567,7 +2567,7 @@
           "kind": "string"
         }
       ],
-      "implementation": "components/providers/flipova/components/VStack.tsx",
+      "implementation": "src/providers/flipova/components/VStack.tsx",
       "recipe": null
     }
   ]

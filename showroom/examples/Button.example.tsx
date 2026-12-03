@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Button, HStack } from '../../components/ui';
+import { Button, HStack } from '../../src/ui';
 
 export default function Example() {
   return (

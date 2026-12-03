@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Table } from '../../components/ui';
+import { Table } from '../../src/ui';
 
 export default function Example() {
   return (

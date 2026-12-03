@@ -4,15 +4,15 @@ title: "Concepts et fonctionnement"
 sidebar_label: "Concepts et fonctionnement"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-CPT-001_30_Concepts_et_Fonctionnement_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-CPT-001_30_Concepts_et_Fonctionnement_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Concepts et fonctionnement |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Vue d'ensemble
 

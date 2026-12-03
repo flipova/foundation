@@ -8,7 +8,7 @@ const MAX_H = 1600;
 const DEFAULT_H = 480;
 
 /** `null` is "fill the space there is": the width of the page, or the whole screen once enlarged. */
-export interface Size {
+interface Size {
   w: number | null;
   h: number | null;
 }

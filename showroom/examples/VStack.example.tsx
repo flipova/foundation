@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { VStack, Badge } from '../../components/ui';
+import { VStack, Badge } from '../../src/ui';
 
 export default function Example() {
   return (

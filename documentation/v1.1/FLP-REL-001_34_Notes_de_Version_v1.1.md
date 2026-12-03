@@ -37,6 +37,7 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 - Compilation web : `@flipova/foundation/web` et ses sous-chemins (`/web/ui`, `/web/contract`, `/web/providers`, `/web/providers/flipova`) sont le même code compilé avec `react-native-web`, sans alias à configurer.
 - Alertes et notifications (`Alert`, `Toast`) redessinées : une carte pleine aux couleurs du thème, sans bordure ni fond transparent, et un badge rond coloré porteur d'une marque (`i`, `✓`, `!`, `✕`).
 - Showroom : une zone de rendu redimensionnable et plein écran, dans laquelle tout ce que le composant dessine reste contenu.
+- Optimisation : un `Button` importé pèse environ 4 ko gzip (13 ko avant), `adapter` devient facultatif, un composant de bibliothèque qui plante est remplacé par celui de flipova (`onComponentError`), une erreur de thème ne fait plus tomber l'application en production, et `npx flipova-design doctor` contrôle l'installation.
 - `npm run layout:check` : la racine du dépôt est fermée, chaque entrée y est justifiée.
 <!-- corral:section:end id="sec-2" -->
 

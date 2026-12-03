@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { FlatList, Text } from '../../components/ui';
+import { FlatList, Text } from '../../src/ui';
 
 const rows = ['Alpha', 'Beta', 'Gamma', 'Delta'];
 

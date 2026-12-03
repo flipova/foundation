@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Tooltip, Button } from '../../components/ui';
+import { Tooltip, Button } from '../../src/ui';
 
 export default function Example() {
   return (

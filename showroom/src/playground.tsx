@@ -8,7 +8,7 @@ import { isSimple, type ComponentInfo, type PropInfo } from './catalog';
 const primitive = (v: unknown) => ['string', 'number', 'boolean'].includes(typeof v);
 
 /** testID and accessibilityLabel are plumbing, not design: no control for them. */
-export const controllableOf = (info: ComponentInfo): PropInfo[] =>
+const controllableOf = (info: ComponentInfo): PropInfo[] =>
   info.props.filter((p) => isSimple(p) && p.name !== 'testID' && p.name !== 'accessibilityLabel');
 
 const sampleOf = (p: PropInfo, name: string): unknown =>

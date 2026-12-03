@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Textarea } from '../../components/ui';
+import { Textarea } from '../../src/ui';
 
 export default function Example() {
   return <Textarea placeholder="Tell us more" rows={4} />;

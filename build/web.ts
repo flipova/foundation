@@ -16,13 +16,13 @@ import { transformWithOxc, type Plugin } from 'vite';
 const root = path.resolve(__dirname, '..');
 
 /** Extensions tried in order by the test and showroom bundlers (the vendored `.web.tsx` stay out: the adapters load the JS ones). */
-export const webExtensions = ['.web.mjs', '.web.js', '.web.jsx', '.tsx', '.ts', '.js', '.mjs', '.jsx', '.json'];
+const webExtensions = ['.web.mjs', '.web.js', '.web.jsx', '.tsx', '.ts', '.js', '.mjs', '.jsx', '.json'];
 
 /** Extensions tried by the package build, where a component's own `.web.tsx` variant must win. */
 export const packageWebExtensions = ['.web.tsx', '.web.ts', '.web.js', '.tsx', '.ts', '.js', '.json'];
 
 /** The modules a test or the showroom cannot run for real, and what stands in for them. */
-export const nativeStubs: Record<string, string> = {
+const nativeStubs: Record<string, string> = {
   'react-native-svg': path.join(root, 'build/stubs/react-native-svg.tsx'),
   'react-native-reanimated': path.join(root, 'build/stubs/reanimated.tsx'),
   '@legendapp/motion': path.join(root, 'build/stubs/legend-motion.tsx'),
@@ -31,7 +31,7 @@ export const nativeStubs: Record<string, string> = {
 };
 
 /** react-native-paper's CommonJS entry would `require('react-native')` behind the alias: take its ES build. */
-export const paperEsm = 'react-native-paper/lib/module/index.js';
+const paperEsm = 'react-native-paper/lib/module/index.js';
 
 /** @rn-primitives and friends ship JSX untouched in their .js/.mjs builds: their consumers' bundlers compile it. */
 export const jsxInLibraries: Plugin = {

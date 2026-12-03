@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Image } from '../../components/ui';
+import { Image } from '../../src/ui';
 
 const photo =
   'data:image/svg+xml;utf8,' +

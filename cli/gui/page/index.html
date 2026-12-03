@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="flipova-token" content="__TOKEN__" />
+    <title>Flipova Design</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side">
+        <div class="brand">
+          <strong>Flipova Design</strong>
+          <small id="version"></small>
+        </div>
+        <nav id="nav" aria-label="Sections"></nav>
+      </aside>
+      <div class="content">
+        <header class="top">
+          <h1 id="title">Project</h1>
+          <span class="spacer"></span>
+          <span id="controls"></span>
+          <span class="badge" id="dirty"></span>
+          <button id="revert">Revert</button>
+          <button id="validate">Validate</button>
+          <button id="save" class="primary">Save</button>
+        </header>
+        <div id="banners"></div>
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/assets/js/main.js"></script>
+  </body>
+</html>

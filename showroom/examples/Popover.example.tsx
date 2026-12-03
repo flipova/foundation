@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Popover, Button, Text } from '../../components/ui';
+import { Popover, Button, Text } from '../../src/ui';
 
 export default function Example() {
   return (

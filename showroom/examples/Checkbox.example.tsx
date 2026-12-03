@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { Checkbox, VStack } from '../../components/ui';
+import { Checkbox, VStack } from '../../src/ui';
 
 export default function Example() {
   const [checked, setChecked] = useState(true);

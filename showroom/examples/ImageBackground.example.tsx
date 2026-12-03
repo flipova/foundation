@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { ImageBackground, Text } from '../../components/ui';
+import { ImageBackground, Text } from '../../src/ui';
 
 const bg =
   'data:image/svg+xml;utf8,' +

@@ -4,15 +4,15 @@ title: "Contribuer à Foundation"
 sidebar_label: "Contribuer à Foundation"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-CTB-001_33_Contribuer_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-CTB-001_33_Contribuer_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Contribuer à Foundation |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Bienvenue
 
@@ -27,18 +27,22 @@ npm install --no-package-lock --ignore-scripts
 npm test
 ```
 
-Prérequis : Node.js 22 ou supérieur et npm.
+Prérequis : Node.js 20 ou supérieur et npm.
 
 ## 3. Organisation du code
 
 | **Dossier** | **Contenu** |
 |-------------|-------------|
-| `components/theme/` | Thème généré à partir des registres. |
-| `components/contract/` | Types et recettes (fonctions pures). |
-| `components/providers/` | Cœur des fournisseurs, `rn-base/`, flipova, gluestack, reusables, paper, tamagui. |
-| `components/ui/` | Composants unifiés. |
-| `design/` | Registres XML, schéma et outillage (`tools/`). |
-| `scripts/` | Contrôle des frontières entre couches et gardes de cohérence. |
+| `src/theme/` | Thème généré à partir des registres. |
+| `src/contract/` | Types et recettes (fonctions pures). |
+| `src/providers/` | Cœur des fournisseurs, `rn-base/`, flipova, gluestack, reusables, paper, tamagui. |
+| `src/ui/` | Composants unifiés. |
+| `design/` | Les documents XML (jetons, thèmes, manifeste, schéma) : des données seulement. |
+| `cli/` | `flipova-design` : `commands/` (un fichier par commande), `core/` (génération, règles, XSD), `gui/` (l'éditeur), `templates/`, `test/`. |
+| `build/` | Les règles de compilation web (`web.ts`), les doublures de modules natifs (`stubs/`) et l'amorce des tests. |
+| `scripts/` | Rangés par rôle : `guards/` (contrôles qui font échouer la CI), `generate/` (générateurs), `ci/` (tout ce que la CI lance). |
+
+Chaque dossier fermé a son `README.md`, et la carte du dépôt de `DOCS.md` est générée : `npm run layout:check` échoue sur un fichier ou un dossier qui n'y figure pas, `npm run layout:update` réécrit les cartes. Pour ajouter une commande : un fichier dans `cli/commands/` et son nom dans `cli/commands/index.js`, l'aide et l'éditeur la reprennent seuls.
 
 ## 4. Conventions
 

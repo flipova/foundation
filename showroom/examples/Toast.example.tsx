@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Toast, VStack } from '../../components/ui';
+import { Toast, VStack } from '../../src/ui';
 
 export default function Example() {
   return (

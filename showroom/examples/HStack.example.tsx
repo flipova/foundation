@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { HStack, Badge } from '../../components/ui';
+import { HStack, Badge } from '../../src/ui';
 
 export default function Example() {
   return (

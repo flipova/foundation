@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { Pressable, Text } from '../../components/ui';
+import { Pressable, Text } from '../../src/ui';
 
 export default function Example() {
   const [count, setCount] = useState(0);

@@ -1,6 +1,6 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
 import { useState } from 'react';
-import { Select } from '../../components/ui';
+import { Select } from '../../src/ui';
 
 export default function Example() {
   const [value, setValue] = useState<string | undefined>();
