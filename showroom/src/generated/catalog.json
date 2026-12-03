@@ -1,0 +1,2574 @@
+{
+  "generatedFrom": "components/contract/types.ts",
+  "components": [
+    {
+      "name": "Accordion",
+      "category": "Data display",
+      "interface": "AccordionProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "AccordionItem[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "required": false,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((keys: string[]) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "type",
+          "type": "\"single\" | \"multiple\"",
+          "required": false,
+          "doc": "'single' opens one item at a time (default)",
+          "kind": "enum",
+          "options": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": false,
+          "doc": "the open items' keys; uncontrolled when omitted",
+          "kind": "array"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Accordion.tsx",
+      "recipe": "components/contract/recipes/accordion.ts"
+    },
+    {
+      "name": "ActionSheet",
+      "category": "Actions",
+      "interface": "ActionSheetProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "actions",
+          "type": "ActionSheetAction[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/ActionSheet.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Alert",
+      "category": "Feedback",
+      "interface": "AlertProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "FeedbackVariant",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "info",
+            "success",
+            "warning",
+            "error"
+          ]
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Alert.tsx",
+      "recipe": "components/contract/recipes/feedback.ts"
+    },
+    {
+      "name": "AlertDialog",
+      "category": "Overlays",
+      "interface": "AlertDialogProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "required": false,
+          "doc": "styles the confirm button as destructive",
+          "kind": "boolean"
+        },
+        {
+          "name": "onCancel",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "onConfirm",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/AlertDialog.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "Avatar",
+      "category": "Data display",
+      "interface": "AvatarProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "doc": "image URL; the initials of `name` are shown when it is missing or fails to load",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Avatar.tsx",
+      "recipe": "components/contract/recipes/avatar.ts"
+    },
+    {
+      "name": "Badge",
+      "category": "Data display",
+      "interface": "BadgeProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "BadgeVariant",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "default",
+            "secondary",
+            "destructive",
+            "outline"
+          ]
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Badge.tsx",
+      "recipe": "components/contract/recipes/badge.ts"
+    },
+    {
+      "name": "BottomSheet",
+      "category": "Overlays",
+      "interface": "BottomSheetProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/BottomSheet.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Box",
+      "category": "Layout",
+      "interface": "BoxProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Box.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Button",
+      "category": "Actions",
+      "interface": "ButtonProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "lg",
+            "default",
+            "icon"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "default",
+            "secondary",
+            "destructive",
+            "outline",
+            "ghost",
+            "link"
+          ]
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Button.tsx",
+      "recipe": "components/contract/recipes/button.ts"
+    },
+    {
+      "name": "Calendar",
+      "category": "Forms",
+      "interface": "CalendarProps",
+      "doc": "dates are 'YYYY-MM-DD' strings: no time zone to get wrong",
+      "props": [
+        {
+          "name": "max",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "month",
+          "type": "string",
+          "required": false,
+          "doc": "the month shown first, 'YYYY-MM' (the value's month, else the current one)",
+          "kind": "string"
+        },
+        {
+          "name": "onChange",
+          "type": "((date: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "required": false,
+          "doc": "0 = Sunday (default), 1 = Monday",
+          "kind": "enum",
+          "options": [
+            0,
+            1
+          ]
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Calendar.tsx",
+      "recipe": "components/contract/recipes/calendar.ts"
+    },
+    {
+      "name": "Card",
+      "category": "Layout",
+      "interface": "CardProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "size",
+          "type": "CardSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "default"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Card.tsx",
+      "recipe": "components/contract/recipes/card.ts"
+    },
+    {
+      "name": "Center",
+      "category": "Layout",
+      "interface": "BoxProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Center.tsx",
+      "recipe": "components/contract/recipes/layout.ts"
+    },
+    {
+      "name": "Checkbox",
+      "category": "Forms",
+      "interface": "CheckboxProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Checkbox.tsx",
+      "recipe": "components/contract/recipes/checkbox.ts"
+    },
+    {
+      "name": "DateTimePicker",
+      "category": "Forms",
+      "interface": "DateTimePickerProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onChange",
+          "type": "((date: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/DateTimePicker.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Divider",
+      "category": "Layout",
+      "interface": "DividerProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Divider.tsx",
+      "recipe": "components/contract/recipes/divider.ts"
+    },
+    {
+      "name": "Drawer",
+      "category": "Overlays",
+      "interface": "DrawerProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Drawer.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "Fab",
+      "category": "Actions",
+      "interface": "FabProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "info",
+            "warning",
+            "check",
+            "close",
+            "chevron-up",
+            "chevron-down",
+            "chevron-left",
+            "chevron-right",
+            "plus",
+            "minus",
+            "search",
+            "star",
+            "menu",
+            "dot"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Fab.tsx",
+      "recipe": "components/contract/recipes/fab.ts"
+    },
+    {
+      "name": "FlatList",
+      "category": "Data display",
+      "interface": "ListProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "data",
+          "type": "unknown[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: unknown, index: number) => ReactNode",
+          "required": true,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "shown when `data` is empty",
+          "kind": "node"
+        },
+        {
+          "name": "horizontal",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "keyExtractor",
+          "type": "((item: unknown, index: number) => string)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/FlatList.tsx",
+      "recipe": null
+    },
+    {
+      "name": "FormControl",
+      "category": "Forms",
+      "interface": "FormControlProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "doc": "the message shown (and the field flagged) when set",
+          "kind": "string"
+        },
+        {
+          "name": "helper",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/FormControl.tsx",
+      "recipe": "components/contract/recipes/formcontrol.ts"
+    },
+    {
+      "name": "Grid",
+      "category": "Layout",
+      "interface": "GridProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false,
+          "doc": "number of columns (default 2)",
+          "kind": "number"
+        },
+        {
+          "name": "space",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Grid.tsx",
+      "recipe": "components/contract/recipes/layout.ts"
+    },
+    {
+      "name": "Heading",
+      "category": "Typography",
+      "interface": "HeadingProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "isTruncated",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "level",
+          "type": "HeadingLevel",
+          "required": false,
+          "doc": "1 (largest) to 6; default 2",
+          "kind": "enum",
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Heading.tsx",
+      "recipe": "components/contract/recipes/heading.ts"
+    },
+    {
+      "name": "HStack",
+      "category": "Layout",
+      "interface": "StackProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "space",
+          "type": "string",
+          "required": false,
+          "doc": "gap between children, a spacing step (default '2')",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/HStack.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Icon",
+      "category": "Typography",
+      "interface": "IconProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "required": true,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "info",
+            "warning",
+            "check",
+            "close",
+            "chevron-up",
+            "chevron-down",
+            "chevron-left",
+            "chevron-right",
+            "plus",
+            "minus",
+            "search",
+            "star",
+            "menu",
+            "dot"
+          ]
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "color",
+          "type": "IconColor",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "info",
+            "success",
+            "warning",
+            "destructive",
+            "foreground",
+            "muted",
+            "primary"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "required": false,
+          "doc": "a font-size step ('sm', 'md', 'xl', ...), default 'md'",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Icon.tsx",
+      "recipe": "components/contract/recipes/icon.ts"
+    },
+    {
+      "name": "Image",
+      "category": "Media",
+      "interface": "ImageProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "radius",
+          "type": "string",
+          "required": false,
+          "doc": "a radius step ('md', 'full', ...)",
+          "kind": "string"
+        },
+        {
+          "name": "resizeMode",
+          "type": "\"cover\" | \"contain\" | \"stretch\" | \"center\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "cover",
+            "contain",
+            "stretch",
+            "center"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Image.tsx",
+      "recipe": "components/contract/recipes/layout.ts"
+    },
+    {
+      "name": "ImageBackground",
+      "category": "Media",
+      "interface": "ImageBackgroundProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/ImageBackground.tsx",
+      "recipe": null
+    },
+    {
+      "name": "ImageViewer",
+      "category": "Overlays",
+      "interface": "ImageViewerProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/ImageViewer.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "Input",
+      "category": "Forms",
+      "interface": "InputProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onChangeText",
+          "type": "((text: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "secureTextEntry",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Input.tsx",
+      "recipe": "components/contract/recipes/input.ts"
+    },
+    {
+      "name": "InputAccessoryView",
+      "category": "System",
+      "interface": "InputAccessoryViewProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "nativeID",
+          "type": "string",
+          "required": true,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/InputAccessoryView.tsx",
+      "recipe": null
+    },
+    {
+      "name": "KeyboardAvoidingView",
+      "category": "Layout",
+      "interface": "BoxProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/KeyboardAvoidingView.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Link",
+      "category": "Typography",
+      "interface": "LinkProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Link.tsx",
+      "recipe": "components/contract/recipes/link.ts"
+    },
+    {
+      "name": "LiquidGlass",
+      "category": "Media",
+      "interface": "LiquidGlassProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/LiquidGlass.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "Menu",
+      "category": "Actions",
+      "interface": "MenuProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "the label of the default trigger button",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Menu.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "Modal",
+      "category": "Overlays",
+      "interface": "ModalProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Modal.tsx",
+      "recipe": "components/contract/recipes/modal.ts"
+    },
+    {
+      "name": "Popover",
+      "category": "Overlays",
+      "interface": "PopoverProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "the element the popover opens from",
+          "kind": "node"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Popover.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "Portal",
+      "category": "Overlays",
+      "interface": "PortalProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Portal.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Pressable",
+      "category": "Actions",
+      "interface": "PressableProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Pressable.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Progress",
+      "category": "Feedback",
+      "interface": "ProgressProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "doc": "0 to 100 (clamped)",
+          "kind": "number"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "size",
+          "type": "ProgressSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Progress.tsx",
+      "recipe": "components/contract/recipes/progress.ts"
+    },
+    {
+      "name": "RadioGroup",
+      "category": "Forms",
+      "interface": "RadioGroupProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "options",
+          "type": "Option[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/RadioGroup.tsx",
+      "recipe": null
+    },
+    {
+      "name": "RefreshControl",
+      "category": "System",
+      "interface": "RefreshControlProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "refreshing",
+          "type": "boolean",
+          "required": true,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onRefresh",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/RefreshControl.tsx",
+      "recipe": null
+    },
+    {
+      "name": "SafeAreaView",
+      "category": "Layout",
+      "interface": "BoxProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/SafeAreaView.tsx",
+      "recipe": null
+    },
+    {
+      "name": "ScrollView",
+      "category": "Layout",
+      "interface": "ScrollViewProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "horizontal",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/ScrollView.tsx",
+      "recipe": null
+    },
+    {
+      "name": "SectionList",
+      "category": "Data display",
+      "interface": "SectionListProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "renderItem",
+          "type": "(item: unknown, index: number) => ReactNode",
+          "required": true,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "sections",
+          "type": "{ title: string; data: unknown[]; }[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "keyExtractor",
+          "type": "((item: unknown, index: number) => string)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/SectionList.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Select",
+      "category": "Forms",
+      "interface": "SelectProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "options",
+          "type": "Option[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Select.tsx",
+      "recipe": "components/contract/recipes/select.ts"
+    },
+    {
+      "name": "Skeleton",
+      "category": "Feedback",
+      "interface": "SkeletonProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "circle",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "required": false,
+          "doc": "",
+          "kind": "other"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Skeleton.tsx",
+      "recipe": "components/contract/recipes/skeleton.ts"
+    },
+    {
+      "name": "Slider",
+      "category": "Forms",
+      "interface": "SliderProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: number) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Slider.tsx",
+      "recipe": "components/contract/recipes/slider.ts"
+    },
+    {
+      "name": "Spinner",
+      "category": "Feedback",
+      "interface": "SpinnerProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "size",
+          "type": "SpinnerSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Spinner.tsx",
+      "recipe": "components/contract/recipes/spinner.ts"
+    },
+    {
+      "name": "StatusBar",
+      "category": "System",
+      "interface": "StatusBarProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "style",
+          "type": "\"light\" | \"dark\" | \"auto\"",
+          "required": false,
+          "doc": "'auto' follows the theme mode (default)",
+          "kind": "enum",
+          "options": [
+            "light",
+            "dark",
+            "auto"
+          ]
+        }
+      ],
+      "implementation": "components/providers/flipova/components/StatusBar.tsx",
+      "recipe": null
+    },
+    {
+      "name": "Switch",
+      "category": "Forms",
+      "interface": "SwitchProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: boolean) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "size",
+          "type": "SwitchSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Switch.tsx",
+      "recipe": "components/contract/recipes/switch.ts"
+    },
+    {
+      "name": "Table",
+      "category": "Data display",
+      "interface": "TableProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "rows",
+          "type": "Record<string, ReactNode>[]",
+          "required": true,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Table.tsx",
+      "recipe": "components/contract/recipes/table.ts"
+    },
+    {
+      "name": "Tabs",
+      "category": "Data display",
+      "interface": "TabsProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "TabItem[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((key: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Tabs.tsx",
+      "recipe": "components/contract/recipes/tabs.ts"
+    },
+    {
+      "name": "Text",
+      "category": "Typography",
+      "interface": "TextProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "bold",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "isTruncated",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "TextSize",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xs",
+            "xs",
+            "2xl",
+            "3xl",
+            "4xl",
+            "5xl",
+            "6xl"
+          ]
+        },
+        {
+          "name": "strikeThrough",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "underline",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Text.tsx",
+      "recipe": "components/contract/recipes/text.ts"
+    },
+    {
+      "name": "Textarea",
+      "category": "Forms",
+      "interface": "TextareaProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onChangeText",
+          "type": "((text: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "doc": "visible lines, default 4",
+          "kind": "number"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Textarea.tsx",
+      "recipe": "components/contract/recipes/textarea.ts"
+    },
+    {
+      "name": "Toast",
+      "category": "Feedback",
+      "interface": "ToastProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "onClose",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "FeedbackVariant | \"default\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "info",
+            "success",
+            "warning",
+            "error",
+            "default"
+          ]
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Toast.tsx",
+      "recipe": "components/contract/recipes/feedback.ts"
+    },
+    {
+      "name": "Tooltip",
+      "category": "Feedback",
+      "interface": "TooltipProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/Tooltip.tsx",
+      "recipe": "components/contract/recipes/overlay.ts"
+    },
+    {
+      "name": "View",
+      "category": "Layout",
+      "interface": "BoxProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/View.tsx",
+      "recipe": null
+    },
+    {
+      "name": "VirtualizedList",
+      "category": "Data display",
+      "interface": "ListProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "data",
+          "type": "unknown[]",
+          "required": true,
+          "doc": "",
+          "kind": "array"
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: unknown, index: number) => ReactNode",
+          "required": true,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "shown when `data` is empty",
+          "kind": "node"
+        },
+        {
+          "name": "horizontal",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "keyExtractor",
+          "type": "((item: unknown, index: number) => string)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/VirtualizedList.tsx",
+      "recipe": null
+    },
+    {
+      "name": "VStack",
+      "category": "Layout",
+      "interface": "StackProps",
+      "doc": "",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "",
+          "kind": "node"
+        },
+        {
+          "name": "space",
+          "type": "string",
+          "required": false,
+          "doc": "gap between children, a spacing step (default '2')",
+          "kind": "string"
+        },
+        {
+          "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        }
+      ],
+      "implementation": "components/providers/flipova/components/VStack.tsx",
+      "recipe": null
+    }
+  ]
+}

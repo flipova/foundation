@@ -138,7 +138,11 @@
     "design:test": "node --test design/tools/test/*.test.js",
     "components:doc": "UPDATE_COMPONENTS_DOC=1 vitest run components/alignment.test.ts",
     "ci:verify": "node scripts/ci-verify.js",
-    "ci:deliver": "npm run deploy --"
+    "ci:deliver": "npm run deploy --",
+    "showroom:gen": "node scripts/gen-showroom.js",
+    "showroom:gen:check": "node scripts/gen-showroom.js --check",
+    "showroom:dev": "vite --config showroom/vite.config.ts",
+    "showroom:build": "vite build --config showroom/vite.config.ts"
   },
   "peerDependencies": {
     "@rn-primitives/switch": ">=1.0.0",

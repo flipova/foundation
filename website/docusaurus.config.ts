@@ -40,6 +40,9 @@ const config: Config = {
       logo: { alt: "foundation", src: 'img/logo.png' },
       items: [
         ...(i18n.locales.length > 1 ? [{ type: 'localeDropdown' as const, position: 'right' as const }] : []),
+        // the live showroom of the components, built from the repository by `npm run showroom:build` into static/showroom (a plain
+        // link: the same address whatever the language, which a router link would prefix)
+        { type: 'html' as const, position: 'left' as const, value: `<a class="navbar__item navbar__link" href="${process.env.BASE_URL || '/foundation/'}showroom/">Showroom</a>` },
         { href: 'https://github.com/flipova/foundation', label: 'GitHub', position: 'right' as const },
       ],
     },

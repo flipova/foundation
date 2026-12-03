@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **The showroom: a living page for all the components.** `npm run showroom:dev` / `showroom:build`. For each of the 57
+  components of the contract: the real component rendered with the provider (flipova, gluestack, reusables, paper, tamagui)
+  and the theme (light/dark, every variant) you pick, a playground whose controls are generated from its props, an
+  example whose code is the file that runs, the props table, the sources of the flipova implementation and of its
+  recipe, and how each provider covers it. The catalogue is generated from the contract (`npm run showroom:gen`,
+  guarded by `showroom:gen:check` in the `codegen` step of CI); sources and coverage are read from the real files and
+  adapters at build time. A component added to the contract fails the check until it has a family and an example, and
+  every example is rendered by `showroom/showroom.test.tsx`. Each preview runs in its own iframe (a provider injects global
+  styles). The docs job builds the showroom into `website/static/showroom` and the Pages job publishes it under
+  `/showroom/`, with a link in the navbar. The website lockfile is synchronised (`npm ci` was failing on it).
 - **Release system, one branch.** The pipeline (`.github/workflows/release.yml`) is now the Corral model (fingerprinted, no
   repository-specific step); what proves foundation fit to ship lives in `package.json`: `ci:verify` (`scripts/ci-verify.js`) and
   `ci:deliver`. The version is the git tag, stamped into the manifest inside the runner. DOCS.md sections 7 and 8 describe
