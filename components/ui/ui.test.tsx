@@ -152,3 +152,57 @@ describe('unified ui: fallback without a provider', () => {
     expect(screen.getByText('flipova')).toBeTruthy();
   });
 });
+
+describe('unified ui: a provider is optional and a library cannot take the app down', () => {
+  const broken = (onThrow: () => never): ProviderAdapter => ({
+    ...paper,
+    name: 'paper',
+    components: {
+      ...paper.components,
+      Button: () => {
+        onThrow();
+        return null;
+      },
+    },
+  });
+
+  it('renders with flipova when the provider is given no adapter', () => {
+    render(
+      <FlipovaProvider mode="dark">
+        <Button>No adapter</Button>
+      </FlipovaProvider>,
+    );
+    expect(screen.getByText('No adapter')).toBeTruthy();
+  });
+
+  it("draws flipova's component when the library's one throws, and reports it", () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const onComponentError = vi.fn();
+    render(
+      <FlipovaProvider
+        adapter={broken(() => {
+          throw new Error('boom');
+        })}
+        onComponentError={onComponentError}
+      >
+        <Button>Still here</Button>
+      </FlipovaProvider>,
+    );
+    expect(screen.getByText('Still here')).toBeTruthy();
+    expect(onComponentError).toHaveBeenCalledWith('Button', 'paper', expect.objectContaining({ message: 'boom' }));
+    quiet.mockRestore();
+    warn.mockRestore();
+  });
+
+  it('says once, on request, which components flipova serves in place of the library', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <FlipovaProvider adapter={reusables} warnOnFallback>
+        <Text>x</Text>
+      </FlipovaProvider>,
+    );
+    expect(warn.mock.calls.some((c) => String(c[0]).includes('reusables lacks'))).toBe(true);
+    warn.mockRestore();
+  });
+});

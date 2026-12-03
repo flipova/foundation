@@ -442,7 +442,7 @@ const components: ProviderComponents = {
   Accordion,
 };
 
-export const paper = defineAdapter({
+export const paper = /* @__PURE__ */ defineAdapter({
   name: 'paper',
   Provider: ({ theme, children }) => <PaperProvider theme={paperTheme(theme)}>{children}</PaperProvider>,
   components,

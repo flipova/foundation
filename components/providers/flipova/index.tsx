@@ -181,7 +181,7 @@ export const flipovaComponents: UiComponents = {
   VirtualizedList,
 };
 
-export const flipova = defineAdapter({
+export const flipova = /* @__PURE__ */ defineAdapter({
   name: 'flipova',
   // the portal host is the one thing to mount: <Portal> content is drawn there, above the app
   Provider: ({ children }) => <PortalHost>{children}</PortalHost>,

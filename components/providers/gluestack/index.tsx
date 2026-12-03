@@ -212,7 +212,7 @@ function providerFor(registry: ThemeRegistry) {
   return p;
 }
 
-export const gluestack = defineAdapter({
+export const gluestack = /* @__PURE__ */ defineAdapter({
   name: 'gluestack',
   Provider: ({ theme, registry, children }) => {
     const Themed = providerFor(registry);

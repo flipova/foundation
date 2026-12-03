@@ -16,7 +16,7 @@ import '../tailwind.css';
  */
 const post = (message: Record<string, unknown>) => window.parent.postMessage({ source: 'showroom', ...message }, '*');
 
-export function Stage({ children }: { children: React.ReactNode }) {
+function Stage({ children }: { children: React.ReactNode }) {
   const t = useResolvedTheme();
   return (
     <div className="stage" style={{ background: t.colors.background, color: t.colors.foreground }}>
@@ -39,7 +39,7 @@ class Boundary extends React.Component<{ children: React.ReactNode }, { error: E
   }
 }
 
-export interface PreviewQuery {
+interface PreviewQuery {
   name: UiName;
   view: 'example' | 'playground';
   provider: ProviderName;

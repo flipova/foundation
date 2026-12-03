@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { createModal } from '@gluestack-ui/core/modal/creator';
@@ -105,6 +104,7 @@ const Modal = React.forwardRef<React.ComponentRef<typeof UIModal>, IModalProps>(
   ),
 );
 
+// @ts-expect-error TS2589: the props type of @gluestack-ui/core's backdrop is too deep for the checker (the only error of this file)
 const ModalBackdrop = React.forwardRef<any, IModalBackdropProps>(function ModalBackdrop({ className, ...props }, ref) {
   // @ts-ignore
   return (

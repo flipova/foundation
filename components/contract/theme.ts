@@ -1,3 +1,4 @@
+import { isDev, warnOnce } from './dev';
 import { designTheme } from '../theme/design-theme';
 
 export type Mode = 'light' | 'dark';
@@ -97,13 +98,36 @@ export function themeIdFor(variant: string | undefined, mode: Mode, theme: Theme
   return any[0];
 }
 
+const FIX = 'add it to your registry (design/*.xml, or `npx flipova-design gui`), then run `npm run design:gen`';
+
+/**
+ * A theme of a registry, ready to read. A theme that is unknown or lacks a colour role is a mistake that development must
+ * see (it throws, saying how to fix it); in production an app must not crash on it, so the bundled starter theme fills the
+ * hole (a missing role takes the starter's colour, an unknown theme the first one of the registry), silently: an app's console is not filled by a library.
+ */
 export function resolveTheme(id: string, theme: ThemeRegistry = defaultRegistry): ResolvedTheme {
-  const t = theme.themes[id];
-  if (!t) throw new Error(`unknown theme "${id}" (known: ${Object.keys(theme.themes).join(', ')})`);
+  let t = theme.themes[id];
+  if (!t) {
+    const known = Object.keys(theme.themes);
+    if (isDev() || !known.length) throw new Error(`unknown theme "${id}" (known: ${known.join(', ')})`);
+    warnOnce(`theme:${id}`, `unknown theme "${id}": the first theme of the registry is used instead`);
+    id = known[0];
+    t = theme.themes[id];
+  }
   const missing = REQUIRED_ROLES.filter((r) => !(r in t.colors));
-  if (missing.length)
-    throw new Error(`theme "${id}" lacks the colour role(s) the components read: ${missing.join(', ')}`);
-  return { id, mode: t.mode, variant: t.variant, colors: t.colors as ResolvedTheme['colors'], scale: theme.scale };
+  let colors = t.colors as ResolvedTheme['colors'];
+  if (missing.length) {
+    if (isDev())
+      throw new Error(`theme "${id}" lacks the colour role(s) the components read: ${missing.join(', ')}: ${FIX}`);
+    const starter =
+      Object.values(defaultRegistry.themes).find((s) => s.mode === t.mode) ?? Object.values(defaultRegistry.themes)[0];
+    colors = {
+      ...Object.fromEntries(missing.map((r) => [r, starter.colors[r]])),
+      ...t.colors,
+    } as ResolvedTheme['colors'];
+    warnOnce(`role:${id}`, `theme "${id}" lacks the colour role(s) ${missing.join(', ')}: the starter's are used`);
+  }
+  return { id, mode: t.mode, variant: t.variant, colors, scale: theme.scale };
 }
 
 /** '#rrggbb' + opacity -> 'rgba(r, g, b, a)' (what Tailwind's `/40` means, spelled for style objects). */

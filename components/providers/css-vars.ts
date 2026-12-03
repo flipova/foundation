@@ -8,14 +8,14 @@ import type { ThemeRegistry } from '../contract';
  */
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
 
-export function hexToTriplet(hex: string): string {
+function hexToTriplet(hex: string): string {
   let d = hex.replace('#', '');
   if (d.length === 3) d = [...d].map((c) => c + c).join('');
   const n = parseInt(d.slice(0, 6), 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 }
 
-export interface CssVarTables {
+interface CssVarTables {
   /** theme id -> { '--role': 'r g b' } */
   colors: Record<string, Record<string, string>>;
   /** the same, wrapped by NativeWind's vars() (what a View's style takes) */

@@ -280,7 +280,7 @@ const components: ProviderComponents = {
 };
 
 /** NativeWind classes + shadcn-style roles; the CSS variables of the theme are set on a wrapping view (as gluestack does). */
-export const reusables = defineAdapter({
+export const reusables = /* @__PURE__ */ defineAdapter({
   name: 'reusables',
   Provider: ({ theme, registry, children }) => (
     <View style={[cssVarTables(registry).config[theme.id] as object, { flex: 1 }]}>{children}</View>

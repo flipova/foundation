@@ -356,7 +356,7 @@ const components: ProviderComponents = {
   FormControl,
 };
 
-export const tamagui = defineAdapter({
+export const tamagui = /* @__PURE__ */ defineAdapter({
   name: 'tamagui',
   Provider: ({
     theme,
