@@ -60,7 +60,8 @@ const NEEDED_BY_A_DEPENDENCY = {
 /** Optional peers that are required by another library the package loads, not imported by the package. */
 const PEER_OF_A_LIBRARY = {
   expo: 'expo-glass-effect needs it',
-  'react-native-web': '@gluestack-ui/core and nativewind need it on the web',
+  'react-native-web': '@gluestack-ui/core, nativewind and the web build (dist/web) need it on the web',
+  'react-dom': 'react-native-web needs it, so does the web build (dist/web)',
 };
 
 const bare = (spec) => (spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]);

@@ -15,6 +15,14 @@ const yamlPlugin = {
   },
 };
 
+/** `react-native` is compiled to `react-native-web`: the web build never mentions the native library. */
+const reactNativeWeb = {
+  name: 'react-native-web',
+  setup(build: any) {
+    build.onResolve({ filter: /^react-native$/ }, () => ({ path: 'react-native-web', external: true }));
+  },
+};
+
 // Packages that must stay external (peer-resolved in the consumer's app)
 // rather than bundled into dist.
 const nativeExternal = [
@@ -63,12 +71,42 @@ export default defineConfig([
     format: ['cjs', 'esm'],
     dts: true,
     sourcemap: true,
-    clean: true,
+    clean: false, // `npm run build` empties dist/ first (two builds write into it)
     treeshake: { preset: 'recommended', moduleSideEffects: false },
     splitting: true,
     minify: false,
     external: sharedExternal,
     outDir: 'dist',
     esbuildPlugins: [yamlPlugin],
+  },
+
+  // ── Web build: the same sources compiled for the web ────────────────────────────────────────────────────────
+  // `react-native` becomes `react-native-web` at build time and a component's `.web.tsx` variant wins over its native
+  // file, so a web app (Vite, webpack, Next.js, SSR) imports `@flipova/foundation/web/...` with no alias, no Babel plugin
+  // and no resolver setting. Only the entries that need nothing but react and react-native: the providers with a native
+  // module (gluestack, paper, tamagui, reusables) are styled by the app's own toolchain and have no web build here.
+  {
+    entry: {
+      index: 'index.ts',
+      'ui/index': 'components/ui/index.ts',
+      'contract/index': 'components/contract/index.ts',
+      'providers/index': 'components/providers/index.ts',
+      'providers/flipova/index': 'components/providers/flipova/index.tsx',
+    },
+    format: ['cjs', 'esm'],
+    dts: false, // the types are those of the native build (same sources): see "exports" in package.json
+    sourcemap: true,
+    clean: false,
+    treeshake: { preset: 'recommended', moduleSideEffects: false },
+    splitting: true,
+    minify: false,
+    external: ['react', 'react-dom', 'react-native-web'],
+    // tsup leaves every peer dependency alone before a plugin sees it: this one is rewritten by `reactNativeWeb`
+    noExternal: ['react-native'],
+    outDir: 'dist/web',
+    esbuildPlugins: [yamlPlugin, reactNativeWeb],
+    esbuildOptions(options) {
+      options.resolveExtensions = ['.web.tsx', '.web.ts', '.web.js', '.tsx', '.ts', '.js', '.json'];
+    },
   },
 ]);

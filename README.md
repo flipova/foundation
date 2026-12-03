@@ -127,6 +127,26 @@ Only that sub-path imports the library, which is an **optional peer dependency**
 | `@flipova/foundation/providers/paper`     | React Native Paper     | `react-native-paper`    |
 | `@flipova/foundation/providers/tamagui`   | Tamagui                | `@tamagui/core`         |
 
+### Compiled for the web
+
+Every other entry point above is the React Native build: a web app has to alias `react-native` to `react-native-web` itself.
+The `/web/*` entries are the same sources compiled for the web, so it needs nothing:
+
+```tsx
+import { Button, FlipovaProvider } from '@flipova/foundation/web';
+```
+
+| Sub-path                                                                       | Same code as                                                     |
+| :----------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| `/web`, `/web/ui`, `/web/contract`, `/web/providers`, `/web/providers/flipova` | the root, `/ui`, `/contract`, `/providers`, `/providers/flipova` |
+
+`react-native` is compiled to `react-native-web` and a component's `.web.tsx` variant wins over its native file, so Vite, webpack
+and Next.js (server rendering included) import it with no alias, no Babel plugin and no resolver setting. Peers: `react`,
+`react-dom` and `react-native-web` (>= 0.21). Pick one family: `/web/*` has its own contract and adapters, so do not mix
+`/web/ui` with `/providers`. gluestack, paper, tamagui and reusables are styled by the app's own toolchain and have no web
+build here. `npm run web:check` verifies `dist/web` (no `react-native` import, and it server-renders as CommonJS and as an ES
+module with `react-native` made unreachable).
+
 ## The design is yours
 
 The package ships **no brand and no theme names**: only a neutral starter (`light` and `dark`).

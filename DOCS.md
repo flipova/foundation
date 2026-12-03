@@ -145,6 +145,11 @@ declared, in the right place:
   import without declaring them (`clsx`, `dom-helpers`, `react-stately`, `tailwind-merge`: listed with their reason in
   `scripts/check-deps.js`). A dependency nothing imports, or a name that is both dependency and peer, fails.
 - The root, `/ui`, `/providers` and `/providers/flipova` reach only `react` and `react-native`.
+- `dist/web` (the `/web/*` exports) is the same four entry points plus `/contract`, compiled by the second `tsup` config: a plugin
+  rewrites `react-native` to `react-native-web` (`noExternal: ['react-native']` is what lets the plugin see it, tsup otherwise
+  externalises every peer first) and `resolveExtensions` puts `.web.tsx` first. `npm run build` empties `dist/` then runs both
+  configs (they used to race on `clean`). `npm run web:check` fails on a `react-native` import in `dist/web` or when it does not
+  server-render.
 
 Adding a component: types + recipe in `contract`, implementation in `providers/flipova/components/<Name>.tsx`,
 `createUi('<Name>')` in `ui/index.ts`, mapping in `alignment.test.ts` if it comes from the gluestack catalogue, then

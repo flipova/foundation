@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Compilation for the web.** New exports `@flipova/foundation/web`, `/web/ui`, `/web/contract`, `/web/providers` and
+  `/web/providers/flipova`: the same sources compiled with `react-native` rewritten to `react-native-web` and the `.web.tsx` variants
+  first, so a web app (Vite, webpack, Next.js, server rendering) needs no alias, Babel plugin or resolver setting. `react-dom` is a new
+  optional peer. `npm run web:check` (in `npm test`) fails on a `react-native` import in `dist/web` or when it does not server-render.
+  `npm run build` now empties `dist/` first. The providers with a native module have no web build.
 - **Audit: dependency model, React / React Native mixing, security.** _Breaking for some apps, see below._
   - `react` becomes `>=19.0.0 <20` and `react-native` `>=0.78.0` (they were `>=18` and `>=0.72`, never tested together: the
     package is built and tested with React 19.3 and React Native 0.88). react-native-web goes from 0.19 (which accepts React 18 only)
