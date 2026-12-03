@@ -21,6 +21,6 @@
       "@flipova/foundation/*": ["./*"]
     }
   },
-  "include": ["index.ts", "components", "build/web.ts", "scripts", "showroom", "nativewind-env.d.ts"],
+  "include": ["src", "build/web.ts", "scripts", "showroom"],
   "exclude": ["node_modules", "dist", "**/*.example.ts", "**/USAGE_EXAMPLE.tsx"]
 }

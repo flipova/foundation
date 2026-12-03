@@ -1,7 +1,48 @@
 # Changes
 
-## Unreleased
+## 3.2.0
 
+- **One command: `npx flipova-design` opens the editor, and the repository is reorganised.**
+  - _The editor does it all._ Without an argument, a terminal opens it (a script or CI gets the usage and exit code 2, so nothing
+    starts a server unattended; `npx flipova-design --no-open --port N` still works). Pages: **Project** (the saved documents
+    valid? generated files up to date? environment right? each problem with the button that fixes it, the app wiring `init` adds,
+    where things are), **Preview**, **Colours**, **Scales**, **Themes**, **Documents** (`manifest.xml`, `tokens.xml`, `themes.xml`
+    as text, malformed XML refused with its line; the schema and the index read-only) and **Commands** (every command with its
+    options and its output; a flag that overwrites files asks to be confirmed). The first run adopts the starter themes and
+    generates `theme/`. A file changed on disk under the editor is followed when nothing is unsaved, reported otherwise.
+    The server runs commands through `cli/bin.js` with only the flags a command declares, and the page now has a policy without
+    inline script (its modules are served from a fixed list). New command `flipova-design help`; `adopt --force` is available.
+  - _`cli/`._ `design/tools/` becomes `cli/`: `commands/` (one file per command, listed once in `commands/index.js`, which the
+    help, the editor and the dispatch all read), `core/` (XML, XSD, generation, rules, lint, doctor), `gui/` (server, working
+    copy, preview, project health; `page/` is plain ES modules, no build step), `templates/` (what `init` and `adopt` write).
+    `design/` holds only the XML documents. The `flipova-design` command is unchanged.
+  - _`src/`._ `components/` becomes `src/` and the entry point `index.ts` moves into it (the published sub-paths and `dist/`
+    are unchanged). Scripts are grouped into `scripts/guards/`, `scripts/generate/` and `scripts/ci/`. The showroom owns its
+    Tailwind config; the root `postcss.config.js`, `globals.css` and `gluestack-ui.config.json` (a path on one developer's
+    machine) are removed, `nativewind-env.d.ts` moves into `src/`.
+  - _A map that cannot drift._ `scripts/guards/check-layout.js` holds one table: what every root entry is for and what is
+    allowed inside `src/`, `cli/`, `design/`, `build/` and `scripts/`. It fails on anything not listed and writes the map in
+    `DOCS.md` and the `README.md` of each closed directory (`npm run layout:update`, `layout:map`).
+  - _Documentation v1.2_ (03/12/2026): the editor guide, the reference (`help`, `adopt --force`, `--sync-version`, `--verbose`),
+    the contribution guide (new layout), the FAQ, the release notes, Node 20.
+- **Optimisation of the package (one package, no split).**
+  - _Per-component bundling:_ every unified component is wired to its own flipova implementation, so importing `Button` costs
+    about 3.7 kB gzip (it cost 13.3 kB, as much as the 57 components). `FlipovaProvider`'s `adapter` is now optional: without
+    one, flipova's components and the bundled theme are used.
+  - _A library cannot take the app down:_ a component of an adapter that throws is replaced by flipova's, `onComponentError`
+    reports it; `warnOnFallback` lists what flipova serves. A theme with a missing role, an unknown theme or a missing token
+    throws in development with the file and the command to fix it, and falls back to the starter in production.
+  - _Packaging:_ `sideEffects: false`, ESM and CommonJS types split (`.d.mts` / `.d.ts`), `typesVersions` (the sub-paths resolve
+    with `moduleResolution: node`), `type: commonjs`, `engines.node >=20` (was 22), no `browser` condition (it forced the
+    CommonJS build on web bundlers: they now get the ES modules), sourcemaps without sources (the package halves).
+  - _New command:_ `npx flipova-design doctor` finds two copies of React or of a native module, versions out of range, a provider's
+    missing peers, a missing `react-dom`, and says what to do.
+  - _Guards:_ `npm run build` now ends with `deps:check`, `web:check`, `publint`, `attw`, `size:check` and `api:check` (`build:only`
+    skips them); `npm test` no longer needs `dist/` (it failed in CI, which tests before it builds), and runs `knip`,
+    coverage thresholds, and a server-render test of all 57 examples. `lint` caps the warnings, and `any` is an error outside the
+    vendored catalogue.
+  - _Cleanup:_ 10 unused dev dependencies, 3 dead accordion files, unused exports, a `@ts-nocheck` (one targeted suppression
+    left). `eslint.config.js` becomes `eslint.config.mjs`.
 - **Alerts and toasts: a new look.** No border, no transparent tint, no side bar any more: a solid card in the theme's own colour
   (`muted` for an alert, `popover` and a soft shadow for a toast, light and dark) and one coloured element, a round badge with a
   mark (`i`, `✓`, `!`, `✕`), the way a social app's notifications look. `FeedbackRecipe` gains `icon`, `glyph` and `content`; new
@@ -62,7 +103,7 @@
 
 Versions follow SemVer with the channels `alpha → beta → rc → stable` (see [DOCS.md](DOCS.md#8-releasing-with-corral)).
 
-## 3.0.0 (next, breaking)
+## 3.0.0 (breaking)
 
 A new architecture: one UI contract, five providers, themes that belong to the app.
 

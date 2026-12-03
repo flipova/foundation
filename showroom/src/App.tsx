@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { defaultRegistry, PROVIDERS, type Mode, type ProviderName } from '../../components/contract';
+import { defaultRegistry, PROVIDERS, type Mode, type ProviderName } from '../../src/contract';
 import {
   canPlay,
   categories,

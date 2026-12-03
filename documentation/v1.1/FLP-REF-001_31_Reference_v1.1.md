@@ -40,6 +40,7 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 | `lint` | Valide chaque fichier de registre avec le XSD. | `npx flipova-design lint` |
 | `pipeline` | Enchaîne gen, check, verify et lint. | `npx flipova-design pipeline` |
 | `where` | Affiche les chemins résolus (diagnostic). | `npx flipova-design where` |
+| `doctor` | Contrôle l'installation : une seule copie de React et de chaque module natif, versions, dépendances homologues. | `npx flipova-design doctor` |
 <!-- corral:section:end id="sec-2" -->
 
 <!-- corral:section:start id="sec-3" type="section" title="Options" level="1" order="3" after="sec-2" -->
@@ -83,10 +84,12 @@ Les arguments entre crochets sont facultatifs. Sans commande reconnue, l'outil l
 
 | **Propriété** | **Rôle** | **Défaut** | **Obligatoire** |
 |---------------|----------|------------|-----------------|
-| `adapter` | Fournisseur de composants à utiliser. | — | Oui |
+| `adapter` | Fournisseur de composants à utiliser (gluestack, reusables, paper, tamagui). Sans adaptateur, les composants flipova sont servis. | composants flipova | Non |
 | `mode` | `light`, `dark` ou `system`. | `light` | Non |
 | `variant` | Variante de thème. | thème par défaut | Non |
 | `theme` | Thème généré (`designTheme`). | thème neutre du package | Non |
+| `onComponentError` | Appelée avec le nom du composant, le fournisseur et l'erreur quand un composant de la bibliothèque plante : le composant flipova est alors affiché à sa place. | — | Non |
+| `warnOnFallback` | Journalise une fois, en développement, les composants que flipova sert à la place de la bibliothèque. | `false` | Non |
 
 Hooks : `useResolvedTheme`, `useAdapter`, `useProviderName`, `useComponents`.
 

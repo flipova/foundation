@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { VirtualizedList, Text } from '../../components/ui';
+import { VirtualizedList, Text } from '../../src/ui';
 
 const data = Array.from({ length: 200 }, (_, i) => `Row ${i + 1}`);
 

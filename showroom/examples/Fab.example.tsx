@@ -1,5 +1,5 @@
 // Written by hand: the showroom shows this file as it is, and renders it.
-import { Fab } from '../../components/ui';
+import { Fab } from '../../src/ui';
 
 export default function Example() {
   return <Fab icon="check" label="Done" />;

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { PROVIDERS, type Mode, type ProviderName, type UiName } from '../../components/contract';
-import { FlipovaProvider, useResolvedTheme, type ProviderAdapter } from '../../components/providers';
-import { rnBase } from '../../components/providers/rn-base';
-import * as ui from '../../components/ui';
-import { coverageOf } from '../../components/ui';
+import { PROVIDERS, type Mode, type ProviderName, type UiName } from '../../src/contract';
+import { FlipovaProvider, useResolvedTheme, type ProviderAdapter } from '../../src/providers';
+import { rnBase } from '../../src/providers/rn-base';
+import * as ui from '../../src/ui';
+import { coverageOf } from '../../src/ui';
 import { adapters } from './adapters';
 import { canPlay, components, exampleOf, type ComponentInfo } from './catalog';
 import { initialValues } from './playground';
@@ -16,7 +16,7 @@ import '../tailwind.css';
  */
 const post = (message: Record<string, unknown>) => window.parent.postMessage({ source: 'showroom', ...message }, '*');
 
-export function Stage({ children }: { children: React.ReactNode }) {
+function Stage({ children }: { children: React.ReactNode }) {
   const t = useResolvedTheme();
   return (
     <div className="stage" style={{ background: t.colors.background, color: t.colors.foreground }}>
@@ -39,7 +39,7 @@ class Boundary extends React.Component<{ children: React.ReactNode }, { error: E
   }
 }
 
-export interface PreviewQuery {
+interface PreviewQuery {
   name: UiName;
   view: 'example' | 'playground';
   provider: ProviderName;

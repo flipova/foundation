@@ -12,9 +12,9 @@
         <pipeline>
             <source>design/tokens.xml, design/themes.xml</source>
             <outputs>
-                <gluestackConfig>components/providers/gluestack/ui/gluestack-ui-provider/config.ts</gluestackConfig>
-                <gluestackTokens>components/providers/gluestack/ui/gluestack-ui-provider/tokens.js</gluestackTokens>
-                <designTheme>components/theme/design-theme.ts</designTheme>
+                <gluestackConfig>src/providers/gluestack/ui/gluestack-ui-provider/config.ts</gluestackConfig>
+                <gluestackTokens>src/providers/gluestack/ui/gluestack-ui-provider/tokens.js</gluestackTokens>
+                <designTheme>src/theme/design-theme.ts</designTheme>
             </outputs>
         </pipeline>
         <determinism>

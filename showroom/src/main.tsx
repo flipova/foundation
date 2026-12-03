@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import type { Mode, ProviderName, UiName } from '../../components/contract';
+import type { Mode, ProviderName, UiName } from '../../src/contract';
 import './styles.css';
 
 /**

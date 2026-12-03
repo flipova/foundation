@@ -4,19 +4,19 @@ title: "Démarrer avec Foundation"
 sidebar_label: "Démarrer avec Foundation"
 ---
 
-<!-- Généré par « corral docs docusaurus » depuis documentation/v1.1/FLP-GST-001_28_Guide_de_Demarrage_v1.1.md — ne pas modifier ici, modifier le document source. -->
+<!-- Généré par « corral docs docusaurus » depuis documentation/v1.2/FLP-GST-001_28_Guide_de_Demarrage_v1.2.md — ne pas modifier ici, modifier le document source. -->
 
 **Informations**
 
 |                        |                                     |
 |------------------------|-------------------------------------|
 | **Titre du document**  | Démarrer avec Foundation |
-| **Version**            | 1.1 |
-| **Date de mise à jour** | 12/11/2026 |
+| **Version**            | 1.2 |
+| **Date de mise à jour** | 03/12/2026 |
 
 ## 1. Avant de commencer
 
-- Node.js 22 ou supérieur et npm.
+- Node.js 20 ou supérieur et npm.
 - Une application React Native (Expo ou non) avec React 19 et React Native 0.78+ (le package est testé avec React 19.3 et React Native 0.88). Sur le web, react-native-web 0.21+.
 - Un dépôt git propre est recommandé : `adopt` et `gen` créent des fichiers dans votre projet.
 
@@ -80,7 +80,7 @@ Un thème doit définir les 27 rôles de couleur obligatoires ; un rôle manquan
 
 - Le composant s'affiche avec les couleurs de votre thème (clair ou sombre selon `mode`).
 - `npx flipova-design pipeline` se termine sans erreur : il enchaîne `gen`, `check`, `verify` et `lint`.
-- `npx flipova-design gui` ouvre l'éditeur local ; l'onglet Aperçu montre les composants avec votre thème.
+- `npx flipova-design`, sans argument, ouvre l'éditeur local ; la page Projet dit si tout est en ordre et la page Aperçu montre les composants avec votre thème.
 
 ## 6. Étapes suivantes
 
