@@ -10,6 +10,24 @@ which you edit visually with `npx flipova-design gui`.
 
 ## Quick start
 
+Nothing to configure to start: no provider, no adapter, no command.
+
+```tsx
+import { Button, Card, Heading } from '@flipova/foundation';
+
+export default () => (
+  <Card>
+    <Heading>Hello</Heading>
+    <Button onPress={() => {}}>Continue</Button>
+  </Card>
+);
+```
+
+That renders with Flipova's own components and the bundled neutral light/dark theme (`<FlipovaProvider mode="system">` around
+the app switches it with the device). An app only bundles the components it imports (a `Button` is about 4 kB gzip).
+
+To make the design yours, and to choose another component library:
+
 ```bash
 npm install @flipova/foundation
 npx flipova-design adopt     # copies the neutral starter themes into your project, writes theme/provider.tsx
@@ -43,12 +61,15 @@ Switch library by changing `flipova` to `paper`, `tamagui`, `reusables` or `glue
 
 ## Compatibility
 
-|                | Supported                             |
-| :------------- | :------------------------------------ |
-| React          | 19 (`>=19.0.0 <20`), tested with 19.3 |
-| React Native   | `>=0.78`, tested with 0.88            |
-| Web            | react-native-web `>=0.21`             |
-| Node (tooling) | 22 or later                           |
+|              | Supported                             |
+| :----------- | :------------------------------------ |
+| React        | 19 (`>=19.0.0 <20`), tested with 19.3 |
+| React Native | `>=0.78`, tested with 0.88            |
+| Web          | react-native-web `>=0.21`             |
+| Node         | 20 or later (the tooling)             |
+
+Run `npx flipova-design doctor` in your app: it finds two copies of React or of a native module (the "Invalid hook call"
+error), versions outside the range, and a provider library whose peers are missing, and says what to install.
 
 Outside that range nothing is tested. `react` and `react-native` are **peer dependencies and never dependencies**: an app has
 exactly one copy of each, and so of every native module (reanimated, gesture-handler, safe-area-context, svg, datetimepicker),
@@ -126,6 +147,16 @@ Only that sub-path imports the library, which is an **optional peer dependency**
 | `@flipova/foundation/providers/reusables` | React Native Reusables | `@rn-primitives/switch` |
 | `@flipova/foundation/providers/paper`     | React Native Paper     | `react-native-paper`    |
 | `@flipova/foundation/providers/tamagui`   | Tamagui                | `@tamagui/core`         |
+
+### Which import?
+
+| You are building                                     | Import from                                            |
+| :--------------------------------------------------- | :----------------------------------------------------- |
+| a React Native app (Expo or bare)                    | `@flipova/foundation`                                  |
+| a web app (Vite, webpack, Next.js, server rendering) | `@flipova/foundation/web` (no alias to configure)      |
+| using another component library's own look           | `@flipova/foundation/providers/<name>` for the adapter |
+| a Tailwind config that needs the tokens              | `@flipova/foundation/tokens`                           |
+| writing your own provider or recipes                 | `/contract` and `/providers` (advanced)                |
 
 ### Compiled for the web
 

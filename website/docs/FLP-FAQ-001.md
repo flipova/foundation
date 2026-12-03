@@ -18,6 +18,7 @@ sidebar_label: "Dépannage et FAQ"
 
 - Vérifier la version installée : `npm ls @flipova/foundation`.
 - Voir les chemins résolus par l'outil : `npx flipova-design where`.
+- Un doute sur l'installation (« Invalid hook call », version de React ou de React Native, dépendance manquante) : `npx flipova-design doctor` le trouve et dit quoi faire.
 - Chercher dans les problèmes déjà signalés : https://github.com/flipova/foundation/issues
 
 ## 2. Problèmes courants

@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- **Optimisation of the package (one package, no split).**
+  - _Per-component bundling:_ every unified component is wired to its own flipova implementation, so importing `Button` costs
+    about 3.7 kB gzip (it cost 13.3 kB, as much as the 57 components). `FlipovaProvider`'s `adapter` is now optional: without
+    one, flipova's components and the bundled theme are used.
+  - _A library cannot take the app down:_ a component of an adapter that throws is replaced by flipova's, `onComponentError`
+    reports it; `warnOnFallback` lists what flipova serves. A theme with a missing role, an unknown theme or a missing token
+    throws in development with the file and the command to fix it, and falls back to the starter in production.
+  - _Packaging:_ `sideEffects: false`, ESM and CommonJS types split (`.d.mts` / `.d.ts`), `typesVersions` (the sub-paths resolve
+    with `moduleResolution: node`), `type: commonjs`, `engines.node >=20` (was 22), no `browser` condition (it forced the
+    CommonJS build on web bundlers: they now get the ES modules), sourcemaps without sources (the package halves).
+  - _New command:_ `npx flipova-design doctor` finds two copies of React or of a native module, versions out of range, a provider's
+    missing peers, a missing `react-dom`, and says what to do.
+  - _Guards:_ `npm run build` now ends with `deps:check`, `web:check`, `publint`, `attw`, `size:check` and `api:check` (`build:only`
+    skips them); `npm test` no longer needs `dist/` (it failed in CI, which tests before it builds), and runs `knip`,
+    coverage thresholds, and a server-render test of all 57 examples. `lint` caps the warnings, and `any` is an error outside the
+    vendored catalogue.
+  - _Cleanup:_ 10 unused dev dependencies, 3 dead accordion files, unused exports, a `@ts-nocheck` (one targeted suppression
+    left). `eslint.config.js` becomes `eslint.config.mjs`.
 - **Alerts and toasts: a new look.** No border, no transparent tint, no side bar any more: a solid card in the theme's own colour
   (`muted` for an alert, `popover` and a soft shadow for a toast, light and dark) and one coloured element, a round badge with a
   mark (`i`, `✓`, `!`, `✕`), the way a social app's notifications look. `FeedbackRecipe` gains `icon`, `glyph` and `content`; new

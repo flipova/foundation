@@ -88,16 +88,17 @@ import { Button, Card, Heading, Text, VStack } from '@flipova/foundation';
 Your design lives in four XML files in `design/` (`tokens.xml`, `themes.xml`, `manifest.xml`, `schema.xsd`). The package
 imposes no theme. A theme must define the 27 required colour roles (`REQUIRED_ROLES`); a missing role is refused, naming it.
 
-| Command                                         | Does                                                                  |
-| ----------------------------------------------- | --------------------------------------------------------------------- |
-| `npx flipova-design adopt`                      | Copy the registries into the app.                                     |
-| `npx flipova-design gui [--port N] [--no-open]` | Local web editor (see below).                                         |
-| `npx flipova-design gen [--check\|--list]`      | Compile registries → `theme/` files; `--check` fails if they drifted. |
-| `npx flipova-design check [--list-rules]`       | Determinism rules + XSD.                                              |
-| `npx flipova-design verify`                     | The committed canonical index matches the registries.                 |
-| `npx flipova-design lint`                       | XSD-validate every registry file.                                     |
-| `npx flipova-design pipeline`                   | gen, check, verify, lint.                                             |
-| `npx flipova-design where`                      | Print the resolved paths (diagnostics).                               |
+| Command                                         | Does                                                                             |
+| ----------------------------------------------- | -------------------------------------------------------------------------------- |
+| `npx flipova-design adopt`                      | Copy the registries into the app.                                                |
+| `npx flipova-design gui [--port N] [--no-open]` | Local web editor (see below).                                                    |
+| `npx flipova-design gen [--check\|--list]`      | Compile registries → `theme/` files; `--check` fails if they drifted.            |
+| `npx flipova-design check [--list-rules]`       | Determinism rules + XSD.                                                         |
+| `npx flipova-design verify`                     | The committed canonical index matches the registries.                            |
+| `npx flipova-design lint`                       | XSD-validate every registry file.                                                |
+| `npx flipova-design pipeline`                   | gen, check, verify, lint.                                                        |
+| `npx flipova-design where`                      | Print the resolved paths (diagnostics).                                          |
+| `npx flipova-design doctor`                     | Check the install: one copy of React and of each native module, versions, peers. |
 
 **The GUI** (`gui`) serves a page on `127.0.0.1` with a token in the URL; nothing leaves the machine. Tabs: Preview
 (components rendered with the theme, light/dark), Colours (palettes, shade generator), Scales (spacing, radii, font
@@ -119,6 +120,30 @@ Regenerate the table after touching an adapter: `npm run components:doc`. The te
 fails when the table, the catalogue, the contract, flipova or the unified `ui` disagree.
 
 ## 6. Architecture and rules
+
+### Runtime behaviour and the package contract
+
+- **No adapter needed.** `<FlipovaProvider>` without `adapter` serves flipova's components, each wired to its own
+  implementation in `ui/index.ts` (`createUi('Button', FlipovaButton)`), with pure-call annotations: an app bundles the
+  components it imports. A budget in `npm run size:check` keeps it so (a `Button` is 3 to 4 kB gzip).
+- **A library cannot take the app down.** A component an adapter provides runs inside a boundary: if it throws, flipova's
+  component is drawn and `onComponentError(name, provider, error)` is called (development also logs it). `warnOnFallback`
+  lists once the components flipova serves for the chosen library.
+- **A hole in a registry is a development error, not a production crash.** `resolveTheme` and `px` throw in development
+  with the file to edit and the command to run; in production the bundled starter fills the missing role, token or theme,
+  silently. `isDev` (`components/contract/dev.ts`) decides.
+- **The package contract is checked at the end of `npm run build`**: `deps:check` (what is imported is declared), `web:check`
+  (`dist/web` stands alone and server-renders), `publint` and `attw` (the `exports` map resolves, with types, for CommonJS,
+  ESM, bundlers and the legacy `node10` resolution), `size:check` (budgets) and `api:check` (a snapshot of the public names).
+  `sideEffects` is `false`, so bundlers drop what is unused; the sourcemaps carry no sources (the sources are published).
+- **Decisions.** Why recipes (one design, five libraries, parity tested on values); why `react` and the native modules are peers
+  (one copy per app); why `/web/*` is a second build, not a condition (a web app that imports a native provider next to the
+  web ui would load two contracts: `browser` stays unused until every provider has a web build); why the adapters are not
+  shaken out of the package (an adapter is a registry, so it is `/* @__PURE__ */` and only kept when imported).
+- **The gluestack catalogue** (`components/providers/gluestack/ui`) is copied from gluestack-ui, adapted to the contract
+  (hooks, web variants, accordion and tabs fixes of the audit). It is excluded from the strict `any` rule and from `knip`'s export
+  check; its web variants (`index.web.tsx`) are real, picked by web bundlers. Update it by diffing a fresh `npx gluestack-ui`
+  copy against the folder, never by overwriting.
 
 ### Repository map
 
@@ -276,20 +301,23 @@ Files `ENVIRONMENT.md` and `corral.product.json` are generated by Corral and are
 
 ## 10. Troubleshooting
 
-| Symptom                                                          | Cause / fix                                                                                                             |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `design:gen:check` fails in CI                                   | A generated file drifted from the registries: `npm run design:gen` and commit.                                          |
-| `alignment.test.ts` fails on `COMPONENTS.md`                     | `npm run components:doc` and commit.                                                                                    |
-| `alignment.test.ts`: unmapped directory                          | A new gluestack catalogue directory: map it in `CATALOGUE_MAP` and add the contract component.                          |
-| `boundary` fails                                                 | The message names the file and the rule (layer, optional peer, forbidden folder).                                       |
-| `resolveTheme` throws "missing role"                             | Your theme lacks one of the 27 required roles: add it in the GUI (Themes) or in `themes.xml`.                           |
-| Tamagui refuses a token name                                     | `true`, `none`… are reserved: the adapter renames `none` to `zero` (`TAMAGUI_RENAMES`).                                 |
-| `ENEEDAUTH` on delivery                                          | No npm trusted publisher declared: `npm trust github flipova/foundation --file release.yml --allow-publish`.            |
-| `format:check` fails on `ENVIRONMENT.md` / `corral.product.json` | They are generated by Corral and listed in `.prettierignore`.                                                           |
-| `deps:check` fails                                               | The message names the package and the rule (see the dependency model in section 6); it needs `dist/` (`npm run build`). |
-| "Invalid hook call" in an app                                    | Two copies of `react`: `npm ls react` must show one. foundation never installs React or a native module itself.         |
-| "findNodeHandle is not supported on web"                         | react-native-web 0.21 and a bundler that does not resolve `.web.js` before `.js`: add the extensions.                   |
-| `showroom:gen:check` fails                                       | A component was added to the contract: `npm run showroom:gen`, then give it a family and an example.                    |
+| Symptom                                                                         | Cause / fix                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `design:gen:check` fails in CI                                                  | A generated file drifted from the registries: `npm run design:gen` and commit.                                                                                                                                                                                                                                             |
+| `alignment.test.ts` fails on `COMPONENTS.md`                                    | `npm run components:doc` and commit.                                                                                                                                                                                                                                                                                       |
+| `alignment.test.ts`: unmapped directory                                         | A new gluestack catalogue directory: map it in `CATALOGUE_MAP` and add the contract component.                                                                                                                                                                                                                             |
+| `boundary` fails                                                                | The message names the file and the rule (layer, optional peer, forbidden folder).                                                                                                                                                                                                                                          |
+| `resolveTheme` throws "missing role"                                            | Development only: your theme lacks one of the 27 required roles (add it in the GUI or in `themes.xml`, then `npm run design:gen`). In production the starter's colour is used and nothing crashes.                                                                                                                         |
+| Tamagui refuses a token name                                                    | `true`, `none`… are reserved: the adapter renames `none` to `zero` (`TAMAGUI_RENAMES`).                                                                                                                                                                                                                                    |
+| `ENEEDAUTH` on delivery                                                         | No npm trusted publisher declared: `npm trust github flipova/foundation --file release.yml --allow-publish`.                                                                                                                                                                                                               |
+| `format:check` fails on `ENVIRONMENT.md` / `corral.product.json`                | They are generated by Corral and listed in `.prettierignore`.                                                                                                                                                                                                                                                              |
+| `deps:check`, `web:check`, `publint`, `attw`, `size:check` or `api:check` fails | They run at the end of `npm run build` (`build:only` skips them); each message names the file and the rule. `size:check` is a budget: explain the growth or raise it on purpose, in the same commit. `api:check` is the public API snapshot: a removed name is a breaking change, an added one needs `npm run api:update`. |
+| `knip` fails                                                                    | An unused file, export or dependency: delete it, or (if it is meant) say why in the `knip` key of `package.json`.                                                                                                                                                                                                          |
+| `lint` fails on the number of warnings                                          | `--max-warnings` is a ceiling that only goes down: fix some, then lower the number.                                                                                                                                                                                                                                        |
+| Coverage under the threshold                                                    | `vitest.config.ts` has the floor for the contract, flipova and ui; raise it when coverage rises.                                                                                                                                                                                                                           |
+| "Invalid hook call" in an app                                                   | Two copies of `react`: `npm ls react` must show one. foundation never installs React or a native module itself.                                                                                                                                                                                                            |
+| "findNodeHandle is not supported on web"                                        | react-native-web 0.21 and a bundler that does not resolve `.web.js` before `.js`: add the extensions.                                                                                                                                                                                                                      |
+| `showroom:gen:check` fails                                                      | A component was added to the contract: `npm run showroom:gen`, then give it a family and an example.                                                                                                                                                                                                                       |
 
 ## 11. Public documentation
 
