@@ -194,10 +194,35 @@ outside its own provider; the flipova provider importing anything but `react` an
 - The package no longer ships the `spring` theme; add your own with the GUI.
 - `@flipova/foundation/tokens` is unchanged.
 
+## The showroom
+
+A living page for every component of the contract: the real component rendered with the provider and the theme you
+pick, a playground whose controls come from its props, the code of an example, the props table, the sources of the
+flipova implementation and of its recipe, and how each provider covers it (native, React Native, or the flipova
+fallback). It is published with the documentation, under `/showroom/`.
+
+```bash
+npm run showroom:dev      # the showroom on http://localhost:5173, live
+npm run showroom:build    # builds it into website/static/showroom (the docs build does it for you)
+npm run showroom:gen      # rewrites the catalogue from the contract (and the stub of a new example)
+```
+
+Nothing is copied by hand: `showroom/src/generated/catalog.json` is read from `components/contract/types.ts` (props, types,
+the options of each union) and the page shows the sources and the coverage of the real files and adapters, so they cannot
+drift. Adding a component to the contract fails `npm run showroom:gen:check` (CI) until the catalogue is regenerated, the
+component has a family in `scripts/gen-showroom.js` and an example in `showroom/examples/<Name>.example.tsx`; the example
+is the code the page shows, and it must render (`showroom/showroom.test.tsx`).
+
+Each preview runs in a page of its own (an iframe), because a provider brings global styles of its own (tamagui) or
+needs its own CSS (gluestack and reusables are styled by Tailwind classes, compiled here with `tailwind.config.js`).
+On the web the showroom puts those classes on the DOM node itself instead of NativeWind: the look is the one of an app,
+not a proof of NativeWind.
+
 ## Documentation
 
 - [DOCS.md](DOCS.md): the maintainer guide (setup, architecture, tests, releasing, conformity).
 - [COMPONENTS.md](COMPONENTS.md): the generated coverage table of the five providers.
+- [The showroom](#the-showroom): every component, live, with its code, props and sources.
 - Public documentation: `documentation/v1.0/` (French, written from the public templates of `flipova.assets` with
   `corral docs`) published as a Docusaurus site from `website/` (`corral docs docusaurus --repo foundation`).
 - `npm run docs:check` keeps all of the above consistent with the code (see [DOCS.md](DOCS.md#11-public-documentation)).
