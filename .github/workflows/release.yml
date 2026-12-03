@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:48a45dcadaf01c94 sha256:0ea8109831d04493
+# corral-pipeline v4 kind:node ci:48a45dcadaf01c94 sha256:50c54913b6e8cb99
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -287,10 +287,12 @@ jobs:
         run: |
           # The whole picture of the run, read from the run itself (jobs, steps, annotations, artifacts). It never fails the run.
           set -uo pipefail
+          # GitHub starts `run` scripts with -e: a jq error here would fail the run, and this job only reports
+          set +e
           out="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
           work="$(mktemp -d)"
           api() { gh api -H "Accept: application/vnd.github+json" "$@" 2>/dev/null; }
-          icon='def icon: {"success":"✅","failure":"❌","timed_out":"⏱️","cancelled":"🚫","skipped":"⏭️","neutral":"➖"}[.] // "⏳";'
+          icon='def icon: if . == null then "⏳" else ({"success":"✅","failure":"❌","timed_out":"⏱️","cancelled":"🚫","skipped":"⏭️","neutral":"➖"}[.] // "⏳") end;'
           fmt='def fmt: if . == null then "-" elif . < 60 then "\(.)s" else "\((. / 60) | floor)m \(. % 60)s" end;'
           secs='def secs: try (((.completed_at | fromdate) - (.started_at | fromdate)) | if . < 0 then 0 else . end) catch null;'
           cell='def cell: gsub("\\|"; "\\|") | gsub("[\\r\\n]+"; " ") | if length > 160 then .[0:157] + "..." else . end;'

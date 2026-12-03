@@ -26,35 +26,39 @@ The pipeline file is **generated** from the contract and carries its fingerprint
 ## `ci/ci.yml`
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  lint:
-    script: ci/scripts/lint.sh
-    args: "--strict"
-  typecheck:
-    skip: no type checker in this project
-  audit:
-    run: npm audit --audit-level=high
-    blocking: false
-  sast:
-    use: ci/lib/semgrep
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      lint:
+        script: ci/scripts/lint.sh
+        args: "--strict"
+      typecheck:
+        skip: no type checker in this project
+      audit:
+        run: npm audit --audit-level=high
+        blocking: false
+      sast:
+        use: ci/lib/semgrep
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### Top level
 
 | Key | Required | Value | Meaning |
 | --- | --- | --- | --- |
-| `version` | yes | the number 1 | Version of the contract format. |
+| `version` | yes | the number 3 | Version of the contract format. |
 | `environments` | no | mapping channel → GitHub environment (channels: alpha, beta, rc, latest) | Which GitHub environment the `deliver` job runs in, by release channel (default: production for every tag). With `alpha: staging`, `beta: staging`, `rc: staging`, `latest: production`, a prerelease tag delivers with the secrets and variables of the staging environment and a stable tag with those of production. A channel left out takes the `latest` one. |
 | `image` | no | a container image (verify job), or { verify, deliver } | Runs the job INSIDE this image (GitHub: `container:`, GitLab: `image:`), so any language or toolchain works with nothing installed by the pipeline: JDK, .NET, Ruby, PHP, Elixir, Dart, Swift, C/C++… The image needs a shell and git (or `actions/checkout` falls back to an archive download). `image: maven:3.9-eclipse-temurin-21` is the verify job; `{ verify: …, deliver: … }` sets both. The security and docs jobs stay on the runner. Default: the runner itself. |
 | `env` | no | mapping NAME: value | Variables of the verify and deliver jobs (a step’s own `env` adds to them). Single-line values; secrets as `${{ secrets.NAME }}` on GitHub. |
 | `services` | no | mapping name → { image, env?, ports? } | Service containers next to the verify job (a database, a queue, a mock server…), reachable by their name. Up to 5. |
 | `runtimes` | no | list of 1 to 6 runtime versions, like [22, 24] | The versions of the language runtime the verify job runs on (one job per version). Default: the model’s own matrix. Set it to what your dependencies really support, for example the versions of the `engines` field. |
 | `dependencies` | no | mapping { branch: <name> } | An intermediary branch for dependency updates (Dependabot). Its pull requests go to that branch instead of the default one, where the verify job is ADVISORY (a failure does not block them), so an update is never stuck on its own incompatibility. A pull request from that branch to the default branch then runs the whole blocking pipeline, repair-by-`fix` included: and is where an incompatibility is corrected before it can reach production. `corral work deps` keeps the branch and that pull request in order. |
-| `steps` | yes | mapping step name → how to run it | One entry per step; a step you leave out is simply not run. |
-| `tracks` | no | mapping name → { steps: … } (2 to 6 tracks) | Parallel tracks: the same pipeline run several times side by side, one job per track (docker and static site, say). A track lists only the steps that differ from the top-level `steps`; the others are inherited. The verify and deliver jobs become a matrix over the tracks; the security and docs steps run once. Without `tracks`, the pipeline is the plain one. |
+| `tracks` | yes | ordered mapping track name → { steps, parallel? } (1 to 6 tracks) | The pipeline in its order: each track runs after the previous one (its own verify and deliver jobs), with its `steps`, one entry per step, a step left out is not run, and its `deliver` (required: a sub-workflow, a command, or skip, which deploys nothing). One track is the plain pipeline. The security and docs steps run once for the repository: they go in the first track. |
+| `tracks.<name>.parallel` | no | mapping lane → { steps } (2 to 6 lanes) | Lanes that run side by side inside one track (a Docker image and a static site, say): each lane lists only the steps that differ from the track’s; its jobs become a matrix over the lanes. |
 
 ### A step
 
@@ -75,6 +79,7 @@ A step is one of **run | script | use | skip**, plus optional keys:
 | `env` | mapping NAME: value | Environment of the step; NAME in capitals, single-line text values. |
 | `fix` | text | The command that repairs what this step reports (a formatter, `eslint --fix`, a code generator). Only with run or script, only on verify steps. By default the check runs first; if it fails, the fix runs, then the check runs AGAIN, the step passes only if that second check passes, and it warns that the repair exists in the runner only (apply it in your branch: `corral code fix`). |
 | `fix-first` | true \| false | Run the fix BEFORE the check (then the check is the proof). For deterministic repairs where the result, not the failure, is what matters. |
+| `registry` | npm \| pypi \| crates \| goproxy \| rubygems \| nuget \| packagist \| maven | deliver only, with run or script: the registry the command publishes to, so the release reads the version back there. A delivery sub-workflow says it itself (npm-publish → npm). |
 | `blocking` | true \| false | A failing step stops the pipeline (default true; false for audit, sbom, pentest). |
 
 ### The steps
@@ -102,7 +107,7 @@ They run in this order. Standard steps are proposed by `corral ci init`; **optio
 | `deps` | security | optional | what a pull request changes in the dependencies (known vulnerabilities, licences) | yes | `dependency-review` |
 | `vulns` | security | optional | vulnerabilities, secrets and misconfigurations found in the files | yes | `trivy` |
 | `pentest` | security | optional | AI penetration test (Strix, opt-in: needs Docker and an LLM key, costs tokens) | no | `strix` |
-| `deliver` | deliver | optional | publish the package (replaces the model’s default publication) | yes | `cloudflare-pages`, `cloudflare-workers`, `docker-push-ghcr`, `expo-eas-build`, `expo-eas-update`, `expo-web`, `npm-publish-private`, `publish-github-packages`, `supabase-deploy` |
+| `deliver` | deliver | optional | publish the package (replaces the model’s default publication) | yes | `cloudflare-pages`, `cloudflare-workers`, `crates-publish`, `docker-push-ghcr`, `expo-eas-build`, `expo-eas-update`, `expo-web`, `go-proxy`, `npm-publish`, `npm-publish-private`, `publish-github-packages`, `pypi-publish`, `supabase-deploy` |
 | `docs` | docs | optional | build the documentation site (published to GitHub Pages after the delivery of a tag) | yes | `docs-site` |
 
 - **verify** steps run in the `verify` job (once per Node version for Node projects). **security** steps run in their own `security` job, which the delivery waits for; it is not run for Dependabot pull requests. **deliver** runs only on a tag.
@@ -117,7 +122,7 @@ They run in this order. Standard steps are proposed by `corral ci init`; **optio
 
 ## The sub-workflow registry
 
-Corral ships 23 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<name>/action.yml` (GitHub, Gitea, Forgejo) or `ci/lib/<name>/gitlab.yml` (GitLab) with a header `# corral-ci-lib <name> v<version> sha256:…`:
+Corral ships 27 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<name>/action.yml` (GitHub, Gitea, Forgejo) or `ci/lib/<name>/gitlab.yml` (GitLab) with a header `# corral-ci-lib <name> v<version> sha256:…`:
 
 - a copy **without** the header is your own sub-workflow and is never touched;
 - a copy **with** the header and an unchanged body is refreshed by `corral ci update` when the registry moves on;
@@ -126,21 +131,25 @@ Corral ships 23 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<n
 | Name | Step | Forges | What it does |
 | --- | --- | --- | --- |
 | `actionlint` | `workflows` | github | Workflow files (actionlint) |
-| `cloudflare-pages` | `deliver` | github | Cloudflare Pages deployment |
-| `cloudflare-workers` | `deliver` | github | Cloudflare Workers deployment (wrangler) |
+| `cloudflare-pages` | `deliver` | github, gitlab | Cloudflare Pages deployment |
+| `cloudflare-workers` | `deliver` | github, gitlab | Cloudflare Workers deployment (wrangler) |
 | `codeql` | `codeql` | github | Deep static analysis (CodeQL) |
+| `crates-publish` | `deliver` | github, gitlab | crates.io |
 | `dependency-review` | `deps` | github | Dependency review of a pull request |
-| `docker-build` | `build` | github | Docker image builds (nothing published) |
-| `docker-push-ghcr` | `deliver` | github | Docker image published to ghcr.io |
+| `docker-build` | `build` | github, gitlab | Docker image builds (nothing published) |
+| `docker-push-ghcr` | `deliver` | github, gitlab | Docker image published to ghcr.io |
 | `docs-site` | `docs` | github | Documentation site (build, then GitHub Pages) |
 | `drizzle-drift` | `codegen` | github, gitlab | Drizzle: migrations in step with the schema |
 | `expo-eas-build` | `deliver` | github | Expo builds for Android and iOS (EAS Build) |
 | `expo-eas-update` | `deliver` | github | Expo over-the-air update (EAS Update) |
 | `expo-web` | `deliver` | github | Expo web export and EAS Hosting deployment |
 | `git-auth` | `access` | github | Read access to private git dependencies |
-| `npm-publish-private` | `deliver` | github | Private npm publication (npmjs) |
-| `protect-js` | `protect` | github | Code protection (JavaScript obfuscation) |
+| `go-proxy` | `deliver` | github, gitlab | Go module proxy |
+| `npm-publish` | `deliver` | github, gitlab | npm, public package with provenance |
+| `npm-publish-private` | `deliver` | github, gitlab | Private npm publication (npmjs) |
+| `protect-js` | `protect` | github, gitlab | Code protection (JavaScript obfuscation) |
 | `publish-github-packages` | `deliver` | github | Private npm publication (GitHub Packages) |
+| `pypi-publish` | `deliver` | github, gitlab | PyPI (trusted publishing) |
 | `sbom` | `sbom` | github, gitlab | Software bill of materials (Syft) |
 | `secrets` | `secrets` | github, gitlab | Secret scan (detect-secrets) |
 | `semgrep` | `sast` | github, gitlab | Static analysis (Semgrep) |
@@ -170,14 +179,18 @@ Checks the repository's own workflow files, expressions, shell scripts, action i
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  workflows:
-    use: ci/lib/actionlint
-    with:
-      exclude: "release\\.yml$|legacy-.*\\.yml$"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      workflows:
+        use: ci/lib/actionlint
+        with:
+          exclude: "release\\.yml$|legacy-.*\\.yml$"
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `cloudflare-pages`, Cloudflare Pages deployment
@@ -187,7 +200,7 @@ Deploys a directory of static files to Cloudflare Pages (wrangler pages deploy).
 | Property | Value |
 | --- | --- |
 | Default step | `deliver` |
-| Forges | github |
+| Forges | github, gitlab |
 | Version | v1 |
 | Needs | A Cloudflare API token that can edit Pages (secret), the account identifier (variable) and an existing Pages project. It publishes a built directory: when the pipeline's deliver job does not build already, the install and build steps of ci/ci.yml run first |
 | Third-party actions (pinned by SHA) | none |
@@ -207,17 +220,19 @@ Deploys a directory of static files to Cloudflare Pages (wrangler pages deploy).
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/cloudflare-pages
-    with:
-      api-token: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
-      account-id: "${{ vars.CLOUDFLARE_ACCOUNT_ID }}"
-      project-name: my-site
-      directory: dist
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/cloudflare-pages
+        with:
+          api-token: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+          account-id: "${{ vars.CLOUDFLARE_ACCOUNT_ID }}"
+          project-name: my-site
+          directory: dist
 ```
 
 ### `cloudflare-workers`, Cloudflare Workers deployment (wrangler)
@@ -227,7 +242,7 @@ Deploys a Cloudflare Worker with wrangler (wrangler deploy). The Worker version 
 | Property | Value |
 | --- | --- |
 | Default step | `deliver` |
-| Forges | github |
+| Forges | github, gitlab |
 | Version | v1 |
 | Needs | A Cloudflare API token that can edit Workers (secret), the account identifier (variable) and a wrangler configuration file in the repository |
 | Third-party actions (pinned by SHA) | none |
@@ -248,16 +263,18 @@ Deploys a Cloudflare Worker with wrangler (wrangler deploy). The Worker version 
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/cloudflare-workers
-    with:
-      api-token: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
-      account-id: "${{ vars.CLOUDFLARE_ACCOUNT_ID }}"
-      env: "${{ vars.WRANGLER_ENV }}"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/cloudflare-workers
+        with:
+          api-token: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+          account-id: "${{ vars.CLOUDFLARE_ACCOUNT_ID }}"
+          env: "${{ vars.WRANGLER_ENV }}"
 ```
 
 ### `codeql`, Deep static analysis (CodeQL)
@@ -283,15 +300,53 @@ Data-flow analysis that complements Semgrep. Runs the CodeQL queries, keeps the 
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  codeql:
-    use: ci/lib/codeql
-    with:
-      languages: javascript-typescript
-      fail-on: warning
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      codeql:
+        use: ci/lib/codeql
+        with:
+          languages: javascript-typescript
+          fail-on: warning
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
+```
+
+### `crates-publish`, crates.io
+
+Publishes the crate to crates.io with cargo publish and a registry token.
+
+| Property | Value |
+| --- | --- |
+| Default step | `deliver` |
+| Forges | github, gitlab |
+| Version | v1 |
+| Needs | a crates.io token as a secret (CARGO_REGISTRY_TOKEN) and kind: rust |
+| Third-party actions (pinned by SHA) | none |
+| Container images | none |
+| Extra token permissions | none |
+
+| Input (`with:`) | Default | Meaning |
+| --- | --- | --- |
+| `token` | - | pass it as ${{ secrets.CARGO_REGISTRY_TOKEN }} |
+| `working-directory` | `.` | directory of Cargo.toml (default .) |
+
+Example:
+
+```yaml
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/crates-publish
+        with:
+          token: "${{ secrets.CARGO_REGISTRY_TOKEN }}"
 ```
 
 ### `dependency-review`, Dependency review of a pull request
@@ -317,15 +372,19 @@ Compares the dependencies a pull request adds or changes with the advisory datab
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deps:
-    use: ci/lib/dependency-review
-    with:
-      fail-on-severity: critical
-      deny-licenses: GPL-3.0-only
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deps:
+        use: ci/lib/dependency-review
+        with:
+          fail-on-severity: critical
+          deny-licenses: GPL-3.0-only
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `docker-build`, Docker image builds (nothing published)
@@ -335,8 +394,8 @@ Builds the image from your Dockerfile and throws it away: a broken Dockerfile fa
 | Property | Value |
 | --- | --- |
 | Default step | `build` |
-| Forges | github |
-| Version | v1 |
+| Forges | github, gitlab |
+| Version | v2 |
 | Needs | Docker on the runner (ubuntu-latest has it) |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
@@ -351,15 +410,19 @@ Builds the image from your Dockerfile and throws it away: a broken Dockerfile fa
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  build:
-    use: ci/lib/docker-build
-    with:
-      file: Dockerfile
-      target: runtime
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      build:
+        use: ci/lib/docker-build
+        with:
+          file: Dockerfile
+          target: runtime
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `docker-push-ghcr`, Docker image published to ghcr.io
@@ -369,7 +432,7 @@ Builds the image from the Dockerfile and publishes it to the GitHub Container Re
 | Property | Value |
 | --- | --- |
 | Default step | `deliver` |
-| Forges | github |
+| Forges | github, gitlab |
 | Version | v1 |
 | Needs | Docker on the runner (ubuntu-latest has it) and a Dockerfile; the delivery job is granted packages write |
 | Third-party actions (pinned by SHA) | none |
@@ -387,15 +450,17 @@ Builds the image from the Dockerfile and publishes it to the GitHub Container Re
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/docker-push-ghcr
-    with:
-      file: Dockerfile
-      target: runtime
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/docker-push-ghcr
+        with:
+          file: Dockerfile
+          target: runtime
 ```
 
 ### `docs-site`, Documentation site (build, then GitHub Pages)
@@ -423,15 +488,19 @@ Builds a documentation site (Docusaurus, MkDocs, VitePress, any static generator
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  docs:
-    use: ci/lib/docs-site
-    with:
-      directory: website
-      build: npm run build
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
+      docs:
+        use: ci/lib/docs-site
+        with:
+          directory: website
+          build: npm run build
 ```
 
 ### `drizzle-drift`, Drizzle: migrations in step with the schema
@@ -455,14 +524,18 @@ Runs `drizzle-kit check`, then `drizzle-kit generate` and fails if that produced
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  codegen:
-    use: ci/lib/drizzle-drift
-    with:
-      config: drizzle.config.ts
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      codegen:
+        use: ci/lib/drizzle-drift
+        with:
+          config: drizzle.config.ts
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `expo-eas-build`, Expo builds for Android and iOS (EAS Build)
@@ -492,15 +565,17 @@ Builds the mobile app on Expo Application Services (eas build) for Android, iOS 
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/expo-eas-build
-    with:
-      token: "${{ secrets.EXPO_TOKEN }}"
-      platform: android
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/expo-eas-build
+        with:
+          token: "${{ secrets.EXPO_TOKEN }}"
+          platform: android
 ```
 
 ### `expo-eas-update`, Expo over-the-air update (EAS Update)
@@ -529,14 +604,16 @@ Publishes an over-the-air update of the JavaScript of an Expo app (eas update) t
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/expo-eas-update
-    with:
-      token: "${{ secrets.EXPO_TOKEN }}"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/expo-eas-update
+        with:
+          token: "${{ secrets.EXPO_TOKEN }}"
 ```
 
 ### `expo-web`, Expo web export and EAS Hosting deployment
@@ -565,14 +642,16 @@ Exports the web build of an Expo app (expo export --platform web) and deploys it
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/expo-web
-    with:
-      token: "${{ secrets.EXPO_TOKEN }}"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/expo-web
+        with:
+          token: "${{ secrets.EXPO_TOKEN }}"
 ```
 
 ### `git-auth`, Read access to private git dependencies
@@ -598,14 +677,77 @@ Lets `npm ci` fetch the private repositories your package.json depends on (git+h
 Example:
 
 ```yaml
-version: 1
-steps:
-  access:
-    use: ci/lib/git-auth
-    with:
-      token: "${{ secrets.ORG_READ_TOKEN }}"
-  install:
-    run: npm ci
+version: 3
+tracks:
+  main:
+    steps:
+      access:
+        use: ci/lib/git-auth
+        with:
+          token: "${{ secrets.ORG_READ_TOKEN }}"
+      install:
+        run: npm ci
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
+```
+
+### `go-proxy`, Go module proxy
+
+A Go module is published by its tag: asks proxy.golang.org for the tagged version so it is available at once.
+
+| Property | Value |
+| --- | --- |
+| Default step | `deliver` |
+| Forges | github, gitlab |
+| Version | v1 |
+| Needs | kind: go (the toolchain) and a public module |
+| Third-party actions (pinned by SHA) | none |
+| Container images | none |
+| Extra token permissions | none |
+
+Example:
+
+```yaml
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/go-proxy
+```
+
+### `npm-publish`, npm, public package with provenance
+
+Publishes the package to npmjs as a public package with provenance, through trusted publishing (no token), on the dist-tag of the release channel. Refuses a private package; does nothing when the version is already published.
+
+| Property | Value |
+| --- | --- |
+| Default step | `deliver` |
+| Forges | github, gitlab |
+| Version | v1 |
+| Needs | a trusted publisher declared on npmjs for this repository and release.yml (npm trust github <package> --repo <org>/<repo> --file release.yml) |
+| Third-party actions (pinned by SHA) | none |
+| Container images | none |
+| Extra token permissions | `id-token: write` |
+
+| Input (`with:`) | Default | Meaning |
+| --- | --- | --- |
+| `tag` | - | dist-tag (default the release channel) |
+| `working-directory` | `.` | directory of the package (default .) |
+
+Example:
+
+```yaml
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/npm-publish
 ```
 
 ### `npm-publish-private`, Private npm publication (npmjs)
@@ -615,7 +757,7 @@ Publishes the package as a PRIVATE (restricted) package on npmjs, without proven
 | Property | Value |
 | --- | --- |
 | Default step | `deliver` |
-| Forges | github |
+| Forges | github, gitlab |
 | Version | v3 |
 | Needs | npm >= 11.5.1 for trusted publishing (the model installs it), the registry token as a secret when not using trusted publishing |
 | Third-party actions (pinned by SHA) | none |
@@ -633,14 +775,16 @@ Publishes the package as a PRIVATE (restricted) package on npmjs, without proven
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/npm-publish-private
-    with:
-      token: "${{ secrets.NPM_TOKEN }}"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/npm-publish-private
+        with:
+          token: "${{ secrets.NPM_TOKEN }}"
 ```
 
 ### `protect-js`, Code protection (JavaScript obfuscation)
@@ -650,7 +794,7 @@ Makes the built JavaScript hard to read for people and AI tools (javascript-obfu
 | Property | Value |
 | --- | --- |
 | Default step | `protect` |
-| Forges | github |
+| Forges | github, gitlab |
 | Version | v1 |
 | Needs | a build step that writes the JavaScript (the directory input), and ideally a verify command that runs the protected result |
 | Third-party actions (pinned by SHA) | none |
@@ -670,16 +814,20 @@ Makes the built JavaScript hard to read for people and AI tools (javascript-obfu
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  protect:
-    use: ci/lib/protect-js
-    with:
-      directory: dist
-      level: medium
-      verify: node dist/index.js --version
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      protect:
+        use: ci/lib/protect-js
+        with:
+          directory: dist
+          level: medium
+          verify: node dist/index.js --version
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `publish-github-packages`, Private npm publication (GitHub Packages)
@@ -708,12 +856,46 @@ Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) w
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/publish-github-packages
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/publish-github-packages
+```
+
+### `pypi-publish`, PyPI (trusted publishing)
+
+Builds the distribution and publishes it to PyPI with trusted publishing, no token.
+
+| Property | Value |
+| --- | --- |
+| Default step | `deliver` |
+| Forges | github, gitlab |
+| Version | v1 |
+| Needs | a trusted publisher declared on PyPI for this repository and release.yml, and kind: python (the toolchain) |
+| Third-party actions (pinned by SHA) | `pypa/gh-action-pypi-publish@7245906` v1.14.3 |
+| Container images | none |
+| Extra token permissions | `id-token: write` |
+
+| Input (`with:`) | Default | Meaning |
+| --- | --- | --- |
+| `working-directory` | `.` | directory of pyproject.toml (default .) |
+| `repository-url` | - | empty for PyPI, the TestPyPI URL to test |
+
+Example:
+
+```yaml
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/pypi-publish
 ```
 
 ### `sbom`, Software bill of materials (Syft)
@@ -737,14 +919,18 @@ Writes an SPDX inventory of everything the project contains and keeps it as an a
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  sbom:
-    use: ci/lib/sbom
-    with:
-      format: cyclonedx-json
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      sbom:
+        use: ci/lib/sbom
+        with:
+          format: cyclonedx-json
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `secrets`, Secret scan (detect-secrets)
@@ -772,12 +958,16 @@ Fails when something that looks like a credential is committed (keys, tokens, pa
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  secrets:
-    use: ci/lib/secrets
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `semgrep`, Static analysis (Semgrep)
@@ -803,15 +993,19 @@ Finds insecure code patterns in any common language. Runs from the command line,
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  sast:
-    use: ci/lib/semgrep
-    with:
-      config: p/ci
-      severity: WARNING
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      sast:
+        use: ci/lib/semgrep
+        with:
+          config: p/ci
+          severity: WARNING
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `strix`, AI penetration test (Strix)
@@ -840,16 +1034,20 @@ Opt-in. Strix (open source, Apache-2.0) runs the application in a Docker sandbox
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  pentest:
-    use: ci/lib/strix
-    with:
-      mode: quick
-      scope: diff
-      fail-on-findings: "false"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      pentest:
+        use: ci/lib/strix
+        with:
+          mode: quick
+          scope: diff
+          fail-on-findings: "false"
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `supabase-db`, Supabase database (migrations, lint, pgTAP, types)
@@ -881,15 +1079,19 @@ Starts a throw-away local Supabase, applies every migration and the seed, lints 
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  db:
-    use: ci/lib/supabase-db
-    with:
-      types: true
-      schemas: public,core
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      db:
+        use: ci/lib/supabase-db
+        with:
+          types: true
+          schemas: public,core
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### `supabase-deploy`, Supabase deployment (migrations and Edge Functions)
@@ -923,16 +1125,18 @@ Deploys to a hosted Supabase project: applies the pending migrations (supabase d
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  deliver:
-    use: ci/lib/supabase-deploy
-    with:
-      project-ref: "${{ vars.SUPABASE_PROJECT_REF }}"
-      access-token: "${{ secrets.SUPABASE_ACCESS_TOKEN }}"
-      db-password: "${{ secrets.SUPABASE_DB_PASSWORD }}"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      deliver:
+        use: ci/lib/supabase-deploy
+        with:
+          project-ref: "${{ vars.SUPABASE_PROJECT_REF }}"
+          access-token: "${{ secrets.SUPABASE_ACCESS_TOKEN }}"
+          db-password: "${{ secrets.SUPABASE_DB_PASSWORD }}"
 ```
 
 ### `trivy`, Vulnerabilities, secrets and misconfigurations (Trivy)
@@ -959,15 +1163,19 @@ Scans the repository files (lockfiles, Dockerfiles, Terraform, Kubernetes manife
 Example:
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  vulns:
-    use: ci/lib/trivy
-    with:
-      severity: CRITICAL
-      scanners: vuln,secret
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      vulns:
+        use: ci/lib/trivy
+        with:
+          severity: CRITICAL
+          scanners: vuln,secret
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ## Recipes
@@ -977,25 +1185,29 @@ steps:
 Nothing to declare for the delivery: the model publishes with provenance, `--access public`, through trusted publishing. Add the scanners you want.
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  lint:
-    run: npm run lint
-  typecheck:
-    run: npm run typecheck
-  test:
-    run: npm test
-  audit:
-    run: npm audit --json
-    blocking: false
-  sast:
-    use: ci/lib/semgrep
-  secrets:
-    use: ci/lib/secrets
-  deps:
-    use: ci/lib/dependency-review
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      lint:
+        run: npm run lint
+      typecheck:
+        run: npm run typecheck
+      test:
+        run: npm test
+      audit:
+        run: npm audit --json
+        blocking: false
+      sast:
+        use: ci/lib/semgrep
+      secrets:
+        use: ci/lib/secrets
+      deps:
+        use: ci/lib/dependency-review
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### A PRIVATE npm package on npmjs
@@ -1003,23 +1215,25 @@ steps:
 The model’s `--access public --provenance` would be wrong for a private package. `deliver` replaces it: restricted access, no provenance, a refusal if the tarball holds a secret-looking file. Authenticate with trusted publishing, or give a token as shown.
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  lint:
-    run: npm run lint
-  test:
-    run: npm test
-  sast:
-    use: ci/lib/semgrep
-  secrets:
-    use: ci/lib/secrets
-  deliver:
-    use: ci/lib/npm-publish-private
-    with:
-      access: restricted
-      token: "${{ secrets.NPM_TOKEN }}"
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      lint:
+        run: npm run lint
+      test:
+        run: npm test
+      sast:
+        use: ci/lib/semgrep
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        use: ci/lib/npm-publish-private
+        with:
+          access: restricted
+          token: "${{ secrets.NPM_TOKEN }}"
 ```
 
 ### A private package on GitHub Packages (no secret to create)
@@ -1027,16 +1241,18 @@ steps:
 The delivery job is granted `packages: write` because of this sub-workflow, and only then. The package scope must be the owner of the repository.
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  test:
-    run: npm test
-  secrets:
-    use: ci/lib/secrets
-  deliver:
-    use: ci/lib/publish-github-packages
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      test:
+        run: npm test
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        use: ci/lib/publish-github-packages
 ```
 
 ### A Supabase + Drizzle backend
@@ -1044,32 +1260,36 @@ steps:
 The database is checked on a throw-away local Supabase (Docker); the generated files must match their source; the workflow files are linted. Turn `types` on once the committed types come from the local migrations.
 
 ```yaml
-version: 1
-steps:
-  install:
-    run: npm ci
-  lint:
-    run: npm run lint
-  workflows:
-    use: ci/lib/actionlint
-  typecheck:
-    run: npm run typecheck
-  codegen:
-    use: ci/lib/drizzle-drift
-  test:
-    run: npm test
-  db:
-    use: ci/lib/supabase-db
-    with:
-      lint: true
-      test: true
-      types: false
-  sast:
-    use: ci/lib/semgrep
-  secrets:
-    use: ci/lib/secrets
-  vulns:
-    use: ci/lib/trivy
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      lint:
+        run: npm run lint
+      workflows:
+        use: ci/lib/actionlint
+      typecheck:
+        run: npm run typecheck
+      codegen:
+        use: ci/lib/drizzle-drift
+      test:
+        run: npm test
+      db:
+        use: ci/lib/supabase-db
+        with:
+          lint: true
+          test: true
+          types: false
+      sast:
+        use: ci/lib/semgrep
+      secrets:
+        use: ci/lib/secrets
+      vulns:
+        use: ci/lib/trivy
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### Private git dependencies (`@org/lib` read from other private repositories)
@@ -1077,21 +1297,25 @@ steps:
 When `package.json` names another private repository (`git+https://github.com/<org>/<repo>.git#main`), the runner has no right to read it: npm falls back to ssh and fails with `Permission denied (publickey)`. The optional `access` step runs before EVERY install (the verify job and the delivery job) and gives git the token, for https, ssh and scp-like spellings alike; it also probes each repository package.json names, so a token that is too narrow fails there, with the repository named, instead of in the middle of npm. Create a fine-grained token with Contents: read on those repositories, store it (`corral vault publish github`) and pass it as a secret. `runtimes` pins the Node versions the verify job runs on.
 
 ```yaml
-version: 1
+version: 3
 runtimes: [22]
-steps:
-  access:
-    use: ci/lib/git-auth
-    with:
-      token: "${{ secrets.ORG_READ_TOKEN }}"
-  install:
-    run: npm ci
-  typecheck:
-    run: npm run typecheck
-  test:
-    run: npm test
-  secrets:
-    use: ci/lib/secrets
+tracks:
+  main:
+    steps:
+      access:
+        use: ci/lib/git-auth
+        with:
+          token: "${{ secrets.ORG_READ_TOKEN }}"
+      install:
+        run: npm ci
+      typecheck:
+        run: npm run typecheck
+      test:
+        run: npm test
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### Any other language (Java, .NET, Ruby, PHP, Elixir, Dart, Swift, C/C++…)
@@ -1099,19 +1323,23 @@ steps:
 The pipeline has built-in toolchains for Node, Python, Go and Rust; for anything else the contract is the same, and `image:` runs the verify job inside the container image that holds your toolchain, so nothing has to be installed by the pipeline. The commands are yours (`corral ci init` proposes them for Maven, Gradle, .NET, Ruby, PHP, CMake and Make). Publishing is a script of yours (`deliver`), and `registry` in `corral.release.json` lets Corral check the publication afterwards.
 
 ```yaml
-version: 1
+version: 3
 image: maven:3.9-eclipse-temurin-21
-steps:
-  install:
-    run: "mvn -B -q dependency:resolve"
-  test:
-    run: mvn -B test
-  build:
-    run: mvn -B -q package -DskipTests
-  sast:
-    use: ci/lib/semgrep
-  secrets:
-    use: ci/lib/secrets
+tracks:
+  main:
+    steps:
+      install:
+        run: "mvn -B -q dependency:resolve"
+      test:
+        run: mvn -B test
+      build:
+        run: mvn -B -q package -DskipTests
+      sast:
+        use: ci/lib/semgrep
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### A project that ships a container
@@ -1119,18 +1347,22 @@ steps:
 The image is built on every pull request (and thrown away); the files are scanned for vulnerabilities, secrets and misconfigurations.
 
 ```yaml
-version: 1
-steps:
-  install:
-    skip: the Dockerfile installs what it needs
-  build:
-    use: ci/lib/docker-build
-  sast:
-    use: ci/lib/semgrep
-  secrets:
-    use: ci/lib/secrets
-  vulns:
-    use: ci/lib/trivy
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        skip: the Dockerfile installs what it needs
+      build:
+        use: ci/lib/docker-build
+      sast:
+        use: ci/lib/semgrep
+      secrets:
+        use: ci/lib/secrets
+      vulns:
+        use: ci/lib/trivy
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ### Deliver to staging for a prerelease tag and to production for a stable one
@@ -1138,25 +1370,27 @@ steps:
 The `deliver` job runs in the GitHub environment chosen by the tag: `v1.4.0-rc.1` in `staging`, `v1.4.0` in `production`. Each environment holds its own secrets and variables (`corral vault publish github --env staging`, then `--env prod`), so the same step reaches the right Supabase project. Here SUPABASE_ACCESS_TOKEN and SUPABASE_DB_PASSWORD are environment secrets and SUPABASE_PROJECT_REF an environment variable.
 
 ```yaml
-version: 1
+version: 3
 environments:
   alpha: staging
   beta: staging
   rc: staging
   latest: production
-steps:
-  install:
-    run: npm ci
-  test:
-    run: npm test
-  secrets:
-    use: ci/lib/secrets
-  deliver:
-    use: ci/lib/supabase-deploy
-    with:
-      project-ref: "${{ vars.SUPABASE_PROJECT_REF }}"
-      access-token: "${{ secrets.SUPABASE_ACCESS_TOKEN }}"
-      db-password: "${{ secrets.SUPABASE_DB_PASSWORD }}"
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      test:
+        run: npm test
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        use: ci/lib/supabase-deploy
+        with:
+          project-ref: "${{ vars.SUPABASE_PROJECT_REF }}"
+          access-token: "${{ secrets.SUPABASE_ACCESS_TOKEN }}"
+          db-password: "${{ secrets.SUPABASE_DB_PASSWORD }}"
 ```
 
 ### A Cloudflare Worker
@@ -1164,27 +1398,29 @@ steps:
 Credentials and the Wrangler environment come from the GitHub environment of the delivery. Use `cloudflare-pages` instead for a static site.
 
 ```yaml
-version: 1
+version: 3
 environments:
   alpha: staging
   beta: staging
   rc: staging
   latest: production
-steps:
-  install:
-    run: npm ci
-  typecheck:
-    run: npm run typecheck
-  test:
-    run: npm test
-  secrets:
-    use: ci/lib/secrets
-  deliver:
-    use: ci/lib/cloudflare-workers
-    with:
-      api-token: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
-      account-id: "${{ vars.CLOUDFLARE_ACCOUNT_ID }}"
-      env: "${{ vars.WRANGLER_ENV }}"
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      typecheck:
+        run: npm run typecheck
+      test:
+        run: npm test
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        use: ci/lib/cloudflare-workers
+        with:
+          api-token: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
+          account-id: "${{ vars.CLOUDFLARE_ACCOUNT_ID }}"
+          env: "${{ vars.WRANGLER_ENV }}"
 ```
 
 ### An Expo app (builds, over-the-air updates, web)
@@ -1192,28 +1428,30 @@ steps:
 One delivery per project: `expo-eas-build` for the store binaries (Android and iOS), `expo-eas-update` to ship JavaScript only, `expo-web` for the web build. The profile, branch and environment follow the channel of the tag unless you set them.
 
 ```yaml
-version: 1
+version: 3
 environments:
   alpha: staging
   beta: staging
   rc: staging
   latest: production
-steps:
-  install:
-    run: npm ci
-  lint:
-    run: npm run lint
-  typecheck:
-    run: npm run typecheck
-  test:
-    run: npm test
-  secrets:
-    use: ci/lib/secrets
-  deliver:
-    use: ci/lib/expo-eas-build
-    with:
-      token: "${{ secrets.EXPO_TOKEN }}"
-      platform: all
+tracks:
+  main:
+    steps:
+      install:
+        run: npm ci
+      lint:
+        run: npm run lint
+      typecheck:
+        run: npm run typecheck
+      test:
+        run: npm test
+      secrets:
+        use: ci/lib/secrets
+      deliver:
+        use: ci/lib/expo-eas-build
+        with:
+          token: "${{ secrets.EXPO_TOKEN }}"
+          platform: all
 ```
 
 ### A container published to ghcr.io
@@ -1221,18 +1459,20 @@ steps:
 The image is tagged with the version and the channel and pushed with the workflow token; the delivery job is granted `packages: write` because of this sub-workflow.
 
 ```yaml
-version: 1
-steps:
-  install:
-    skip: the Dockerfile installs what it needs
-  build:
-    use: ci/lib/docker-build
-  secrets:
-    use: ci/lib/secrets
-  vulns:
-    use: ci/lib/trivy
-  deliver:
-    use: ci/lib/docker-push-ghcr
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        skip: the Dockerfile installs what it needs
+      build:
+        use: ci/lib/docker-build
+      secrets:
+        use: ci/lib/secrets
+      vulns:
+        use: ci/lib/trivy
+      deliver:
+        use: ci/lib/docker-push-ghcr
 ```
 
 ### Everything in your own language (scripts)
@@ -1240,17 +1480,21 @@ steps:
 A step can be a script of the repository; the interpreter is chosen from its extension.
 
 ```yaml
-version: 1
-steps:
-  install:
-    script: ci/scripts/install.sh
-  lint:
-    script: ci/scripts/lint.py
-    args: "--strict"
-  typecheck:
-    skip: no type checker in this project
-  test:
-    script: ci/scripts/test.sh
+version: 3
+tracks:
+  main:
+    steps:
+      install:
+        script: ci/scripts/install.sh
+      lint:
+        script: ci/scripts/lint.py
+        args: "--strict"
+      typecheck:
+        skip: no type checker in this project
+      test:
+        script: ci/scripts/test.sh
+      deliver:
+        skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
 ## When something is wrong
