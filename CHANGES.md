@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Alerts and toasts: a new look.** No border, no transparent tint, no side bar any more: a solid card in the theme's own colour
+  (`muted` for an alert, `popover` and a soft shadow for a toast, light and dark) and one coloured element, a round badge with a
+  mark (`i`, `✓`, `!`, `✕`), the way a social app's notifications look. `FeedbackRecipe` gains `icon`, `glyph` and `content`; new
+  `feedbackMark` and `onColor` (white on the badge unless it is so light that white falls under 3:1). _Breaking for a recipe's
+  reader:_ a plain toast's `accent` is now the brand colour (it was the border colour).
+- **Structure.** One place for the web compilation rules, `build/web.ts`, read by vitest, the showroom and tsup (they each carried
+  a copy of the aliases, the extensions and the JSX plugin). `test-support/` becomes `build/stubs/`, `vitest.setup.ts` moves to
+  `build/`. New `npm run layout:check` (in `npm test`): every entry at the root is listed with its purpose, a new one fails. DOCS.md has
+  the repository map and its rules. The showroom shows the web import next to the React Native one.
 - **Compilation for the web.** New exports `@flipova/foundation/web`, `/web/ui`, `/web/contract`, `/web/providers` and
   `/web/providers/flipova`: the same sources compiled with `react-native` rewritten to `react-native-web` and the `.web.tsx` variants
   first, so a web app (Vite, webpack, Next.js, server rendering) needs no alias, Babel plugin or resolver setting. `react-dom` is a new

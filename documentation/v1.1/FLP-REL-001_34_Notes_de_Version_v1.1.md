@@ -34,6 +34,10 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 - `flipova-design gui` : éditeur local des registres XML.
 - `flipova-design adopt` : copie des registres dans l'application.
 - `npm run boundary` : contrôle des couches et des dépendances facultatives.
+- Compilation web : `@flipova/foundation/web` et ses sous-chemins (`/web/ui`, `/web/contract`, `/web/providers`, `/web/providers/flipova`) sont le même code compilé avec `react-native-web`, sans alias à configurer.
+- Alertes et notifications (`Alert`, `Toast`) redessinées : une carte pleine aux couleurs du thème, sans bordure ni fond transparent, et un badge rond coloré porteur d'une marque (`i`, `✓`, `!`, `✕`).
+- Showroom : une zone de rendu redimensionnable et plein écran, dans laquelle tout ce que le composant dessine reste contenu.
+- `npm run layout:check` : la racine du dépôt est fermée, chaque entrée y est justifiée.
 <!-- corral:section:end id="sec-2" -->
 
 <!-- corral:section:start id="sec-3" type="section" title="Corrections" level="1" order="3" after="sec-2" -->
@@ -58,6 +62,7 @@ La version 3.0.0 (en préparation) introduit une nouvelle architecture : un cont
 | Les outils Python et `design/documentation.xml` sont supprimés. | Scripts qui les appelaient. | Utiliser la CLI Node `flipova-design`. |
 | `react` devient `>=19.0.0 <20` et `react-native` `>=0.78.0` (c'était `>=18` et `>=0.72`, jamais testés ensemble). | Applications en React 18 ou en React Native avant 0.78. | Passer à React 19 et React Native 0.78+, ou rester sur la série précédente. |
 | `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-svg`, `@react-native-community/datetimepicker` et `react-native-web` passent de dépendances à dépendances homologues facultatives. | Applications qui utilisaient le fournisseur gluestack sans les installer elles-mêmes. | Les installer dans l'application (`npx expo install …` ou `npm install …`) : une seule copie, la leur. |
+| `accent` d'un toast sans variante : la couleur de la marque (c'était celle de la bordure) ; `FeedbackRecipe` gagne `icon`, `glyph` et `content`. | Code qui lit les recettes `alertRecipe` et `toastRecipe`. | Lire `container`, `icon` et `glyph` ; la bordure et la barre latérale n'existent plus. |
 <!-- corral:section:end id="sec-4" -->
 
 <!-- corral:section:start id="sec-5" type="section" title="Dépréciations" level="1" order="5" after="sec-4" -->
