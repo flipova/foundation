@@ -1,6 +1,7 @@
 import { defineConfig } from 'tsup';
 import * as fs from 'fs';
 import * as yaml from 'js-yaml';
+import { esbuildReactNativeWeb, packageWebExtensions } from './build/web';
 
 const yamlPlugin = {
   name: 'yaml',
@@ -12,14 +13,6 @@ const yamlPlugin = {
         loader: 'json',
       };
     });
-  },
-};
-
-/** `react-native` is compiled to `react-native-web`: the web build never mentions the native library. */
-const reactNativeWeb = {
-  name: 'react-native-web',
-  setup(build: any) {
-    build.onResolve({ filter: /^react-native$/ }, () => ({ path: 'react-native-web', external: true }));
   },
 };
 
@@ -104,9 +97,9 @@ export default defineConfig([
     // tsup leaves every peer dependency alone before a plugin sees it: this one is rewritten by `reactNativeWeb`
     noExternal: ['react-native'],
     outDir: 'dist/web',
-    esbuildPlugins: [yamlPlugin, reactNativeWeb],
+    esbuildPlugins: [yamlPlugin, esbuildReactNativeWeb],
     esbuildOptions(options) {
-      options.resolveExtensions = ['.web.tsx', '.web.ts', '.web.js', '.tsx', '.ts', '.js', '.json'];
+      options.resolveExtensions = packageWebExtensions;
     },
   },
 ]);

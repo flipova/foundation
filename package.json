@@ -152,7 +152,7 @@
     "boundary:test": "node --test scripts/boundary.test.js",
     "docs:check": "node scripts/check-docs.js",
     "docs:test": "node --test scripts/docs.test.js",
-    "test": "npm run design:test && npm run boundary:test && npm run boundary && npm run deps:check && npm run web:check && npm run docs:test && npm run docs:check && vitest run",
+    "test": "npm run design:test && npm run boundary:test && npm run boundary && npm run layout:check && npm run deps:check && npm run web:check && npm run docs:test && npm run docs:check && vitest run",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -174,7 +174,8 @@
     "showroom:dev": "vite --config showroom/vite.config.ts",
     "showroom:build": "vite build --config showroom/vite.config.ts",
     "deps:check": "node scripts/check-deps.js",
-    "web:check": "node scripts/check-web.js"
+    "web:check": "node scripts/check-web.js",
+    "layout:check": "node scripts/check-layout.js"
   },
   "peerDependencies": {
     "@react-native-community/datetimepicker": ">=8.0.0",

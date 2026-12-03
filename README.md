@@ -104,7 +104,7 @@ has a file for every name, the unified `ui` exports every name, adapters declare
 Honest limits: four gluestack modules (bottomsheet, date-time-picker, image-viewer, slider) cannot be loaded by
 the test environment (native-only or missing dependencies), so no gluestack wrapper is declared for them. The
 animation libraries gluestack's overlays use (react-native-reanimated, @legendapp/motion) are replaced in tests by
-stand-ins in `test-support/` (plain views, no animation): what is verified is the gluestack component and its
+stand-ins in `build/stubs/` (plain views, no animation): what is verified is the gluestack component and its
 wrapper, not the animation. Components gluestack has but that still fall back (Accordion, Menu, Popover, Select,
 Tabs, Toast, Tooltip...) are listed with the reason in COMPONENTS.md; adding a wrapper is: write it in the adapter,
 add it to its `components`, `npm run components:doc`.
