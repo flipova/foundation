@@ -6,7 +6,11 @@ import { useResolvedTheme } from '../../provider';
 export function Text(p: TextProps) {
   const t = useResolvedTheme();
   return (
-    <RNText style={textRecipe(p, t) as never} numberOfLines={p.isTruncated ? 1 : undefined} testID={p.testID}>
+    <RNText
+      style={[textRecipe(p, t) as never, p.style]}
+      numberOfLines={p.isTruncated ? 1 : undefined}
+      testID={p.testID}
+    >
       {p.children}
     </RNText>
   );

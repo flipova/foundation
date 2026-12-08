@@ -7,7 +7,7 @@ export function Grid(p: GridProps) {
   const t = useResolvedTheme();
   const r = gridRecipe(p, t);
   return (
-    <View testID={p.testID} style={r.container as never}>
+    <View testID={p.testID} style={[r.container as never, p.style]}>
       {React.Children.toArray(p.children).map((child, i) => (
         <View key={i} style={r.cell as never}>
           {child}

@@ -12,7 +12,7 @@ export function Image(p: ImageProps) {
       accessibilityLabel={p.alt}
       alt={p.alt}
       resizeMode={p.resizeMode ?? 'cover'}
-      style={imageRecipe(p, t) as never}
+      style={[imageRecipe(p, t) as never, p.style]}
     />
   );
 }

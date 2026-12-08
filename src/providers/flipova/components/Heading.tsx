@@ -9,7 +9,7 @@ export function Heading(p: HeadingProps) {
     <Text
       accessibilityRole="header"
       aria-level={p.level ?? 2}
-      style={headingRecipe(p, t) as never}
+      style={[headingRecipe(p, t) as never, p.style]}
       numberOfLines={p.isTruncated ? 1 : undefined}
       testID={p.testID}
     >
