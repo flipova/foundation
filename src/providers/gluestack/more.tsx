@@ -15,7 +15,7 @@ import type {
   ViewProps,
   VirtualizedListProps,
 } from '../../contract';
-import { iconRecipe } from '../../contract';
+import { iconRecipe, toImageSource } from '../../contract';
 import { useResolvedTheme } from '../provider';
 import { Fab as GFab, FabLabel } from './ui/fab';
 import { FlatList as GFlatList } from './ui/flat-list';
@@ -113,15 +113,15 @@ export const InputAccessoryView = (p: InputAccessoryViewProps) => (
 export const Image = (p: ImageProps) => (
   <GImage
     testID={p.testID}
-    source={{ uri: p.source }}
+    source={toImageSource(p.source)}
     alt={p.alt}
     resizeMode={p.resizeMode ?? 'cover'}
-    style={{ width: p.width, height: p.height }}
+    style={{ width: p.width, height: p.height, aspectRatio: p.aspectRatio, maxWidth: '100%' }}
   />
 );
 
 export const ImageBackground = (p: ImageBackgroundProps) => (
-  <GImageBackground testID={p.testID} source={{ uri: p.source }} resizeMode="cover">
+  <GImageBackground testID={p.testID} source={toImageSource(p.source)} resizeMode="cover">
     {p.children}
   </GImageBackground>
 );

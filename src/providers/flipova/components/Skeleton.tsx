@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated } from 'react-native';
+import { Animated, Platform } from 'react-native';
 import { skeletonRecipe, type SkeletonProps } from '../../../contract';
 import { useResolvedTheme } from '../../provider';
+
+// the native driver exists on iOS and Android only: asking for it on the web prints a warning and falls back anyway
+const nativeDriver = Platform.OS !== 'web';
 
 export function Skeleton(p: SkeletonProps) {
   const t = useResolvedTheme();
@@ -13,9 +16,9 @@ export function Skeleton(p: SkeletonProps) {
         Animated.timing(opacity, {
           toValue: r.pulse.minOpacity,
           duration: r.pulse.durationMs / 2,
-          useNativeDriver: true,
+          useNativeDriver: nativeDriver,
         }),
-        Animated.timing(opacity, { toValue: 1, duration: r.pulse.durationMs / 2, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 1, duration: r.pulse.durationMs / 2, useNativeDriver: nativeDriver }),
       ]),
     );
     loop.start();

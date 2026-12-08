@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { RadioGroupProps } from '../types';
-import { px, type Style } from './util';
+import { font, px, type Style } from './util';
 
 export interface RadioRecipe {
   group: Style;
@@ -34,6 +34,6 @@ export function radioRecipe(
       borderColor: selected ? c.primary : c.input,
     }),
     dot: { width: dot, height: dot, borderRadius: px(t, 'radii', 'full'), backgroundColor: c.primary },
-    label: { color: c.foreground, fontSize: px(t, 'fontSizes', 'sm') },
+    label: { color: c.foreground, ...font(t, 'sm') },
   };
 }

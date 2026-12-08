@@ -1,6 +1,6 @@
 import { designTheme } from '../theme/design-theme';
 import type { ResolvedTheme } from '../contract';
-import { withAlpha } from '../contract';
+import { fontFamily, withAlpha } from '../contract';
 import type { Style } from '../contract';
 
 /**
@@ -39,6 +39,10 @@ export function resolveClasses(classes: string, t: ResolvedTheme): Style {
     else if (cls === 'h-px') out.height = 1;
     else if (cls === 'w-px') out.width = 1;
     else if (cls === 'self-stretch') out.alignSelf = 'stretch';
+    else if (cls === 'grow') out.flexGrow = 1;
+    else if (cls === 'shrink') out.flexShrink = 1;
+    else if (cls === 'min-w-0') out.minWidth = 0;
+    else if (cls === 'flex-wrap') out.flexWrap = 'wrap';
     else if (cls === 'overflow-hidden') out.overflow = 'hidden';
     else if (cls === 'tracking-tight') out.__tight = 1;
     else if (cls === 'uppercase') out.textTransform = 'uppercase';
@@ -59,7 +63,11 @@ export function resolveClasses(classes: string, t: ResolvedTheme): Style {
     else if ((m = /^w-(.+)$/.exec(cls))) set('width', sp(m[1]), cls);
     else if ((m = /^opacity-(\d+)$/.exec(cls))) out.opacity = Number(m[1]) / 100;
     else if ((m = /^scale-(\d+)$/.exec(cls))) out.__scale = Number(m[1]) / 100;
-    else if ((m = /^font-(.+)$/.exec(cls)) && m[1] in designTheme.scale.fontWeights)
+    else if ((m = /^font-(body|heading|mono)$/.exec(cls))) {
+      // a family role of the registry, as the Tailwind preset declares it; the recipes resolve it the same way
+      const family = fontFamily(t, m[1] as 'body' | 'heading' | 'mono');
+      if (family) out.fontFamily = family;
+    } else if ((m = /^font-(.+)$/.exec(cls)) && m[1] in designTheme.scale.fontWeights)
       out.fontWeight = String((designTheme.scale.fontWeights as Record<string, number>)[m[1]]);
     else if ((m = /^border-(.+)$/.exec(cls))) set('borderColor', colour(m[1]), cls);
     else if ((m = /^bg-(.+)$/.exec(cls))) set('backgroundColor', colour(m[1]), cls);

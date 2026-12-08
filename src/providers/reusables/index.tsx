@@ -28,6 +28,7 @@ import type {
 import { initialsOf } from '../../contract';
 import { rnBase } from '../rn-base';
 import { useResolvedTheme } from '../provider';
+import { useHStackDirection } from '../responsive';
 import { defineAdapter } from '../types';
 import {
   avatarClasses,
@@ -142,11 +143,13 @@ const Center = (p: CenterProps) => (
 );
 
 const Divider = (p: DividerProps) => <View className={dividerClasses(p)} testID={p.testID} />;
-const HStack = (p: HStackProps) => (
-  <View className={stackClasses('row', p)} testID={p.testID}>
-    {p.children}
-  </View>
-);
+function HStack(p: HStackProps) {
+  return (
+    <View className={stackClasses(useHStackDirection(p.collapseBelow), p)} testID={p.testID}>
+      {p.children}
+    </View>
+  );
+}
 const VStack = (p: VStackProps) => (
   <View className={stackClasses('column', p)} testID={p.testID}>
     {p.children}

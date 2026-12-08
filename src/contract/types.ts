@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native';
+import type { Responsive } from './responsive';
 
 /**
  * The contract: what every provider implements for the same component. Props are the intersection of what the
@@ -232,13 +233,21 @@ export type SafeAreaViewProps = BoxProps;
 export interface StackProps extends BoxProps {
   /** gap between children, a spacing step (default '2') */
   space?: Space;
+  /** take the space left in the row it sits in, and let its text wrap instead of pushing the row wider */
+  grow?: boolean;
+  /** let the children of a row go to the next line when they do not fit: a row of links or of buttons on a phone */
+  wrap?: boolean;
 }
-export type HStackProps = StackProps;
+export interface HStackProps extends StackProps {
+  /** below this breakpoint of the registry (`sm`, `md`, `lg`...) the row becomes a column: two panes side by side on a
+   * tablet, one above the other on a phone */
+  collapseBelow?: string;
+}
 export type VStackProps = StackProps;
 
 export interface GridProps extends BoxProps {
-  /** number of columns (default 2) */
-  columns?: number;
+  /** number of columns (default 2), or one per breakpoint: `{ base: 1, md: 2, lg: 3 }` */
+  columns?: Responsive<number>;
   space?: Space;
 }
 
@@ -287,11 +296,22 @@ export interface StatusBarProps {
   style?: 'light' | 'dark' | 'auto';
 }
 
+/** a length in px, or a share of the parent (`'100%'`): both valid in React Native and on the web */
+export type Length = number | `${number}%`;
+
+/**
+ * An image: an address, or a bundled asset as the bundler gives it (a number from Metro on iOS and Android, an object with
+ * its `uri` from Metro on the web, a string from Vite or webpack).
+ */
+export type ImageSource = string | number | { uri: string; width?: number; height?: number };
+
 export interface ImageProps {
-  source: string;
+  source: ImageSource;
   alt?: string;
-  width?: number;
-  height?: number;
+  width?: Length;
+  height?: Length;
+  /** width / height: with a width only (`width="100%" aspectRatio={16 / 9}`) the image is fluid and keeps its shape */
+  aspectRatio?: number;
   /** a radius step ('md', 'full', ...) */
   radius?: string;
   resizeMode?: 'cover' | 'contain' | 'stretch' | 'center';
@@ -301,7 +321,7 @@ export interface ImageProps {
 }
 
 export interface ImageBackgroundProps {
-  source: string;
+  source: ImageSource;
   testID?: string;
   children?: ReactNode;
 }

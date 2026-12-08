@@ -1,6 +1,6 @@
 import { withAlpha, type ResolvedTheme } from '../theme';
 import type { TextareaProps } from '../types';
-import { px, type Style } from './util';
+import { font, px, type Style } from './util';
 
 export interface TextareaRecipe {
   field: Style;
@@ -26,7 +26,7 @@ export function textareaRecipe(
       borderColor: invalid ? withAlpha(c.destructive, 0.4) : c.border,
       backgroundColor: 'transparent',
       color: c.foreground,
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
       lineHeight: line,
       textAlignVertical: 'top',
       opacity: disabled ? 0.5 : 1,

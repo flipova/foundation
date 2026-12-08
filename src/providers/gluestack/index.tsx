@@ -41,6 +41,7 @@ import * as more from './more';
 import { cssVarTables } from '../css-vars';
 import { stackRecipe } from '../../contract';
 import { useResolvedTheme } from '../provider';
+import { useHStackDirection } from '../responsive';
 import type { ThemeRegistry } from '../../contract';
 import { rnBase } from '../rn-base';
 import { defineAdapter } from '../types';
@@ -119,17 +120,19 @@ const Center = (p: CenterProps) => <GCenter testID={p.testID}>{p.children}</GCen
 
 // the gap comes from the same spacing step as every other provider, not from gluestack's own `space` presets
 function HStack(p: HStackProps) {
-  const gap = stackRecipe('row', p, useResolvedTheme()).gap;
+  const { gap, flexGrow, flexShrink, minWidth, flexWrap } = stackRecipe('row', p, useResolvedTheme());
+  // below `collapseBelow` the row is drawn as gluestack's column
+  const Stack = useHStackDirection(p.collapseBelow) === 'column' ? GVStack : GHStack;
   return (
-    <GHStack testID={p.testID} style={{ gap: gap as number }}>
+    <Stack testID={p.testID} style={{ gap: gap as number, flexGrow, flexShrink, minWidth, flexWrap } as object}>
       {p.children}
-    </GHStack>
+    </Stack>
   );
 }
 function VStack(p: VStackProps) {
-  const gap = stackRecipe('column', p, useResolvedTheme()).gap;
+  const { gap, flexGrow, flexShrink, minWidth } = stackRecipe('column', p, useResolvedTheme());
   return (
-    <GVStack testID={p.testID} style={{ gap: gap as number }}>
+    <GVStack testID={p.testID} style={{ gap: gap as number, flexGrow, flexShrink, minWidth } as object}>
       {p.children}
     </GVStack>
   );

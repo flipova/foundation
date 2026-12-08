@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { AlertProps, FeedbackVariant, ToastProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 /** The registry colour a feedback variant stands for; a plain message (`default`) takes the brand colour. */
 export function feedbackColor(variant: FeedbackVariant | 'default', t: ResolvedTheme): string {
@@ -62,7 +62,7 @@ function feedbackParts(variant: FeedbackVariant | 'default', t: ResolvedTheme) {
     } as Style,
     glyph: {
       color: onColor(accent),
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
       fontWeight: weight(t, 'bold'),
       lineHeight: px(t, 'fontSizes', 'sm') + 2,
     } as Style,
@@ -82,8 +82,8 @@ export function alertRecipe({ variant = 'info' }: AlertProps, t: ResolvedTheme):
       borderRadius: px(t, 'radii', 'xl'),
       backgroundColor: c.muted,
     },
-    title: { color: c.foreground, fontSize: px(t, 'fontSizes', 'sm'), fontWeight: weight(t, 'semibold') },
-    body: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'sm') },
+    title: { color: c.foreground, ...font(t, 'sm'), fontWeight: weight(t, 'semibold') },
+    body: { color: c.mutedForeground, ...font(t, 'sm') },
   };
 }
 
@@ -106,7 +106,7 @@ export function toastRecipe({ variant = 'default' }: ToastProps, t: ResolvedThem
       shadowRadius: sh.radius,
       elevation: sh.elevation,
     },
-    title: { color: c.popoverForeground, fontSize: px(t, 'fontSizes', 'sm'), fontWeight: weight(t, 'semibold') },
-    body: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'sm') },
+    title: { color: c.popoverForeground, ...font(t, 'sm'), fontWeight: weight(t, 'semibold') },
+    body: { color: c.mutedForeground, ...font(t, 'sm') },
   };
 }

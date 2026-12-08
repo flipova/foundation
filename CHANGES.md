@@ -1,5 +1,38 @@
 # Changes
 
+## 3.3.0
+
+- **`style` on the layout and text components** (already merged, first released here): `Box`, `View`, `Center`, the stacks,
+  `Grid`, `SafeAreaView`, `ScrollView`, `Pressable`, `Image`, `Text`, `Heading` and `Link` take an optional `style`, merged after
+  the design. It is an escape hatch; the adapters that cannot honour it ignore it.
+- **The fonts of the registry reach the components.** The recipes ignored `scale.fontFamilies`, so every component drew in the
+  system font whatever the theme said. Text now takes the family of its role (`heading` for `Heading`, `body` for the rest): the
+  `web` value in a browser, the `native` one on a phone, nothing when the value is `System`. Icon glyphs keep the system font.
+  `font()` and `fontFamily()` are exported from `/contract`; the Reusables classes use `font-body` and `font-heading`, which the
+  generated Tailwind preset already declares, so the paper, tamagui and reusables adapters draw the same families.
+- **Breakpoints.** `Grid columns` takes one value per breakpoint (`{ base: 1, md: 2, lg: 3 }`), `HStack` takes
+  `collapseBelow` (a row from that breakpoint up, a column below; honoured by the flipova, gluestack, tamagui and reusables
+  stacks), and `useBreakpoint()` and `useResponsive()` give the same logic to an app. The breakpoints are those of the registry
+  (`scale.breakpoints`). Only the components that use them listen to the window. The pure functions (`breakpointAt`,
+  `resolveResponsive`, `isBelow`, `hstackDirection`) are in `/contract`.
+- **`Grid` is the same on a phone.** Its cells had a `calc()` maximum width, which React Native does not understand: on iOS and
+  Android a row of cells plus its gaps overflowed. The grid is now rows of equal `flex: 1` cells, the last row padded with
+  empty cells; `gridRecipe` returns `columns`, `rows`, `row` and `cell`.
+- **`grow` on the stacks.** A child of a row does not shrink below its content in React Native, so a long text next to an
+  avatar or a button pushed the row, and the page, wider than a phone. `<VStack grow>` (or `HStack`) takes the space left in
+  its row and lets its text wrap (`flexGrow: 1`, `flexShrink: 1`, `minWidth: 0`); honoured by every adapter.
+- **`wrap` on the stacks.** `<HStack wrap>` lets its children go to the next line when they do not fit (a row of links or
+  buttons on a phone); honoured by every adapter.
+- **Fluid images.** `Image` takes `width` and `height` as a length or a share of the parent (`'100%'`) and an `aspectRatio`,
+  so `width="100%" aspectRatio={16 / 9}` fills its column and keeps its shape. A fixed width is capped at the width of the
+  parent: an image no longer overflows a narrow screen.
+- **Bundled images.** `Image` and `ImageBackground` take an `ImageSource`: an address as before, or a bundled asset as the
+  bundler gives it (a number from Metro on iOS and Android, an object with its `uri` from Metro on the web), so an Expo app shows the images of `@flipova/assets`
+  without hosting them. `toImageSource()` is exported from `/contract` for adapters.
+- **No warning on the web from `Skeleton`**: its pulse asks for the native driver on iOS and Android only.
+- **README**: what the package is (React Native components, rendered on the web by react-native-web; `/web` is the same code
+  compiled ahead), why one app uses one build, and the new breakpoints and fonts.
+
 ## 3.2.0
 
 - **One command: `npx flipova-design` opens the editor, and the repository is reorganised.**

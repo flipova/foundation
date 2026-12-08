@@ -1,5 +1,5 @@
 import { withAlpha, type ResolvedTheme } from '../theme';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 const shadow = (t: ResolvedTheme, key: 'md' | 'lg' | 'xl'): Style => {
   const sh = t.scale.shadows[key];
@@ -55,7 +55,7 @@ export function tooltipRecipe(t: ResolvedTheme): { bubble: Style; label: Style }
       backgroundColor: t.colors.foreground,
       zIndex: t.scale.zIndex.tooltip,
     },
-    label: { color: t.colors.background, fontSize: px(t, 'fontSizes', 'xs') },
+    label: { color: t.colors.background, ...font(t, 'xs') },
   };
 }
 
@@ -86,7 +86,7 @@ export function menuRecipe(t: ResolvedTheme): MenuRecipe {
     }),
     label: (destructive) => ({
       color: destructive ? c.destructive : c.popoverForeground,
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
     }),
   };
 }
@@ -117,7 +117,7 @@ export function sheetRecipe(t: ResolvedTheme): SheetRecipe {
     },
     title: {
       color: c.mutedForeground,
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
       textAlign: 'center',
       paddingVertical: px(t, 'spacing', '1'),
     },
@@ -137,7 +137,7 @@ export function sheetRecipe(t: ResolvedTheme): SheetRecipe {
     },
     actionLabel: (destructive) => ({
       color: destructive ? c.destructive : c.foreground,
-      fontSize: px(t, 'fontSizes', 'md'),
+      ...font(t, 'md'),
       fontWeight: weight(t, 'medium'),
     }),
     cancel: {
@@ -147,7 +147,7 @@ export function sheetRecipe(t: ResolvedTheme): SheetRecipe {
       borderWidth: 1,
       borderColor: c.border,
     },
-    cancelLabel: { color: c.foreground, fontSize: px(t, 'fontSizes', 'md') },
+    cancelLabel: { color: c.foreground, ...font(t, 'md') },
   };
 }
 
@@ -176,8 +176,8 @@ export function alertDialogRecipe(t: ResolvedTheme): AlertDialogRecipe {
       padding: px(t, 'spacing', '6'),
       gap: px(t, 'spacing', '2'),
     },
-    title: { color: c.popoverForeground, fontSize: px(t, 'fontSizes', 'lg'), fontWeight: weight(t, 'semibold') },
-    description: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'sm') },
+    title: { color: c.popoverForeground, ...font(t, 'lg'), fontWeight: weight(t, 'semibold') },
+    description: { color: c.mutedForeground, ...font(t, 'sm') },
     actions: {
       flexDirection: 'row',
       justifyContent: 'flex-end',

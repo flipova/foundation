@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { AvatarProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 const BOX = { sm: '8', md: '10', lg: '14', xl: '20' } as const;
 const TEXT = { sm: 'xs', md: 'sm', lg: 'xl', xl: '3xl' } as const;
@@ -26,7 +26,7 @@ export function avatarRecipe({ size = 'md' }: AvatarProps, t: ResolvedTheme): Av
     image: { width: box, height: box },
     initials: {
       color: t.colors.mutedForeground,
-      fontSize: px(t, 'fontSizes', TEXT[size]),
+      ...font(t, TEXT[size]),
       fontWeight: weight(t, 'medium'),
     },
   };

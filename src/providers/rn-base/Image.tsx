@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image as RNImage } from 'react-native';
-import { imageRecipe, type ImageProps } from '../../contract';
+import { imageRecipe, toImageSource, type ImageProps } from '../../contract';
 import { useResolvedTheme } from '../provider';
 
 export function Image(p: ImageProps) {
@@ -8,7 +8,7 @@ export function Image(p: ImageProps) {
   return (
     <RNImage
       testID={p.testID}
-      source={{ uri: p.source }}
+      source={toImageSource(p.source)}
       accessibilityLabel={p.alt}
       alt={p.alt}
       resizeMode={p.resizeMode ?? 'cover'}

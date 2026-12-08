@@ -1,9 +1,9 @@
 import { type ResolvedTheme } from '../theme';
 import type { TextProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, weight, type Style } from './util';
 
 export function textRecipe({ size = 'md', bold, underline, strikeThrough }: TextProps, t: ResolvedTheme): Style {
-  const style: Style = { color: t.colors.foreground, fontSize: px(t, 'fontSizes', size) };
+  const style: Style = { color: t.colors.foreground, ...font(t, size) };
   if (bold) style.fontWeight = weight(t, 'bold');
   if (underline || strikeThrough)
     style.textDecorationLine =

@@ -6,6 +6,9 @@ import tailwindTokens from '../providers/gluestack/ui/gluestack-ui-provider/toke
 import {
   badgeRecipe,
   buttonRecipe,
+  font,
+  fontFamily,
+  headingRecipe,
   cardRecipe,
   inputRecipe,
   resolveTheme,
@@ -88,8 +91,46 @@ describe.each(ids)('recipes on theme %s', (id) => {
     expect(textRecipe({ size: 'xl', bold: true, underline: true }, t)).toEqual({
       color: t.colors.foreground,
       fontSize: designTheme.scale.fontSizes.xl,
+      fontFamily: designTheme.scale.fontFamilies.body.web,
       fontWeight: '700',
       textDecorationLine: 'underline',
+    });
+  });
+});
+
+describe('font families of the registry', () => {
+  const t = resolveTheme('light');
+  const withFamilies = (fontFamilies: Record<string, { native: string; web?: string }>) => ({
+    ...t,
+    scale: { ...t.scale, fontFamilies },
+  });
+
+  it('takes the web value in a browser and the native one on a phone', () => {
+    const r = withFamilies({
+      body: { native: 'Lexend', web: 'var(--font-sans)' },
+      heading: { native: 'Bricolage', web: 'var(--font-heading)' },
+    });
+    expect(fontFamily(r, 'body', 'web')).toBe('var(--font-sans)');
+    expect(fontFamily(r, 'body', 'ios')).toBe('Lexend');
+    expect(fontFamily(r, 'heading', 'android')).toBe('Bricolage');
+  });
+
+  it('leaves the platform font alone when the registry names it (System)', () => {
+    const r = withFamilies({ body: { native: 'System', web: 'var(--font-sans)' } });
+    expect(fontFamily(r, 'body', 'ios')).toBeUndefined();
+  });
+
+  it('falls back to body for a role the registry lacks, and to nothing without body', () => {
+    expect(fontFamily(withFamilies({ body: { native: 'Lexend' } }), 'mono', 'web')).toBe('Lexend');
+    expect(fontFamily(withFamilies({}), 'heading', 'web')).toBeUndefined();
+  });
+
+  it('gives the heading its role and running text the body role', () => {
+    expect(headingRecipe({ level: 1 }, t).fontFamily).toBe(designTheme.scale.fontFamilies.heading.web);
+    expect(textRecipe({}, t).fontFamily).toBe(designTheme.scale.fontFamilies.body.web);
+    expect(font(t, 'sm')).toEqual({
+      fontSize: designTheme.scale.fontSizes.sm,
+      fontFamily: designTheme.scale.fontFamilies.body.web,
     });
   });
 });

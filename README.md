@@ -8,6 +8,11 @@ Write `<Button>` once; choose which library renders it (Flipova's own, gluestack
 Reusables, React Native Paper, Tamagui) in one line; the look comes from your own XML themes,
 which you edit visually: run `npx flipova-design`, the one command to remember.
 
+**What it is, exactly.** Every component is a **React Native** component, written once. On iOS and Android it runs as is; on
+the web it runs through [react-native-web](https://necolas.github.io/react-native-web/), which turns `View` and `Text` into
+`div` and `span`. There is no separate React DOM implementation: `@flipova/foundation/web` is the same source, compiled ahead
+with `react-native` already replaced, so a web app needs no alias.
+
 ## Quick start
 
 Nothing to configure to start: no provider, no adapter, no command.
@@ -173,10 +178,33 @@ import { Button, FlipovaProvider } from '@flipova/foundation/web';
 
 `react-native` is compiled to `react-native-web` and a component's `.web.tsx` variant wins over its native file, so Vite, webpack
 and Next.js (server rendering included) import it with no alias, no Babel plugin and no resolver setting. Peers: `react`,
-`react-dom` and `react-native-web` (>= 0.21). Pick one family: `/web/*` has its own contract and adapters, so do not mix
-`/web/ui` with `/providers`. gluestack, paper, tamagui and reusables are styled by the app's own toolchain and have no web
+`react-dom` and `react-native-web` (>= 0.21). Use one build per app: `/web/*` and the React Native entries are the same code
+but two copies of it, each with its own provider context, so a `<FlipovaProvider>` from one is not seen by components of the
+other. An app that also uses a library written against the React Native entries (`@flipova/frontend`, for one) imports the
+React Native entries everywhere and aliases `react-native` to `react-native-web` in its bundler. gluestack, paper, tamagui and reusables are styled by the app's own toolchain and have no web
 build here. `npm run web:check` verifies `dist/web` (no `react-native` import, and it server-renders as CommonJS and as an ES
 module with `react-native` made unreachable).
+
+### Breakpoints
+
+The registry's `scale.breakpoints` (min-widths: `sm` 640, `md` 768, `lg` 1024...) are those of the components too:
+
+```tsx
+<Grid columns={{ base: 1, md: 2, lg: 3 }}>...</Grid>       // one column on a phone, three on a desktop
+<HStack collapseBelow="md">...</HStack>                     // side by side from md up, stacked below
+const bp = useBreakpoint();                                 // 'base' | 'sm' | 'md' | ...
+const columns = useResponsive({ base: 1, lg: 4 });
+```
+
+`<VStack grow>` takes the space left in a row and lets its text wrap (a child of a row does not shrink by default in React
+Native), and `<Image width="100%" aspectRatio={16 / 9}>` fills its column. Only a grid with per-breakpoint columns and a row with `collapseBelow` listen to the window. The grid is drawn as rows of
+equal cells, with no percentage and no `calc()`, so it is the same on iOS, Android and the web.
+
+### Fonts
+
+The text recipes take the family of a role of the registry's `scale.fontFamilies`: `heading` for `Heading`, `body` for every
+other text. On the web it is the `web` value (often `var(--font-sans)`, which the app's fonts stylesheet defines), on a phone the
+`native` one; a value of `System` leaves the platform's own font. Icon glyphs keep the system font.
 
 ## The design is yours
 

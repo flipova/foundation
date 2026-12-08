@@ -1,5 +1,5 @@
 import type { ResolvedTheme } from '../theme';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface AccordionRecipe {
   container: Style;
@@ -31,7 +31,7 @@ export function accordionRecipe(t: ResolvedTheme): AccordionRecipe {
       paddingVertical: px(t, 'spacing', '3'),
       opacity: disabled ? 0.4 : 1,
     }),
-    title: { flex: 1, color: c.cardForeground, fontSize: px(t, 'fontSizes', 'sm'), fontWeight: weight(t, 'medium') },
+    title: { flex: 1, color: c.cardForeground, ...font(t, 'sm'), fontWeight: weight(t, 'medium') },
     chevron: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'sm') },
     content: {
       paddingHorizontal: px(t, 'spacing', '4'),

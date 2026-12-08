@@ -85,6 +85,8 @@ export interface ResolvedTheme {
   variant: string;
   colors: Record<ColorRole, string> & Record<string, string>;
   scale: Scale;
+  /** where the theme is drawn (`ios`, `android`, `web`...), set by the provider; the recipes pick the font family with it */
+  platform?: string;
 }
 
 /** variant + mode -> theme id, the way the registry declares its light/dark pairs (`default`, then any pair, when unknown). */
