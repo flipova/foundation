@@ -11,7 +11,10 @@ export function Pressable(p: PressableProps) {
       disabled={p.disabled}
       aria-disabled={p.disabled || undefined}
       onPress={p.onPress}
-      style={({ pressed }) => ({ opacity: p.disabled ? 0.4 : pressed ? 0.7 : 1 })}
+      style={({ pressed }) => [
+        { opacity: p.disabled ? 0.4 : pressed ? 0.7 : 1 },
+        p.style,
+      ]}
     >
       {p.children}
     </RNPressable>
