@@ -2,6 +2,10 @@ import React from 'react';
 import { View } from 'react-native';
 import type { BoxProps } from '../../contract';
 
-export function Box({ children, testID }: BoxProps) {
-  return <View testID={testID}>{children}</View>;
+export function Box({ children, testID, style }: BoxProps) {
+  return (
+    <View testID={testID} style={style}>
+      {children}
+    </View>
+  );
 }

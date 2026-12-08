@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native';
 
 /**
  * The contract: what every provider implements for the same component. Props are the intersection of what the
@@ -27,6 +28,8 @@ export interface TextProps {
   strikeThrough?: boolean;
   isTruncated?: boolean;
   testID?: string;
+  /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
+  style?: StyleProp<TextStyle>;
   children?: ReactNode;
 }
 
@@ -76,6 +79,8 @@ export interface HeadingProps {
   level?: HeadingLevel;
   isTruncated?: boolean;
   testID?: string;
+  /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
+  style?: StyleProp<TextStyle>;
   children?: ReactNode;
 }
 
@@ -216,6 +221,8 @@ export type Space = string;
 
 export interface BoxProps {
   testID?: string;
+  /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
+  style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
 export type CenterProps = BoxProps;
@@ -240,6 +247,8 @@ export interface PressableProps {
   disabled?: boolean;
   accessibilityLabel?: string;
   testID?: string;
+  /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
+  style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
 
@@ -287,6 +296,8 @@ export interface ImageProps {
   radius?: string;
   resizeMode?: 'cover' | 'contain' | 'stretch' | 'center';
   testID?: string;
+  /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
+  style?: StyleProp<ImageStyle>;
 }
 
 export interface ImageBackgroundProps {
@@ -326,6 +337,8 @@ export interface LinkProps {
   href?: string;
   onPress?: () => void;
   testID?: string;
+  /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
+  style?: StyleProp<TextStyle>;
   children?: ReactNode;
 }
 
