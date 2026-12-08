@@ -41,13 +41,13 @@ export function buttonClasses({ variant = 'default', size = 'default', disabled 
   }[variant];
   return {
     container: join('flex-row items-center justify-center rounded-md gap-2', bg, dims, disabled && 'opacity-40'),
-    label: join('font-medium', size === 'sm' ? 'text-xs' : 'text-sm', fg),
+    label: join('font-body font-medium', size === 'sm' ? 'text-xs' : 'text-sm', fg),
   };
 }
 
 export const textClasses = ({ size = 'md', bold, underline, strikeThrough }: TextProps) =>
   join(
-    'text-foreground',
+    'text-foreground font-body',
     `text-${size}`,
     bold && 'font-bold',
     underline && 'underline',
@@ -61,7 +61,7 @@ export function inputClasses({ disabled, invalid }: InputProps) {
       invalid ? 'border-destructive/40' : 'border-border',
       disabled && 'opacity-50',
     ),
-    field: 'flex-1 h-full py-1 text-sm text-foreground',
+    field: 'flex-1 h-full py-1 font-body text-sm text-foreground',
   };
 }
 
@@ -83,7 +83,7 @@ export function badgeClasses({ variant = 'default' }: BadgeProps) {
   }[variant];
   return {
     container: join('flex-row items-center justify-center rounded-sm px-2 py-0.5', bg),
-    label: join('text-xs font-medium uppercase', fg),
+    label: join('font-body text-xs font-medium uppercase', fg),
   };
 }
 
@@ -105,19 +105,19 @@ export function switchClasses({ size = 'md', disabled }: SwitchProps) {
 export const dividerClasses = ({ orientation = 'horizontal' }: DividerProps) =>
   orientation === 'vertical' ? 'w-px self-stretch bg-border' : 'h-px w-full bg-border';
 
-export const stackClasses = (direction: 'row' | 'column', { space = '2' }: StackProps) =>
-  `${direction === 'row' ? 'flex-row' : 'flex-col'} gap-${space}`;
+export const stackClasses = (direction: 'row' | 'column', { space = '2', grow, wrap }: StackProps) =>
+  join(direction === 'row' ? 'flex-row' : 'flex-col', `gap-${space}`, grow && 'grow shrink min-w-0', wrap && 'flex-wrap');
 
 const HEADING_SIZE = { 1: '4xl', 2: '3xl', 3: '2xl', 4: 'xl', 5: 'lg', 6: 'md' } as const;
 export const headingClasses = ({ level = 2 }: HeadingProps) =>
   join(
-    'text-foreground',
+    'text-foreground font-heading',
     `text-${HEADING_SIZE[level]}`,
     level <= 4 ? 'font-bold' : 'font-semibold',
     level <= 2 && 'tracking-tight',
   );
 
-export const linkClasses = () => 'text-primary text-md underline';
+export const linkClasses = () => 'text-primary font-body text-md underline';
 
 const AVATAR_BOX = { sm: '8', md: '10', lg: '14', xl: '20' } as const;
 const AVATAR_TEXT = { sm: 'xs', md: 'sm', lg: 'xl', xl: '3xl' } as const;
@@ -126,7 +126,7 @@ export function avatarClasses({ size = 'md' }: AvatarProps) {
   return {
     container: `h-${box} w-${box} rounded-full overflow-hidden items-center justify-center bg-muted`,
     image: `h-${box} w-${box}`,
-    initials: `text-muted-foreground text-${AVATAR_TEXT[size]} font-medium`,
+    initials: `text-muted-foreground font-body text-${AVATAR_TEXT[size]} font-medium`,
   };
 }
 
@@ -146,16 +146,16 @@ export function checkboxClasses({ checked = false, disabled = false, invalid = f
       checked ? 'bg-primary' : 'bg-transparent',
     ),
     mark: 'text-primary-foreground text-xs',
-    label: 'text-foreground text-sm',
+    label: 'text-foreground font-body text-sm',
   };
 }
 
 export const formControlClasses = ({ disabled = false }: { disabled?: boolean }) => ({
   root: join('gap-1.5', disabled && 'opacity-50'),
-  label: 'text-foreground text-sm font-medium',
+  label: 'text-foreground font-body text-sm font-medium',
   required: 'text-destructive',
-  helper: 'text-muted-foreground text-xs',
-  error: 'text-destructive text-xs',
+  helper: 'text-muted-foreground font-body text-xs',
+  error: 'text-destructive font-body text-xs',
 });
 
 /** width / height come from the props, so they go in `style` */

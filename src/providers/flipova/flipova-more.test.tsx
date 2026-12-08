@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { UI_NAMES } from '../../contract';
+import { UI_NAMES, defaultRegistry } from '../../contract';
 import { FlipovaProvider } from '../provider';
 import * as F from './index';
 import { flipova } from './index';
@@ -36,7 +36,7 @@ describe('flipova: layout', () => {
     expect(getComputedStyle(screen.getByTestId('c')).alignItems).toBe('center');
   });
 
-  it('Grid wraps every child in its own cell', () => {
+  it('Grid lays its children in rows of equal cells, the last row padded', () => {
     wrap(
       <F.Grid testID="g" columns={3}>
         {T('1')}
@@ -45,8 +45,49 @@ describe('flipova: layout', () => {
         {T('4')}
       </F.Grid>,
     );
-    expect(screen.getByTestId('g').children).toHaveLength(4);
-    expect(getComputedStyle(screen.getByTestId('g')).flexWrap).toBe('wrap');
+    const rows = screen.getByTestId('g').children;
+    expect(rows).toHaveLength(2);
+    expect(rows[0].children).toHaveLength(3);
+    expect(rows[1].children).toHaveLength(3);
+    expect(rows[1].textContent).toBe('4');
+  });
+
+  // a registry whose breakpoints sit on either side of the test window, whatever its width
+  const sized = {
+    ...defaultRegistry,
+    scale: { ...defaultRegistry.scale, breakpoints: { zero: 0, huge: 100000 } },
+  };
+  const wrapSized = (ui: React.ReactNode) =>
+    render(
+      <FlipovaProvider adapter={flipova} theme={sized}>
+        {ui}
+      </FlipovaProvider>,
+    );
+
+  it('Grid takes its columns from the breakpoint the window has reached', () => {
+    wrapSized(
+      <F.Grid testID="r" columns={{ base: 1, zero: 2, huge: 4 }}>
+        {T('1')}
+        {T('2')}
+      </F.Grid>,
+    );
+    expect(screen.getByTestId('r').children).toHaveLength(1);
+    expect(screen.getByTestId('r').children[0].children).toHaveLength(2);
+  });
+
+  it('HStack becomes a column below collapseBelow, and stays a row above it', () => {
+    wrapSized(
+      <>
+        <F.HStack testID="below" collapseBelow="huge">
+          {T('a')}
+        </F.HStack>
+        <F.HStack testID="above" collapseBelow="zero">
+          {T('b')}
+        </F.HStack>
+      </>,
+    );
+    expect(getComputedStyle(screen.getByTestId('below')).flexDirection).toBe('column');
+    expect(getComputedStyle(screen.getByTestId('above')).flexDirection).toBe('row');
   });
 
   it('Box, View, SafeAreaView, ScrollView, KeyboardAvoidingView render their children', () => {

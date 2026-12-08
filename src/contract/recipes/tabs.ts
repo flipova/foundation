@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { TabsProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface TabsRecipe {
   list: Style;
@@ -23,7 +23,7 @@ export function tabsRecipe(_p: TabsProps, t: ResolvedTheme): TabsRecipe {
     }),
     label: (active) => ({
       color: active ? c.foreground : c.mutedForeground,
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
       fontWeight: weight(t, 'medium'),
     }),
     panel: { paddingTop: px(t, 'spacing', '4') },

@@ -1,6 +1,6 @@
 import { type ResolvedTheme } from '../theme';
 import type { BadgeProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface BadgeRecipe {
   container: Style;
@@ -38,7 +38,7 @@ export function badgeRecipe({ variant = 'default' }: BadgeProps, t: ResolvedThem
     container,
     label: {
       color: fg[variant],
-      fontSize: px(t, 'fontSizes', 'xs'),
+      ...font(t, 'xs'),
       fontWeight: weight(t, 'medium'),
       textTransform: 'uppercase',
     },

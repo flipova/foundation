@@ -24,3 +24,32 @@ export const px = (theme: ResolvedTheme, scale: NumericScale, key: string): numb
 };
 
 export const weight = (theme: ResolvedTheme, key: string): string => String(px(theme, 'fontWeights', key));
+
+/** The roles of `scale.fontFamilies` the recipes use: running text, titles, code. */
+export type FontRole = 'body' | 'heading' | 'mono';
+
+/**
+ * The font family of a role for the platform of the theme: the `web` value in a browser (a CSS font stack, often
+ * `var(--font-sans)`), the `native` value on iOS and Android. The provider records the platform in the resolved theme
+ * (`theme.platform`); a theme resolved outside one (Node, the editor's preview) is drawn as on the web. A role the
+ * registry lacks falls back to `body`; nothing is set when the value names the platform's own font (`System`).
+ */
+export const fontFamily = (
+  theme: ResolvedTheme,
+  role: FontRole = 'body',
+  os: string = theme.platform ?? 'web',
+): string | undefined => {
+  const families = theme.scale.fontFamilies ?? {};
+  const f = families[role] ?? families.body;
+  if (!f) return undefined;
+  const value = os === 'web' ? (f.web ?? f.native) : f.native;
+  return !value || /^system$/i.test(value) ? undefined : value;
+};
+
+/** The size of a step of `fontSizes` and the family of a role: what every recipe that draws text starts from. */
+export const font = (theme: ResolvedTheme, size: string, role: FontRole = 'body'): Style => {
+  const style: Style = { fontSize: px(theme, 'fontSizes', size) };
+  const family = fontFamily(theme, role);
+  if (family) style.fontFamily = family;
+  return style;
+};

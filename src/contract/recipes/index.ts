@@ -1,4 +1,5 @@
 export type { Style } from './util';
+export { font, fontFamily, type FontRole } from './util';
 export * from './button';
 export * from './text';
 export * from './heading';

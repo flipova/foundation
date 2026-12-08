@@ -9,6 +9,8 @@ import {
   sliderValue,
   stackRecipe,
   gridRecipe,
+  imageRecipe,
+  hstackDirection,
   GLYPHS,
   defaultRegistry,
   resolveTheme,
@@ -66,8 +68,45 @@ describe('layout recipes', () => {
   it('gap comes from the spacing scale', () => {
     expect(stackRecipe('row', { space: '4' }, theme)).toEqual({ flexDirection: 'row', gap: theme.scale.spacing['4'] });
   });
-  it('grid cells share the row', () => {
-    expect(gridRecipe({ columns: 4 }, theme).cell.flexBasis).toBe('25.0000%');
+  it('grid cells share the row, with no percentage nor calc() a phone would not understand', () => {
+    const r = gridRecipe({ columns: 4 }, theme);
+    expect(r.columns).toBe(4);
+    expect(r.cell).toEqual({ flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 });
+    expect(JSON.stringify(r)).not.toMatch(/calc|%/);
+  });
+  it('grid columns follow the breakpoints of the registry', () => {
+    const columns = { base: 1, md: 2, lg: 4 };
+    const bp = theme.scale.breakpoints;
+    expect(gridRecipe({ columns }, theme, bp.md - 1).columns).toBe(1);
+    expect(gridRecipe({ columns }, theme, bp.md).columns).toBe(2);
+    expect(gridRecipe({ columns }, theme, bp.xl).columns).toBe(4);
+    expect(gridRecipe({ columns }, theme).columns).toBe(4);
+  });
+  it('an image can be fluid: a share of its parent and a ratio, and a fixed width never overflows', () => {
+    expect(imageRecipe({ source: 'x', width: '100%', aspectRatio: 1.5 }, theme)).toEqual({
+      width: '100%',
+      aspectRatio: 1.5,
+    });
+    expect(imageRecipe({ source: 'x', width: 480, height: 480 }, theme)).toEqual({
+      width: 480,
+      height: 480,
+      maxWidth: '100%',
+    });
+  });
+  it('a growing stack takes the space left and lets its text wrap', () => {
+    expect(stackRecipe('column', { grow: true }, theme)).toMatchObject({ flexGrow: 1, flexShrink: 1, minWidth: 0 });
+    expect(stackRecipe('column', {}, theme)).not.toHaveProperty('flexGrow');
+  });
+  it('a wrapping row sends what does not fit to the next line', () => {
+    expect(stackRecipe('row', { wrap: true }, theme)).toMatchObject({ flexWrap: 'wrap' });
+    expect(stackRecipe('row', {}, theme)).not.toHaveProperty('flexWrap');
+  });
+  it('a row collapses into a column below its breakpoint', () => {
+    const bp = theme.scale.breakpoints;
+    expect(hstackDirection({ collapseBelow: 'md' }, theme, bp.md - 1)).toBe('column');
+    expect(hstackDirection({ collapseBelow: 'md' }, theme, bp.md)).toBe('row');
+    expect(hstackDirection({}, theme, 10)).toBe('row');
+    expect(hstackDirection({ collapseBelow: 'nope' }, theme, 10)).toBe('row');
   });
   it('every icon name has a glyph', () => {
     expect(Object.values(GLYPHS).every((g) => g.length > 0)).toBe(true);

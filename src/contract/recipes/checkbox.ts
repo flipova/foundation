@@ -1,6 +1,6 @@
 import { withAlpha, type ResolvedTheme } from '../theme';
 import type { CheckboxProps } from '../types';
-import { px, type Style } from './util';
+import { font, px, type Style } from './util';
 
 export interface CheckboxRecipe {
   row: Style;
@@ -28,6 +28,6 @@ export function checkboxRecipe(
       backgroundColor: checked ? c.primary : 'transparent',
     },
     mark: { color: c.primaryForeground, fontSize: px(t, 'fontSizes', 'xs') },
-    label: { color: c.foreground, fontSize: px(t, 'fontSizes', 'sm') },
+    label: { color: c.foreground, ...font(t, 'sm') },
   };
 }

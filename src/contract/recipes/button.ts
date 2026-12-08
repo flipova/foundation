@@ -1,6 +1,6 @@
 import { type ResolvedTheme } from '../theme';
 import type { ButtonProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface ButtonRecipe {
   container: Style;
@@ -51,7 +51,7 @@ export function buttonRecipe(
   }
   const label: Style = {
     color: fg[variant],
-    fontSize: px(t, 'fontSizes', size === 'sm' ? 'xs' : 'sm'),
+    ...font(t, size === 'sm' ? 'xs' : 'sm'),
     fontWeight: weight(t, 'medium'),
   };
   return { container, label, spinner: { size: px(t, 'spacing', '4'), color: fg[variant] } };

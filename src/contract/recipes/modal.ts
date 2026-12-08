@@ -1,6 +1,6 @@
 import { withAlpha, type ResolvedTheme } from '../theme';
 import type { ModalProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface ModalRecipe {
   backdrop: Style;
@@ -35,6 +35,6 @@ export function modalRecipe(_p: ModalProps, t: ResolvedTheme): ModalRecipe {
       shadowRadius: sh.radius,
       elevation: sh.elevation,
     },
-    title: { color: c.popoverForeground, fontSize: px(t, 'fontSizes', 'lg'), fontWeight: weight(t, 'semibold') },
+    title: { color: c.popoverForeground, ...font(t, 'lg'), fontWeight: weight(t, 'semibold') },
   };
 }

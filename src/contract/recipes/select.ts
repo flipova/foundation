@@ -1,6 +1,6 @@
 import { withAlpha, type ResolvedTheme } from '../theme';
 import type { SelectProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface SelectRecipe {
   trigger: Style;
@@ -33,7 +33,7 @@ export function selectRecipe({ disabled = false, invalid = false }: SelectProps,
       backgroundColor: 'transparent',
       opacity: disabled ? 0.5 : 1,
     },
-    triggerLabel: { flex: 1, color: c.foreground, fontSize: px(t, 'fontSizes', 'sm') },
+    triggerLabel: { flex: 1, color: c.foreground, ...font(t, 'sm') },
     placeholderColor: c.mutedForeground,
     menu: {
       marginTop: px(t, 'spacing', '1'),
@@ -55,7 +55,7 @@ export function selectRecipe({ disabled = false, invalid = false }: SelectProps,
       borderRadius: px(t, 'radii', 'sm'),
     },
     optionSelected: { backgroundColor: c.accent },
-    optionLabel: { color: c.popoverForeground, fontSize: px(t, 'fontSizes', 'sm') },
+    optionLabel: { color: c.popoverForeground, ...font(t, 'sm') },
     optionLabelSelected: { color: c.accentForeground, fontWeight: weight(t, 'medium') },
     disabledOptionOpacity: 0.4,
     focusBorderColor: c.ring,

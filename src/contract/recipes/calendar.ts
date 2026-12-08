@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { CalendarProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
@@ -89,7 +89,7 @@ export function calendarRecipe(t: ResolvedTheme): CalendarRecipe {
       alignSelf: 'flex-start',
     },
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    title: { color: c.cardForeground, fontSize: px(t, 'fontSizes', 'sm'), fontWeight: weight(t, 'semibold') },
+    title: { color: c.cardForeground, ...font(t, 'sm'), fontWeight: weight(t, 'semibold') },
     nav: {
       width: px(t, 'spacing', '8'),
       height: px(t, 'spacing', '8'),
@@ -99,7 +99,7 @@ export function calendarRecipe(t: ResolvedTheme): CalendarRecipe {
     },
     navLabel: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'md') },
     weekRow: { flexDirection: 'row' },
-    weekday: { width: cell, textAlign: 'center', color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'xs') },
+    weekday: { width: cell, textAlign: 'center', color: c.mutedForeground, ...font(t, 'xs') },
     row: { flexDirection: 'row' },
     day: (selected, disabled) => ({
       width: cell,
@@ -112,7 +112,7 @@ export function calendarRecipe(t: ResolvedTheme): CalendarRecipe {
     }),
     dayLabel: (selected) => ({
       color: selected ? c.primaryForeground : c.cardForeground,
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
     }),
   };
 }
