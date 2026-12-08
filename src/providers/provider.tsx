@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 import {
   UI_NAMES,
   defaultRegistry,
@@ -63,7 +63,7 @@ export function FlipovaProvider({
   const system = useColorScheme();
   const resolvedMode: Mode = mode === 'system' ? (system === 'dark' ? 'dark' : 'light') : mode;
   const theme = useMemo(
-    () => resolveTheme(themeIdFor(variant, resolvedMode, registry), registry),
+    () => ({ ...resolveTheme(themeIdFor(variant, resolvedMode, registry), registry), platform: Platform.OS }),
     [variant, resolvedMode, registry],
   );
   const report = useMemo<ComponentErrorHandler>(
@@ -111,7 +111,7 @@ let fallbackTheme: ResolvedTheme | undefined;
 export function useResolvedTheme(): ResolvedTheme {
   const ctx = useContext(FlipovaContext);
   if (ctx) return ctx.theme;
-  return (fallbackTheme ??= resolveTheme(themeIdFor(undefined, 'light')));
+  return (fallbackTheme ??= { ...resolveTheme(themeIdFor(undefined, 'light')), platform: Platform.OS });
 }
 
 const noop: ComponentErrorHandler = (name, provider, error) =>

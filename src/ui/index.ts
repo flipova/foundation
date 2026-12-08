@@ -124,5 +124,13 @@ export const VirtualizedList = /* @__PURE__ */ createUi('VirtualizedList', Flipo
 export const VStack = /* @__PURE__ */ createUi('VStack', FlipovaVStack);
 
 export { componentsOf, coverageOf, useComponents, type Coverage } from './resolve';
-export { FlipovaProvider, useProviderName, useResolvedTheme, type FlipovaProviderProps } from '../providers';
+export {
+  FlipovaProvider,
+  useBreakpoint,
+  useProviderName,
+  useResolvedTheme,
+  useResponsive,
+  type FlipovaProviderProps,
+} from '../providers';
+export type { Responsive } from '../contract/responsive';
 export type * from '../contract/types';

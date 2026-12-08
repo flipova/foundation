@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { FabProps } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export function fabRecipe({ label }: FabProps, t: ResolvedTheme): { container: Style; label: Style; icon: Style } {
   const c = t.colors;
@@ -25,7 +25,7 @@ export function fabRecipe({ label }: FabProps, t: ResolvedTheme): { container: S
       shadowRadius: sh.radius,
       elevation: sh.elevation,
     },
-    label: { color: c.primaryForeground, fontSize: px(t, 'fontSizes', 'sm'), fontWeight: weight(t, 'medium') },
+    label: { color: c.primaryForeground, ...font(t, 'sm'), fontWeight: weight(t, 'medium') },
     icon: { color: c.primaryForeground, fontSize: px(t, 'fontSizes', 'xl') },
   };
 }

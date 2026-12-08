@@ -147,11 +147,12 @@ describe('Reusables: classes resolve to the recipe values', () => {
           );
         for (const space of ['0', '1', '1.5', '2', '4', '8'])
           for (const d of ['row', 'column'] as const)
-            expectSameStyle(
-              resolveClasses(stackClasses(d, { space }), t),
-              stackRecipe(d, { space }, t),
-              `stack ${d} ${space}`,
-            );
+            for (const grow of [false, true])
+              expectSameStyle(
+                resolveClasses(stackClasses(d, { space, grow }), t),
+                stackRecipe(d, { space, grow }, t),
+                `stack ${d} ${space}${grow ? ' grow' : ''}`,
+              );
         for (const level of [1, 2, 3, 4, 5, 6] as const)
           expectSameStyle(
             resolveClasses(headingClasses({ level }), t),

@@ -1,5 +1,5 @@
 import type { ResolvedTheme } from '../theme';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export function formControlRecipe(
   disabled: boolean,
@@ -8,9 +8,9 @@ export function formControlRecipe(
   const c = t.colors;
   return {
     root: { gap: px(t, 'spacing', '1.5'), opacity: disabled ? 0.5 : 1 },
-    label: { color: c.foreground, fontSize: px(t, 'fontSizes', 'sm'), fontWeight: weight(t, 'medium') },
+    label: { color: c.foreground, ...font(t, 'sm'), fontWeight: weight(t, 'medium') },
     required: { color: c.destructive },
-    helper: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'xs') },
-    error: { color: c.destructive, fontSize: px(t, 'fontSizes', 'xs') },
+    helper: { color: c.mutedForeground, ...font(t, 'xs') },
+    error: { color: c.destructive, ...font(t, 'xs') },
   };
 }

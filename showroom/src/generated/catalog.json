@@ -988,10 +988,10 @@
         },
         {
           "name": "columns",
-          "type": "number",
+          "type": "Responsive<number>",
           "required": false,
-          "doc": "number of columns (default 2)",
-          "kind": "number"
+          "doc": "number of columns (default 2), or one per breakpoint: `{ base: 1, md: 2, lg: 3 }`",
+          "kind": "other"
         },
         {
           "name": "space",
@@ -1074,7 +1074,7 @@
     {
       "name": "HStack",
       "category": "Layout",
-      "interface": "StackProps",
+      "interface": "HStackProps",
       "doc": "",
       "props": [
         {
@@ -1083,6 +1083,20 @@
           "required": false,
           "doc": "",
           "kind": "node"
+        },
+        {
+          "name": "collapseBelow",
+          "type": "string",
+          "required": false,
+          "doc": "below this breakpoint of the registry (`sm`, `md`, `lg`...) the row becomes a column: two panes side by side on a tablet, one above the other on a phone",
+          "kind": "string"
+        },
+        {
+          "name": "grow",
+          "type": "boolean",
+          "required": false,
+          "doc": "take the space left in the row it sits in, and let its text wrap instead of pushing the row wider",
+          "kind": "boolean"
         },
         {
           "name": "space",
@@ -1200,11 +1214,18 @@
           "kind": "string"
         },
         {
-          "name": "height",
+          "name": "aspectRatio",
           "type": "number",
           "required": false,
-          "doc": "",
+          "doc": "width / height: with a width only (`width=\"100%\" aspectRatio={16 / 9}`) the image is fluid and keeps its shape",
           "kind": "number"
+        },
+        {
+          "name": "height",
+          "type": "Length",
+          "required": false,
+          "doc": "",
+          "kind": "other"
         },
         {
           "name": "radius",
@@ -1242,10 +1263,10 @@
         },
         {
           "name": "width",
-          "type": "number",
+          "type": "Length",
           "required": false,
           "doc": "",
-          "kind": "number"
+          "kind": "other"
         }
       ],
       "implementation": "src/providers/flipova/components/Image.tsx",
@@ -2642,6 +2663,13 @@
           "required": false,
           "doc": "",
           "kind": "node"
+        },
+        {
+          "name": "grow",
+          "type": "boolean",
+          "required": false,
+          "doc": "take the space left in the row it sits in, and let its text wrap instead of pushing the row wider",
+          "kind": "boolean"
         },
         {
           "name": "space",

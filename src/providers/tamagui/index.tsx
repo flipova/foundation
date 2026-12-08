@@ -47,6 +47,7 @@ import {
   textRecipe,
 } from '../../contract';
 import { useResolvedTheme } from '../provider';
+import { useHStackDirection } from '../responsive';
 import { rnBase } from '../rn-base';
 import { defineAdapter } from '../types';
 
@@ -198,7 +199,7 @@ const Box = (p: BoxProps) => box(undefined, p);
 const View = (p: ViewProps) => box(undefined, p);
 const Center = (p: CenterProps) => box(centerRecipe(), p);
 function HStack(p: HStackProps) {
-  return box(stackRecipe('row', p, useResolvedTheme()), p);
+  return box(stackRecipe(useHStackDirection(p.collapseBelow), p, useResolvedTheme()), p);
 }
 function VStack(p: VStackProps) {
   return box(stackRecipe('column', p, useResolvedTheme()), p);

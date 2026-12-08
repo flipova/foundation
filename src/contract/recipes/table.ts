@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '../theme';
 import type { TableColumn } from '../types';
-import { px, weight, type Style } from './util';
+import { font, px, weight, type Style } from './util';
 
 export interface TableRecipe {
   container: Style;
@@ -26,12 +26,12 @@ export function tableRecipe(t: ResolvedTheme): TableRecipe {
       overflow: 'hidden',
       backgroundColor: c.card,
     },
-    caption: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'xs'), padding: px(t, 'spacing', '2') },
+    caption: { color: c.mutedForeground, ...font(t, 'xs'), padding: px(t, 'spacing', '2') },
     headRow: { flexDirection: 'row', backgroundColor: c.muted, borderBottomWidth: 1, borderBottomColor: c.border },
     row: (last) => ({ flexDirection: 'row', borderBottomWidth: last ? 0 : 1, borderBottomColor: c.border }),
     head: (a) => ({ flex: 1, ...pad, alignItems: align(a) }),
     cell: (a) => ({ flex: 1, ...pad, alignItems: align(a) }),
-    headLabel: { color: c.mutedForeground, fontSize: px(t, 'fontSizes', 'xs'), fontWeight: weight(t, 'semibold') },
-    cellLabel: { color: c.cardForeground, fontSize: px(t, 'fontSizes', 'sm') },
+    headLabel: { color: c.mutedForeground, ...font(t, 'xs'), fontWeight: weight(t, 'semibold') },
+    cellLabel: { color: c.cardForeground, ...font(t, 'sm') },
   };
 }

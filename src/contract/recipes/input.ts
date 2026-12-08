@@ -1,6 +1,6 @@
 import { withAlpha, type ResolvedTheme } from '../theme';
 import type { InputProps } from '../types';
-import { px, type Style } from './util';
+import { font, px, type Style } from './util';
 
 export interface InputRecipe {
   container: Style;
@@ -30,7 +30,7 @@ export function inputRecipe({ disabled = false, invalid = false }: InputProps, t
       flex: 1,
       height: '100%',
       color: c.foreground,
-      fontSize: px(t, 'fontSizes', 'sm'),
+      ...font(t, 'sm'),
       paddingVertical: px(t, 'spacing', '1'),
     },
     placeholderTextColor: c.mutedForeground,
