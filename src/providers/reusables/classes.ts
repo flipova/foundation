@@ -40,7 +40,7 @@ export function buttonClasses({ variant = 'default', size = 'default', disabled 
     link: 'text-primary',
   }[variant];
   return {
-    container: join('flex-row items-center justify-center rounded-md gap-2', bg, dims, disabled && 'opacity-40'),
+    container: join('flex-row items-center justify-center rounded-full gap-2', bg, dims, disabled && 'opacity-40'),
     label: join('font-body font-medium', size === 'sm' ? 'text-xs' : 'text-sm', fg),
   };
 }
