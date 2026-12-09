@@ -39,7 +39,8 @@ export function buttonRecipe(
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: px(t, 'radii', 'md'),
+    // a button is a pill everywhere: the shape tells an action from a field or a card
+    borderRadius: px(t, 'radii', 'full'),
     gap: px(t, 'spacing', '2'),
     backgroundColor: bg[variant],
     ...dims[size],

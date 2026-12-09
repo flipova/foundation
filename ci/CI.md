@@ -395,7 +395,7 @@ Builds the image from your Dockerfile and throws it away: a broken Dockerfile fa
 | --- | --- |
 | Default step | `build` |
 | Forges | github, gitlab |
-| Version | v1 |
+| Version | v2 |
 | Needs | Docker on the runner (ubuntu-latest has it) |
 | Third-party actions (pinned by SHA) | none |
 | Container images | none |
