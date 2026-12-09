@@ -67,7 +67,7 @@ describe.each(ids)('recipes on theme %s', (id) => {
     for (const variant of ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'] as ButtonVariant[]) {
       for (const size of ['default', 'sm', 'lg', 'icon'] as ButtonSize[]) {
         const r = buttonRecipe({ variant, size }, t);
-        expect(r.container.borderRadius).toBe(designTheme.scale.radii.md);
+        expect(r.container.borderRadius).toBe(designTheme.scale.radii.full);
         expect(String(r.container.backgroundColor)).toMatch(/^(#[0-9a-f]{6}|transparent)$/);
         expect(String(r.label.color)).toMatch(/^#[0-9a-f]{6}$/);
       }
