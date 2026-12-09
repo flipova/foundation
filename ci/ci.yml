@@ -18,6 +18,7 @@ tracks:
         run: npm run typecheck
       codegen:
         run: "npm run design:gen:check\nnpm run showroom:gen:check\n"
+        fix: "npm run showroom:gen"
       test:
         run: npm test
       build:
