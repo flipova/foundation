@@ -332,7 +332,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-native": "^0.88.1",
-    "react-native-gesture-handler": "^2.33.0",
+    "react-native-gesture-handler": "^3.5.1",
     "react-native-paper": "^5.15.4",
     "react-native-reanimated": "^3.19.5",
     "react-native-safe-area-context": "^5.10.1",
