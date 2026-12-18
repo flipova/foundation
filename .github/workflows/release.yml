@@ -30,7 +30,7 @@ concurrency:
 jobs:
   integrity:
     name: model integrity
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
@@ -58,7 +58,7 @@ jobs:
   verify:
     name: verify (node ${{ matrix.node }})
     needs: integrity
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -154,7 +154,7 @@ jobs:
     needs: verify
     # not for Dependabot PRs: a dependency bump gets verify; the security steps of ci/ci.yml run on every other PR and on every tag
     if: (github.event_name == 'pull_request' && github.actor != 'dependabot[bot]') || startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -174,7 +174,7 @@ jobs:
     name: deliver (production)
     needs: security
     if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 30
     environment: production
     permissions:
@@ -253,7 +253,7 @@ jobs:
   docs:
     name: documentation site
     needs: integrity
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -272,7 +272,7 @@ jobs:
     needs: [docs, deliver]
     # every tag publishes the site, prereleases included: the documentation follows the version that was just delivered
     if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 10
     permissions:
       pages: write
@@ -288,7 +288,7 @@ jobs:
     name: summary
     if: always()
     needs: [integrity, verify, security, deliver, docs, pages]
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 5
     permissions:
       actions: read
