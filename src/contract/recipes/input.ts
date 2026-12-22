@@ -32,6 +32,9 @@ export function inputRecipe({ disabled = false, invalid = false }: InputProps, t
       color: c.foreground,
       ...font(t, 'sm'),
       paddingVertical: px(t, 'spacing', '1'),
+      // the field sits in its rounded container, which draws the focus: no second square frame from the browser
+      outlineStyle: 'none',
+      outlineWidth: 0,
     },
     placeholderTextColor: c.mutedForeground,
     focusBorderColor: c.ring,
