@@ -48,3 +48,16 @@ tracks:
           build: "(cd .. && npm run showroom:build) && npm run build"
           output: build
           node-version: "22"
+  # The same package on GitHub Packages too: the apps map the whole @flipova scope to npm.pkg.github.com (one registry per
+  # scope in npm), so foundation must be there beside languages, assets, frontend and backend. publishConfig points to
+  # npmjs for the main track: this job drops it before publishing.
+  github-packages:
+    steps:
+      install:
+        run: npm ci
+      build:
+        run: "npm pkg delete publishConfig.registry\nnpm run build\nnpm pack --dry-run\n"
+      deliver:
+        use: ci/lib/publish-github-packages
+        with:
+          access: public

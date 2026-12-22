@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:cf38ac1f90f64cb1 sha256:c86ac538da7493f6
+# corral-pipeline v4 kind:node ci:f47e1c9021a0cc67 sha256:342e062cd10be8dc
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -46,8 +46,6 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
-  # Run workflow with a new version: the next version of the series of tags, tagged on this commit, then this
-  # pipeline started on the tag (a tag pushed with the workflow token starts no workflow by itself; a dispatch does).
   release:
     name: new version
     if: github.event_name == 'workflow_dispatch' && inputs.release != 'checks only' && !startsWith(github.ref, 'refs/tags/')
@@ -140,8 +138,8 @@ jobs:
             exit 1
           fi
 
-  verify:
-    name: verify (node ${{ matrix.node }})
+  verify-main:
+    name: main · verify (node ${{ matrix.node }})
     needs: integrity
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 40
@@ -234,9 +232,31 @@ jobs:
             bash -e "$corral_d/check.sh"
             echo "::warning title=audit::repaired in the runner only: apply it in your branch (corral code fix) and commit"
           fi
+  verify-github-packages:
+    name: github-packages · verify (node ${{ matrix.node }})
+    needs: verify-main
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: install
+        run: npm ci
+      - name: build
+        run: |
+          npm pkg delete publishConfig.registry
+          npm run build
+          npm pack --dry-run
   security:
     name: security
-    needs: verify
+    needs: [verify-main, verify-github-packages]
     # not for Dependabot PRs: a dependency bump gets verify; the security steps of ci/ci.yml run on every other PR and on every tag
     if: (github.event_name == 'pull_request' && github.actor != 'dependabot[bot]') || startsWith(github.ref, 'refs/tags/')
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
@@ -255,9 +275,9 @@ jobs:
         uses: ./ci/lib/codeql
       - name: deps
         uses: ./ci/lib/dependency-review
-  deliver:
-    name: deliver (production)
-    needs: security
+  deliver-main:
+    name: main · deliver (production)
+    needs: [security, verify-main, verify-github-packages]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 30
@@ -342,6 +362,97 @@ jobs:
             echo "Attached: $(ls "$a" | tr '\n' ' ')"
           fi
 
+  deliver-github-packages:
+    name: github-packages · deliver (production)
+    needs: deliver-main
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: install
+        run: npm ci
+      - name: npm recent (trusted publishing needs npm >= 11.5.1)
+        run: |
+          npm install -g npm@latest
+          npm config set registry https://registry.npmjs.org/
+      - name: the version is the tag
+        run: |
+          version="${GITHUB_REF_NAME##*@}"
+          version="${version#v}"
+          case "$version" in
+            *-alpha*) channel=alpha ;;
+            *-beta*)  channel=beta ;;
+            *-rc*)    channel=rc ;;
+            *)        channel=latest ;;
+          esac
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "RELEASE_CHANNEL=$channel" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+      - name: stamp the tag's version into package.json (not committed)
+        run: |
+          npm version "$RELEASE_VERSION" --no-git-tag-version --allow-same-version
+          # a monorepo: every workspace package gets the version too, and the ranges between them follow
+          stamp=$(mktemp)
+          cat > "$stamp" <<'JS'
+          const fs = require('fs'), path = require('path');
+          const v = process.env.RELEASE_VERSION;
+          const root = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const globs = Array.isArray(root.workspaces) ? root.workspaces : (root.workspaces?.packages ?? []);
+          const files = [];
+          for (const g of globs) {
+            const base = g.endsWith('/*') ? g.slice(0, -2) : null;
+            const dirs = base ? (fs.existsSync(base) ? fs.readdirSync(base).map((n) => path.join(base, n)) : []) : [g];
+            for (const d of dirs) if (fs.existsSync(path.join(d, 'package.json'))) files.push(path.join(d, 'package.json'));
+          }
+          const docs = files.map((f) => ({ f, j: JSON.parse(fs.readFileSync(f, 'utf8')) }));
+          const names = new Set(docs.map((d) => d.j.name));
+          for (const { f, j } of docs) {
+            j.version = v;
+            for (const k of ['dependencies', 'peerDependencies', 'optionalDependencies', 'devDependencies'])
+              for (const n of Object.keys(j[k] ?? {})) if (names.has(n)) { const m = /^([~^]?)\d/.exec(j[k][n]); if (m) j[k][n] = m[1] + v; }
+            fs.writeFileSync(f, JSON.stringify(j, null, 2) + '\n');
+          }
+          console.log('workspace packages stamped with ' + v + ': ' + docs.map((d) => d.j.name).join(', '));
+          JS
+          if node -e "process.exit(require('./package.json').workspaces ? 0 : 1)"; then node "$stamp"; fi
+      - name: build
+        run: |
+          npm pkg delete publishConfig.registry
+          npm run build
+          npm pack --dry-run
+      - name: deliver
+        uses: ./ci/lib/publish-github-packages
+        with:
+          access: public
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-alpha*|*-beta*|*-rc*) flag="--prerelease" ;;
+            *) flag="" ;;
+          esac
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes $flag
+          fi
+          # files a step of the delivery left in $RUNNER_TEMP/release-assets (a .vsix, an archive...): attached, with SHA256SUMS
+          a="$RUNNER_TEMP/release-assets"
+          if [ -d "$a" ] && [ -n "$(ls -A "$a")" ]; then
+            (cd "$a" && rm -f SHA256SUMS && sha256sum -- * > "$RUNNER_TEMP/SHA256SUMS" && mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS)
+            gh release upload "$GITHUB_REF_NAME" "$a"/* --clobber
+            echo "Attached: $(ls "$a" | tr '\n' ' ')"
+          fi
+
   docs:
     name: documentation site
     needs: integrity
@@ -361,7 +472,7 @@ jobs:
           node-version: "22"
   pages:
     name: publish the documentation
-    needs: [docs, deliver]
+    needs: [docs, deliver-github-packages]
     # every tag publishes the site, prereleases included: the documentation follows the version that was just delivered
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
@@ -373,13 +484,25 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Pages off (Settings > Pages > Source: GitHub Actions not chosen yet): said, not failed; the site is in the docs artifact
+      - id: enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is not enabled on $GITHUB_REPOSITORY: nothing deployed. Turn it on in Settings > Pages > Source: GitHub Actions, then run the release again."
+          fi
       - id: deployment
+        if: steps.enabled.outputs.on == 'true'
         uses: actions/deploy-pages@v4
 
   summary:
     name: summary
     if: always()
-    needs: [integrity, verify, security, deliver, docs, pages]
+    needs: [integrity, verify-main, verify-github-packages, security, deliver-main, deliver-github-packages, docs, pages]
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 5
     permissions:

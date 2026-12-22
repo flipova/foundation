@@ -1,0 +1,119 @@
+# corral-ci-lib publish-github-packages v4 sha256:46e04c47fcd24567
+name: publish-github-packages
+description: 'Publishes the package to the GitHub Packages npm registry (npm.pkg.github.com) with the workflow token: no secret to create, access follows the repository. The package scope must be the owner of the repository. Same safeguards as npm-publish-private.'
+inputs:
+  access:
+    description: restricted (private package) or public
+    default: restricted
+  registry:
+    description: Registry URL
+    default: https://npm.pkg.github.com/
+  token:
+    description: Token with packages write access (default the workflow token, which the delivery job is granted)
+    default: '${{ github.token }}'
+  tag:
+    description: dist-tag (default the channel of the tag being delivered, RELEASE_CHANNEL)
+    default: ''
+  workspaces:
+    description: 'true = a monorepo: publish every non-private workspace package (dependencies first) instead of the root package'
+    default: 'false'
+  forbid:
+    description: Regular expression of paths that must never be in the package
+    default: '(^|/)\.env($|\.)|\.(pem|key|p12|pfx)$|(^|/)supabase/(\.temp|\.branches)/|(^|/)\.git/|(^|/)node_modules/'
+runs:
+  using: composite
+  steps:
+    - name: Choose the packages to publish
+      shell: bash
+      env:
+        PKG_WORKSPACES: ${{ inputs.workspaces }}
+      run: |
+        set -euo pipefail
+        dirs=$(node - <<'JS'
+        const fs = require('fs'); const path = require('path');
+        if (process.env.PKG_WORKSPACES !== 'true') { console.log('.'); process.exit(0); }
+        const root = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+        const globs = Array.isArray(root.workspaces) ? root.workspaces : (root.workspaces?.packages ?? []);
+        if (!globs.length) { console.error('::error::workspaces: true but package.json declares no workspaces'); process.exit(1); }
+        const dirs = [];
+        for (const g of globs) {
+          if (g.endsWith('/*')) { const base = g.slice(0, -2); if (fs.existsSync(base)) for (const e of fs.readdirSync(base, { withFileTypes: true })) if (e.isDirectory() && fs.existsSync(path.join(base, e.name, 'package.json'))) dirs.push(path.join(base, e.name)); }
+          else if (!g.includes('*') && fs.existsSync(path.join(g, 'package.json'))) dirs.push(g);
+          else { console.error('::error::unsupported workspace pattern ' + g + ' (use dir/* or a plain path)'); process.exit(1); }
+        }
+        const pkgs = dirs.map((d) => ({ d, j: JSON.parse(fs.readFileSync(path.join(d, 'package.json'), 'utf8')) })).filter((p) => !p.j.private);
+        const names = new Set(pkgs.map((p) => p.j.name));
+        const deps = (p) => Object.keys({ ...p.j.dependencies, ...p.j.peerDependencies, ...p.j.optionalDependencies }).filter((n) => names.has(n));
+        const out = []; const seen = new Set();
+        const visit = (p, trail = []) => {
+          if (seen.has(p.j.name)) return;
+          if (trail.includes(p.j.name)) { console.error('::error::dependency cycle between workspace packages: ' + [...trail, p.j.name].join(' -> ')); process.exit(1); }
+          for (const n of deps(p)) visit(pkgs.find((x) => x.j.name === n), [...trail, p.j.name]);
+          seen.add(p.j.name); out.push(p.d);
+        };
+        for (const p of pkgs) visit(p);
+        if (!out.length) { console.error('::error::no public workspace package to publish'); process.exit(1); }
+        console.log(out.join(' '));
+        JS
+        )
+        echo "PKG_DIRS=$dirs" >> "$GITHUB_ENV"
+        echo "packages to publish: $dirs"
+    - name: Check what the package would contain
+      shell: bash
+      env:
+        PACK_FORBID: ${{ inputs.forbid }}
+      run: |
+        set -euo pipefail
+        for dir in $PKG_DIRS; do
+        (cd "$dir" && npm pack --dry-run --json --ignore-scripts --workspaces=false > "$RUNNER_TEMP/pack.json" 2> "$RUNNER_TEMP/pack.err") || { echo "::error::npm pack failed in $dir: $(tr '\n' ' ' < "$RUNNER_TEMP/pack.err" | head -c 400)"; exit 1; }
+        PKG_DIR="$dir" node - "$RUNNER_TEMP/pack.json" <<'JS'
+        const fs = require('fs');
+        const raw = fs.readFileSync(process.argv[2], 'utf8');
+        const dir = process.env.PKG_DIR || '.';
+        // the JSON may be preceded by text some tool wrote on stdout: read from its first bracket
+        let parsed = null;
+        try { parsed = JSON.parse(raw.slice(Math.max(0, raw.search(/[\[{]/)))); } catch { /* reported below */ }
+        // npm <= 10: [ {files…} ]; npm 11 (workspace-aware): { "<name>": {files…} }; some versions: {files…}
+        const first = Array.isArray(parsed) ? parsed[0] : parsed;
+        const pack = first && !Array.isArray(first.files) && typeof first === 'object' ? Object.values(first).find((v) => v && Array.isArray(v.files)) || first : first;
+        if (!pack || !Array.isArray(pack.files)) {
+          console.error(`::error::npm pack gave no file list for ${dir}. What it printed: ${raw.replace(/\s+/g, ' ').slice(0, 300) || '(nothing)'}`);
+          process.exit(1);
+        }
+        const forbid = new RegExp(process.env.PACK_FORBID);
+        const bad = pack.files.map((f) => f.path).filter((p) => forbid.test(p));
+        for (const p of bad) console.log(`::error file=${p}::this file would be published: add a "files" list to package.json or an .npmignore, then run again`);
+        console.log(`${pack.name}@${pack.version}: ${pack.files.length} file(s), ${(pack.size / 1024).toFixed(0)} kB packed`);
+        process.exit(bad.length ? 1 : 0);
+        JS
+        done
+    - name: Publish
+      shell: bash
+      env:
+        NPM_ACCESS: ${{ inputs.access }}
+        NPM_REGISTRY: ${{ inputs.registry }}
+        NPM_TOKEN: ${{ inputs.token }}
+        NPM_DIST_TAG: ${{ inputs.tag }}
+      run: |
+        set -euo pipefail
+        case "$NPM_ACCESS" in restricted|public) ;; *) echo "::error::access must be restricted or public"; exit 1 ;; esac
+        registry="${NPM_REGISTRY%/}/"
+        host="${registry#*://}"
+        tag="${NPM_DIST_TAG:-${RELEASE_CHANNEL:-latest}}"
+        rc="$RUNNER_TEMP/npmrc"
+        : > "$rc"
+        if [ -n "$NPM_TOKEN" ]; then
+          echo "::add-mask::$NPM_TOKEN"
+          echo "//${host}:_authToken=$NPM_TOKEN" > "$rc"
+        fi
+        for dir in $PKG_DIRS; do
+          name=$(node -p "require('./$dir/package.json').name")
+          version=$(node -p "require('./$dir/package.json').version")
+          # a run restarted after a successful publication must not fail on "cannot publish over the previously published version"
+          if npm view "$name@$version" version --registry "$registry" --userconfig "$rc" >/dev/null 2>&1; then
+            echo "$name@$version is already on $registry: nothing to publish"
+            continue
+          fi
+          (cd "$dir" && npm publish --access "$NPM_ACCESS" --tag "$tag" --registry "$registry" --userconfig "$rc")
+          echo "published $name@$version ($NPM_ACCESS, dist-tag $tag) to $registry"
+        done
