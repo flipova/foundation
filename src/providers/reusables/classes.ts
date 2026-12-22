@@ -106,7 +106,12 @@ export const dividerClasses = ({ orientation = 'horizontal' }: DividerProps) =>
   orientation === 'vertical' ? 'w-px self-stretch bg-border' : 'h-px w-full bg-border';
 
 export const stackClasses = (direction: 'row' | 'column', { space = '2', grow, wrap }: StackProps) =>
-  join(direction === 'row' ? 'flex-row' : 'flex-col', `gap-${space}`, grow && 'grow shrink min-w-0', wrap && 'flex-wrap');
+  join(
+    direction === 'row' ? 'flex-row' : 'flex-col',
+    `gap-${space}`,
+    grow && 'grow shrink min-w-0',
+    wrap && 'flex-wrap',
+  );
 
 const HEADING_SIZE = { 1: '4xl', 2: '3xl', 3: '2xl', 4: 'xl', 5: 'lg', 6: 'md' } as const;
 export const headingClasses = ({ level = 2 }: HeadingProps) =>
