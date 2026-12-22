@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:cf38ac1f90f64cb1 sha256:5db19eae0252f726
+# corral-pipeline v4 kind:node ci:cf38ac1f90f64cb1 sha256:c86ac538da7493f6
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -333,6 +333,13 @@ jobs:
           esac
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes $flag
+          fi
+          # files a step of the delivery left in $RUNNER_TEMP/release-assets (a .vsix, an archive...): attached, with SHA256SUMS
+          a="$RUNNER_TEMP/release-assets"
+          if [ -d "$a" ] && [ -n "$(ls -A "$a")" ]; then
+            (cd "$a" && rm -f SHA256SUMS && sha256sum -- * > "$RUNNER_TEMP/SHA256SUMS" && mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS)
+            gh release upload "$GITHUB_REF_NAME" "$a"/* --clobber
+            echo "Attached: $(ls "$a" | tr '\n' ' ')"
           fi
 
   docs:
