@@ -30,6 +30,9 @@ export function textareaRecipe(
       lineHeight: line,
       textAlignVertical: 'top',
       opacity: disabled ? 0.5 : 1,
+      // the rounded border is the focus: no square frame from the browser around it
+      outlineStyle: 'none',
+      outlineWidth: 0,
     },
     placeholderTextColor: c.mutedForeground,
     focusBorderColor: c.ring,

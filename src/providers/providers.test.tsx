@@ -65,6 +65,7 @@ function expectSameStyle(fromClasses: Style, fromRecipe: Style, what: string) {
   for (const [k, v] of Object.entries(fromRecipe)) {
     if (k in fromClasses) continue;
     if (/^(shadow|elevation)/.test(k)) continue; // checked separately (shadow-sm)
+    if (/^outline/.test(k)) continue; // the browser's own focus frame, removed on the web field only
     expect(
       [undefined, 'transparent', 1, 0],
       `${what}: recipe has ${k}=${JSON.stringify(v)} that the classes do not give`,
