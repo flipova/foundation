@@ -317,7 +317,7 @@
     "autoprefixer": "^10.6.1",
     "esbuild": "^0.28.2",
     "eslint": "^9.0.0",
-    "eslint-config-prettier": "^9.1.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "expo-glass-effect": "^57.0.4",
