@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:cf38ac1f90f64cb1 sha256:0097226e95e70e74
+# corral-pipeline v4 kind:node ci:cf38ac1f90f64cb1 sha256:5db19eae0252f726
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -12,13 +12,31 @@ name: pipeline
 run-name: >-
   ${{ github.event_name == 'pull_request'
   && format('pull_request · {0} <- {1}', github.base_ref, github.head_ref)
+  || github.event_name == 'workflow_dispatch' && inputs.release != 'checks only' && !startsWith(github.ref, 'refs/tags/')
+  && format('new version · {0} · {1}', inputs.release, inputs.channel)
   || format('{0} · {1}', github.event_name, github.ref_name) }}
 on:
   pull_request:
     branches: [main]
   push:
     tags: ["v*", "@**"]
+  # Actions > pipeline > Run workflow: a new version from the branch (tag, then this pipeline on the tag), or the checks
   workflow_dispatch:
+    inputs:
+      release:
+        description: "New version: patch, minor, major, next (the next pre-release, or its stable version on latest), or checks only"
+        type: choice
+        options: ["checks only", "patch", "minor", "major", "next"]
+        default: "checks only"
+      channel:
+        description: "Channel: latest (stable), rc, beta, alpha"
+        type: choice
+        options: ["latest", "rc", "beta", "alpha"]
+        default: "latest"
+      version:
+        description: "Exact version instead (1.4.0, 2.0.0-rc.1): empty to compute it"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -28,8 +46,75 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  # Run workflow with a new version: the next version of the series of tags, tagged on this commit, then this
+  # pipeline started on the tag (a tag pushed with the workflow token starts no workflow by itself; a dispatch does).
+  release:
+    name: new version
+    if: github.event_name == 'workflow_dispatch' && inputs.release != 'checks only' && !startsWith(github.ref, 'refs/tags/')
+    runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: the next version
+        id: next
+        env:
+          BUMP: ${{ inputs.release }}
+          CHANNEL: ${{ inputs.channel }}
+          EXACT: ${{ inputs.version }}
+          REPO: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          node - <<'JS'
+          const fs = require('fs'); const { execFileSync } = require('child_process');
+          const { BUMP, CHANNEL, EXACT, REPO, OWNER } = process.env;
+          const SEMVER = /^(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?$/;
+          const tags = execFileSync('git', ['tag', '--list'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+          const parse = t => { const m = /^(.*?)(\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?)$/.exec(t); const v = m && SEMVER.exec(m[2]); return v ? { tag: t, prefix: m[1], core: [+v[1], +v[2], +v[3]], ch: v[4] || '', n: +(v[5] || 0) } : null; };
+          const all = tags.map(parse).filter(Boolean);
+          let declared = null;
+          try { declared = JSON.parse(fs.readFileSync('corral.release.json', 'utf8')).tagPrefix ?? null; } catch {}
+          const named = '@' + OWNER + '/' + REPO + '@';
+          const prefix = declared ?? (all.some(t => t.prefix === named) ? named : all.length ? all[all.length - 1].prefix : named);
+          const rank = { alpha: 1, beta: 2, rc: 3, '': 4 };
+          const cmp = (a, b) => a.core[0] - b.core[0] || a.core[1] - b.core[1] || a.core[2] - b.core[2] || rank[a.ch] - rank[b.ch] || a.n - b.n;
+          const series = all.filter(t => t.prefix === prefix || ((t.prefix === 'v' || t.prefix === '') && prefix !== 'v' && prefix !== '')).sort(cmp);
+          const cur = series[series.length - 1] || { core: [0, 0, 0], ch: '', n: 0 };
+          let version;
+          if (EXACT) { if (!SEMVER.test(EXACT)) { console.log('::error::version ' + EXACT + ': x.y.z or x.y.z-rc.N'); process.exit(1); } version = EXACT; }
+          else {
+            let core = [...cur.core];
+            const next = BUMP === 'next' && cur.ch;
+            if (!next) { if (BUMP === 'major') core = [core[0] + 1, 0, 0]; else if (BUMP === 'minor') core = [core[0], core[1] + 1, 0]; else core = [core[0], core[1], core[2] + 1]; }
+            const base = core.join('.');
+            if (CHANNEL === 'latest') version = base;
+            else if (next && cur.ch === CHANNEL) version = base + '-' + CHANNEL + '.' + (cur.n + 1);
+            else version = base + '-' + CHANNEL + '.1';
+          }
+          const tag = prefix + version;
+          if (tags.includes(tag)) { console.log('::error::' + tag + ' exists already: choose another version'); process.exit(1); }
+          console.log('current ' + (cur.tag || 'none') + ' -> ' + tag);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'tag=' + tag + '\nversion=' + version + '\n');
+          JS
+      - name: tag this commit and run the pipeline on the tag
+        env:
+          TAG: ${{ steps.next.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+          gh workflow run release.yml --ref "$TAG" -f release="checks only"
+          echo "### new version \`$TAG\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Tagged on \`${GITHUB_SHA::7}\` of \`$GITHUB_REF_NAME\`; the pipeline runs on the tag: Actions > pipeline > $TAG." >> "$GITHUB_STEP_SUMMARY"
+
   integrity:
     name: model integrity
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.release != 'checks only' && !startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 5
     steps:
