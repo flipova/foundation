@@ -1118,6 +1118,13 @@
           "required": false,
           "doc": "",
           "kind": "string"
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "doc": "let the children of a row go to the next line when they do not fit: a row of links or of buttons on a phone",
+          "kind": "boolean"
         }
       ],
       "implementation": "src/providers/flipova/components/HStack.tsx",
@@ -1201,10 +1208,10 @@
       "props": [
         {
           "name": "source",
-          "type": "string",
+          "type": "ImageSource",
           "required": true,
           "doc": "",
-          "kind": "string"
+          "kind": "other"
         },
         {
           "name": "alt",
@@ -1280,10 +1287,10 @@
       "props": [
         {
           "name": "source",
-          "type": "string",
+          "type": "ImageSource",
           "required": true,
           "doc": "",
-          "kind": "string"
+          "kind": "other"
         },
         {
           "name": "children",
@@ -2691,6 +2698,13 @@
           "required": false,
           "doc": "",
           "kind": "string"
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "doc": "let the children of a row go to the next line when they do not fit: a row of links or of buttons on a phone",
+          "kind": "boolean"
         }
       ],
       "implementation": "src/providers/flipova/components/VStack.tsx",

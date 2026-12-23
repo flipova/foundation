@@ -375,7 +375,13 @@
     "esbuild@0.27.2": true
   },
   "overrides": {
-    "postcss-selector-parser": "7.1.6"
+    "postcss-selector-parser": "^7.1.8",
+    "tsup": {
+      "esbuild": "$esbuild"
+    },
+    "react-native-svg": {
+      "css-select": "^7.0.0"
+    }
   },
   "homepage": "https://github.com/flipova/foundation#readme",
   "bugs": {
