@@ -446,6 +446,7 @@
       "src/**/index.{ts,tsx}",
       "src/**/*.test.{ts,tsx}",
       "scripts/*/*.js",
+      "scripts/*.cjs",
       "cli/commands/*.js",
       "cli/gui/page/js/main.js",
       "cli/test/*.test.js",
