@@ -9,7 +9,50 @@ import type { Responsive } from './responsive';
 export type ButtonVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
 export type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
 
-export interface ButtonProps {
+/**
+ * Native properties a field, a text or a pressable passes on as they are (React Native names): a provider that has them
+ * honours them, another ignores them. They change behaviour or accessibility, never the design.
+ */
+export interface A11yNativeProps {
+  accessibilityRole?: string;
+  accessibilityHint?: string;
+  accessibilityState?: {
+    disabled?: boolean;
+    selected?: boolean;
+    checked?: boolean | 'mixed';
+    busy?: boolean;
+    expanded?: boolean;
+  };
+  accessibilityLiveRegion?: 'none' | 'polite' | 'assertive';
+  accessibilityElementsHidden?: boolean;
+  importantForAccessibility?: 'auto' | 'yes' | 'no' | 'no-hide-descendants';
+}
+export interface TextInputNativeProps {
+  maxLength?: number;
+  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  autoCorrect?: boolean;
+  autoComplete?: string;
+  autoFocus?: boolean;
+  keyboardType?:
+    | 'default'
+    | 'email-address'
+    | 'numeric'
+    | 'phone-pad'
+    | 'number-pad'
+    | 'decimal-pad'
+    | 'url'
+    | 'visible-password'
+    | 'web-search';
+  inputMode?: 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url';
+  returnKeyType?: 'done' | 'go' | 'next' | 'search' | 'send' | 'default';
+  textContentType?: string;
+  spellCheck?: boolean;
+  onSubmitEditing?: () => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
+}
+
+export interface ButtonProps extends A11yNativeProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
@@ -22,19 +65,24 @@ export interface ButtonProps {
 
 export type TextSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | '6xl';
 
-export interface TextProps {
+export interface TextProps extends A11yNativeProps {
   size?: TextSize;
   bold?: boolean;
   underline?: boolean;
   strikeThrough?: boolean;
   isTruncated?: boolean;
+  /** lines before the text is cut (isTruncated is one line) */
+  numberOfLines?: number;
+  selectable?: boolean;
+  onPress?: () => void;
+  onLongPress?: () => void;
   testID?: string;
   /** custom style, merged after the design (escape hatch; providers that cannot honour it ignore it) */
   style?: StyleProp<TextStyle>;
   children?: ReactNode;
 }
 
-export interface InputProps {
+export interface InputProps extends TextInputNativeProps, A11yNativeProps {
   value?: string;
   defaultValue?: string;
   placeholder?: string;
@@ -42,6 +90,8 @@ export interface InputProps {
   disabled?: boolean;
   invalid?: boolean;
   secureTextEntry?: boolean;
+  /** several lines (a Textarea is the usual choice) */
+  multiline?: boolean;
   accessibilityLabel?: string;
   testID?: string;
 }
@@ -85,7 +135,7 @@ export interface HeadingProps {
   children?: ReactNode;
 }
 
-export interface TextareaProps {
+export interface TextareaProps extends TextInputNativeProps, A11yNativeProps {
   value?: string;
   defaultValue?: string;
   placeholder?: string;
@@ -251,8 +301,11 @@ export interface GridProps extends BoxProps {
   space?: Space;
 }
 
-export interface PressableProps {
+export interface PressableProps extends A11yNativeProps {
   onPress?: () => void;
+  onLongPress?: () => void;
+  delayLongPress?: number;
+  hitSlop?: number | { top?: number; bottom?: number; left?: number; right?: number };
   disabled?: boolean;
   accessibilityLabel?: string;
   testID?: string;

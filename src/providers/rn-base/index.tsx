@@ -1,5 +1,6 @@
 /** React Native's own components, shared by every provider: no library replaces them, so each adapter serves these. */
 export { Box } from './Box';
+export { a11yNative, inputNative } from './native';
 export { View } from './View';
 export { ScrollView } from './ScrollView';
 export { FlatList } from './FlatList';
