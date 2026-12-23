@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:f47e1c9021a0cc67 sha256:342e062cd10be8dc
+# corral-pipeline v4 kind:node ci:f47e1c9021a0cc67 sha256:738d7c34df7bf6be
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -263,6 +263,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      security-events: read
     steps:
       - uses: actions/checkout@v6
       - name: sast
