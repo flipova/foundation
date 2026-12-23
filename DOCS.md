@@ -199,6 +199,7 @@ scripts/              Scripts, grouped by what they do, each runnable on its own
   guards/             checks that fail CI: boundary, deps, web, size, api, consumer, layout, docs (and their tests)
   generate/           generators of committed files (the showroom catalogue)
   ci/                 everything CI runs, in one list (ci-verify.js)
+  translate-badges.cjsthe Translate badge at the top of every Markdown file (copied from Corral, checked by the codegen step)
 showroom/             The living page of every component (Vite); examples/ has one hand-written file per component
 website/              The documentation site (Docusaurus), generated from documentation/
 documentation/        The public documents, in French, versioned

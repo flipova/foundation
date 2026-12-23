@@ -77,6 +77,7 @@ const MAP = [
           guards: 'checks that fail CI: boundary, deps, web, size, api, consumer, layout, docs (and their tests)',
           generate: 'generators of committed files (the showroom catalogue)',
           ci: 'everything CI runs, in one list (ci-verify.js)',
+          'translate-badges.cjs': 'the Translate badge at the top of every Markdown file (copied from Corral, checked by the codegen step)',
         },
       },
       showroom: { why: 'The living page of every component (Vite); examples/ has one hand-written file per component' },
