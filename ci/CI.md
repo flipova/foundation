@@ -151,7 +151,7 @@ Corral ships 27 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<n
 | `publish-github-packages` | `deliver` | github | Private npm publication (GitHub Packages) |
 | `pypi-publish` | `deliver` | github, gitlab | PyPI (trusted publishing) |
 | `sbom` | `sbom` | github, gitlab | Software bill of materials (Syft) |
-| `secrets` | `secrets` | github, gitlab | Secret scan (detect-secrets) |
+| `secrets` | `secrets` | github, gitlab | Secret scan (gitleaks) |
 | `semgrep` | `sast` | github, gitlab | Static analysis (Semgrep) |
 | `strix` | `pentest` | github | AI penetration test (Strix) |
 | `supabase-db` | `db` | github | Supabase database (migrations, lint, pgTAP, types) |
@@ -933,9 +933,9 @@ tracks:
         skip: "not deployed: name a delivery sub-workflow to deploy (corral ci libs)"
 ```
 
-### `secrets`, Secret scan (detect-secrets)
+### `secrets`, Secret scan (gitleaks)
 
-Fails when something that looks like a credential is committed (keys, tokens, passwords). Prints the file, the line and the kind, never the value. The keyword detector (a variable named password or token) fails the scan in configuration files and is only reported in source code (annotation and job summary) unless `keywords: all`. Settled in three more ways: a `pragma: allowlist secret` comment on the line, the baseline `.secrets.baseline` (`corral ci secrets --baseline`), or the `tolerate` input for folders of test data.
+Fails when something that looks like a credential is committed, with gitleaks (provider keys, private keys, and a generic detector that needs a word such as key, token or secret next to a random-looking value). Prints the file, the line and the rule, never the value. The release archive of gitleaks is checked against its checksums before it runs. Settled by a `gitleaks:allow` comment on the line (`pragma: allowlist secret` still works), a fingerprint in `.gitleaksignore`, or the `test-data` and `skip-entropy` globs of ci/secrets.yml.
 
 | Property | Value |
 | --- | --- |
