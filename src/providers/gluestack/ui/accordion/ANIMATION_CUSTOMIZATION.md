@@ -1,3 +1,5 @@
+[![Translate](https://img.shields.io/badge/translate-this_page-555?style=flat-square&logo=googletranslate&logoColor=white)](https://translate.google.com/translate?sl=auto&u=https%3A%2F%2Fgithub.com%2Fflipova%2Ffoundation%2Fblob%2Fmain%2Fsrc%2Fproviders%2Fgluestack%2Fui%2Faccordion%2FANIMATION_CUSTOMIZATION.md)
+
 # Accordion Animation Customization
 
 The Accordion component now uses **React Native Reanimated** for smooth, performant animations that run on the UI thread.
