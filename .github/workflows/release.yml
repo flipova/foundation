@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:f47e1c9021a0cc67 sha256:5ccc3ef4c1f2f268
+# corral-pipeline v4 kind:node ci:67ed5fd17e8c91a0 sha256:ec34deef5a7de1e2
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -273,9 +273,11 @@ jobs:
           cat > "$corral_d/check.sh" <<'CORRAL_CODEGEN_CHECK'
           npm run design:gen:check
           npm run showroom:gen:check
+          node scripts/translate-badges.cjs --check
           CORRAL_CODEGEN_CHECK
           cat > "$corral_d/fix.sh" <<'CORRAL_CODEGEN_FIX'
           npm run showroom:gen
+          node scripts/translate-badges.cjs
           CORRAL_CODEGEN_FIX
           cat > "$corral_d/apply.sh" <<'CORRAL_CODEGEN_APPLY'
           id=codegen; corral_d=$1
