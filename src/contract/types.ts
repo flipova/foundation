@@ -42,7 +42,8 @@ export interface TextInputNativeProps {
     | 'decimal-pad'
     | 'url'
     | 'visible-password'
-    | 'web-search';
+    | 'web-search'
+    | 'numbers-and-punctuation';
   inputMode?: 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url';
   returnKeyType?: 'done' | 'go' | 'next' | 'search' | 'send' | 'default';
   textContentType?: string;
@@ -58,8 +59,12 @@ export interface ButtonProps extends A11yNativeProps {
   disabled?: boolean;
   loading?: boolean;
   onPress?: () => void;
+  /** an icon before the label (the colour of the label is the one to give it) */
+  icon?: ReactNode;
   accessibilityLabel?: string;
   testID?: string;
+  /** custom style of the outer box (its width or flex in a row), merged after the design */
+  style?: StyleProp<ViewStyle>;
   children?: ReactNode;
 }
 

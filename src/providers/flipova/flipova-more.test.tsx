@@ -468,4 +468,13 @@ describe('flipova: native properties are passed on', () => {
     expect(screen.getByText('long text')).toBeTruthy();
     expect(screen.getByRole('link')).toBeTruthy();
   });
+  it('a button shows its icon before the label', () => {
+    wrap(
+      <F.Button accessibilityLabel="save" icon={<F.Text>{'ICON'}</F.Text>} style={{ flex: 1 }}>
+        {'Save'}
+      </F.Button>,
+    );
+    const b = screen.getByLabelText('save');
+    expect(b.textContent).toBe('ICONSave');
+  });
 });
