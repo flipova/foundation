@@ -15,3 +15,6 @@ dist/
 .env.*.local
 !.env.example
 website/static/showroom/
+
+# environment files: the values live in the Corral vault
+.env.*
