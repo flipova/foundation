@@ -2,6 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 import { buttonRecipe, type ButtonProps } from '../../../contract';
 import { useResolvedTheme } from '../../provider';
+import { a11yNative } from '../../rn-base/native';
 
 export function Button(p: ButtonProps) {
   const t = useResolvedTheme();
@@ -10,6 +11,7 @@ export function Button(p: ButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
+      {...a11yNative(p)}
       accessibilityLabel={p.accessibilityLabel}
       aria-disabled={inactive}
       aria-busy={!!p.loading}

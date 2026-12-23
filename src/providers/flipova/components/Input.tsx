@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { inputRecipe, type InputProps } from '../../../contract';
 import { useResolvedTheme } from '../../provider';
+import { a11yNative, inputNative } from '../../rn-base/native';
 
 export function Input(p: InputProps) {
   const t = useResolvedTheme();
@@ -18,10 +19,19 @@ export function Input(p: InputProps) {
         onChangeText={p.onChangeText}
         editable={!p.disabled}
         secureTextEntry={p.secureTextEntry}
+        multiline={p.multiline}
+        {...inputNative(p)}
+        {...a11yNative(p)}
         accessibilityLabel={p.accessibilityLabel}
         aria-invalid={p.invalid || undefined}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
+        onFocus={() => {
+          setFocused(true);
+          p.onFocus?.();
+        }}
+        onBlur={() => {
+          setFocused(false);
+          p.onBlur?.();
+        }}
         testID={p.testID}
       />
     </View>

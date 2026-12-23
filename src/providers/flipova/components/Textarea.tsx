@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { TextInput } from 'react-native';
 import { textareaRecipe, type TextareaProps } from '../../../contract';
 import { useResolvedTheme } from '../../provider';
+import { a11yNative, inputNative } from '../../rn-base/native';
 
 export function Textarea(p: TextareaProps) {
   const t = useResolvedTheme();
@@ -18,10 +19,18 @@ export function Textarea(p: TextareaProps) {
       placeholderTextColor={r.placeholderTextColor}
       onChangeText={p.onChangeText}
       editable={!p.disabled}
+      {...inputNative(p)}
+      {...a11yNative(p)}
       accessibilityLabel={p.accessibilityLabel}
       aria-invalid={p.invalid || undefined}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      onFocus={() => {
+        setFocused(true);
+        p.onFocus?.();
+      }}
+      onBlur={() => {
+        setFocused(false);
+        p.onBlur?.();
+      }}
       testID={p.testID}
     />
   );

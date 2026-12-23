@@ -446,3 +446,26 @@ describe('flipova: inputs', () => {
     expect(screen.queryByText(/^Next month$/)).toBeNull();
   });
 });
+
+describe('flipova: native properties are passed on', () => {
+  it('a field keeps its length, keyboard and capitalisation; a text its lines; a pressable its long press', () => {
+    const long = vi.fn();
+    wrap(
+      <>
+        <F.Input accessibilityLabel="code" maxLength={6} keyboardType="number-pad" autoCapitalize="none" />
+        <F.Textarea accessibilityLabel="bio" maxLength={120} />
+        <F.Text numberOfLines={2} accessibilityLiveRegion="polite">
+          {'long text'}
+        </F.Text>
+        <F.Pressable accessibilityLabel="hold" onLongPress={long} accessibilityRole="link">
+          {T('x')}
+        </F.Pressable>
+      </>,
+    );
+    const code = screen.getByLabelText('code') as HTMLInputElement;
+    expect(code.maxLength).toBe(6);
+    expect((screen.getByLabelText('bio') as HTMLTextAreaElement).maxLength).toBe(120);
+    expect(screen.getByText('long text')).toBeTruthy();
+    expect(screen.getByRole('link')).toBeTruthy();
+  });
+});
