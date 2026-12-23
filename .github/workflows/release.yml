@@ -1,4 +1,4 @@
-# corral-pipeline v4 kind:node ci:67ed5fd17e8c91a0 sha256:ec34deef5a7de1e2
+# corral-pipeline v4 kind:node ci:67ed5fd17e8c91a0 sha256:c804128c2f75000a
 # Managed by Corral. Do not edit by hand: `corral release doctor --fix` rewrites this file.
 #
 # One pipeline per kind of project (node here), identical in every repository of that kind, with no logic of its own.
@@ -115,7 +115,37 @@ jobs:
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.release != 'checks only' && !startsWith(github.ref, 'refs/tags/')) }}
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    # a tag on the very files a pull request verified (its head, merged as it was): the checks are not run twice, the
+    # delivery goes on (CORRAL_REVERIFY_TAGS=true, a variable of the repository or the organization, checks again)
+    outputs:
+      verified: ${{ steps.prior.outputs.verified }}
     steps:
+      - name: already verified by its pull request
+        id: prior
+        if: startsWith(github.ref, 'refs/tags/') && vars.CORRAL_REVERIFY_TAGS != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          verified=false
+          tree=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .commit.tree.sha 2>/dev/null || true)
+          for pr in $(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.merged_at != null) | .number' 2>/dev/null || true); do
+            head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq .head.sha 2>/dev/null || true)
+            [ -n "$tree" ] && [ -n "$head" ] || continue
+            # the same files: the head of the pull request has the tree of the tagged commit (it was up to date when merged)
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$head" --jq .commit.tree.sha 2>/dev/null || true)" = "$tree" ] || continue
+            ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=pull_request&head_sha=$head&status=success&per_page=1" --jq .total_count 2>/dev/null || echo 0)
+            if [ "${ok:-0}" -gt 0 ]; then
+              verified=true
+              echo "::notice::verified by pull request #$pr on the same files (${head::7}): the checks are not run again"
+              echo "Verified by pull request #$pr on the same files: the checks were not run again for this tag." >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done
+          echo "verified=$verified" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
       - name: this file is the Corral model, unedited
         run: |
@@ -141,6 +171,7 @@ jobs:
   verify-main:
     name: main · verify (node ${{ matrix.node }})
     needs: integrity
+    if: ${{ needs.integrity.outputs.verified != 'true' }}
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 40
     permissions:
@@ -423,8 +454,8 @@ jobs:
         uses: ./ci/lib/dependency-review
   deliver-main:
     name: main · deliver (production)
-    needs: [security, verify-main, verify-github-packages]
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: [integrity, security, verify-main, verify-github-packages]
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/') && needs.integrity.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     runs-on: ${{ fromJSON(vars.CORRAL_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 30
     environment: production
