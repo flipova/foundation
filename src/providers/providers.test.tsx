@@ -1,6 +1,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { useResolvedTheme } from './provider';
 import { designTheme } from '../theme/design-theme';
 import {
   avatarRecipe,
@@ -17,6 +18,7 @@ import {
   cardRecipe,
   inputRecipe,
   resolveTheme,
+  themeIdFor,
   switchRecipe,
   textRecipe,
   type ResolvedTheme,
@@ -347,3 +349,11 @@ describe.each(adapters.map((a) => [a.name, a] as const))('smoke render: %s', (_n
 });
 
 export type { ResolvedTheme };
+
+it('uses the resolved bundled light theme outside a provider', () => {
+  const { result, rerender } = renderHook(() => useResolvedTheme());
+  const theme = result.current;
+  expect(theme).toEqual({ ...resolveTheme(themeIdFor(undefined, 'light')), platform: 'web' });
+  rerender();
+  expect(result.current).toBe(theme);
+});
