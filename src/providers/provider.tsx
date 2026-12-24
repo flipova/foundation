@@ -111,7 +111,20 @@ let fallbackTheme: ResolvedTheme | undefined;
 export function useResolvedTheme(): ResolvedTheme {
   const ctx = useContext(FlipovaContext);
   if (ctx) return ctx.theme;
-  return (fallbackTheme ??= { ...resolveTheme(themeIdFor(undefined, 'light')), platform: Platform.OS });
+  if (!fallbackTheme) {
+    // The bundled registry is checked in tests. Keep custom registry validation out of standalone components.
+    const id = themeIdFor(undefined, 'light');
+    const { mode, variant, colors } = defaultRegistry.themes[id];
+    fallbackTheme = {
+      id,
+      mode,
+      variant,
+      colors: colors as ResolvedTheme['colors'],
+      scale: defaultRegistry.scale,
+      platform: Platform.OS,
+    };
+  }
+  return fallbackTheme;
 }
 
 const noop: ComponentErrorHandler = (name, provider, error) =>
