@@ -28,7 +28,7 @@ const problems = [];
 const rows = [];
 for (const [label, names, entry, budget] of BUDGETS) {
   const out = buildSync({
-    stdin: { contents: `export { ${names} } from '${path.join(web, entry)}'`, resolveDir: web },
+    stdin: { contents: `export { ${names} } from './${entry}'`, resolveDir: web },
     bundle: true,
     minify: true,
     format: 'esm',

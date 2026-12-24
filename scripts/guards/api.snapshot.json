@@ -1,5 +1,6 @@
 {
   ".": [
+    "A11yNativeProps (type)",
     "Accordion",
     "AccordionItem (type)",
     "AccordionProps (type)",
@@ -131,6 +132,7 @@
     "Tabs",
     "TabsProps (type)",
     "Text",
+    "TextInputNativeProps (type)",
     "TextProps (type)",
     "TextSize (type)",
     "Textarea",
@@ -158,6 +160,7 @@
     "useResponsive"
   ],
   "./ui": [
+    "A11yNativeProps (type)",
     "Accordion",
     "AccordionItem (type)",
     "AccordionProps (type)",
@@ -289,6 +292,7 @@
     "Tabs",
     "TabsProps (type)",
     "Text",
+    "TextInputNativeProps (type)",
     "TextProps (type)",
     "TextSize (type)",
     "Textarea",
@@ -316,6 +320,7 @@
     "useResponsive"
   ],
   "./contract": [
+    "A11yNativeProps (type)",
     "AccordionItem (type)",
     "AccordionProps (type)",
     "AccordionRecipe (type)",
@@ -426,6 +431,7 @@
     "TableRecipe (type)",
     "TabsProps (type)",
     "TabsRecipe (type)",
+    "TextInputNativeProps (type)",
     "TextProps (type)",
     "TextSize (type)",
     "TextareaProps (type)",
@@ -930,6 +936,7 @@
     "textClasses"
   ],
   "./web": [
+    "A11yNativeProps (type)",
     "Accordion",
     "AccordionItem (type)",
     "AccordionProps (type)",
@@ -1061,6 +1068,7 @@
     "Tabs",
     "TabsProps (type)",
     "Text",
+    "TextInputNativeProps (type)",
     "TextProps (type)",
     "TextSize (type)",
     "Textarea",
@@ -1088,6 +1096,7 @@
     "useResponsive"
   ],
   "./web/ui": [
+    "A11yNativeProps (type)",
     "Accordion",
     "AccordionItem (type)",
     "AccordionProps (type)",
@@ -1219,6 +1228,7 @@
     "Tabs",
     "TabsProps (type)",
     "Text",
+    "TextInputNativeProps (type)",
     "TextProps (type)",
     "TextSize (type)",
     "Textarea",
@@ -1246,6 +1256,7 @@
     "useResponsive"
   ],
   "./web/contract": [
+    "A11yNativeProps (type)",
     "AccordionItem (type)",
     "AccordionProps (type)",
     "AccordionRecipe (type)",
@@ -1356,6 +1367,7 @@
     "TableRecipe (type)",
     "TabsProps (type)",
     "TabsRecipe (type)",
+    "TextInputNativeProps (type)",
     "TextProps (type)",
     "TextSize (type)",
     "TextareaProps (type)",
