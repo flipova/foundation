@@ -313,7 +313,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.3.0",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.6.1",
     "esbuild": "^0.28.2",
     "eslint": "^9.0.0",
