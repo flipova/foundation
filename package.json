@@ -323,7 +323,7 @@
     "expo-glass-effect": "^57.0.4",
     "happy-dom": "21.0.4",
     "js-yaml": "^5.2.1",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.3.0",
     "knip": "^5.0.0",
     "nativewind": "^4.2.7",
     "postcss": "^8.5.28",
