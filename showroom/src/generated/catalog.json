@@ -397,11 +397,51 @@
       "doc": "",
       "props": [
         {
+          "name": "accessibilityElementsHidden",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "accessibilityHint",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string",
           "required": false,
           "doc": "",
           "kind": "string"
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "polite",
+            "assertive"
+          ]
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "accessibilityState",
+          "type": "{ disabled?: boolean | undefined; selected?: boolean | undefined; checked?: boolean | \"mixed\" | undefined; busy?: boolean | undefined; expanded?: boolean | undefined; }",
+          "required": false,
+          "doc": "",
+          "kind": "other"
         },
         {
           "name": "children",
@@ -416,6 +456,26 @@
           "required": false,
           "doc": "",
           "kind": "boolean"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "an icon before the label (the colour of the label is the one to give it)",
+          "kind": "node"
+        },
+        {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "auto",
+            "yes",
+            "no",
+            "no-hide-descendants"
+          ]
         },
         {
           "name": "loading",
@@ -443,6 +503,13 @@
             "default",
             "icon"
           ]
+        },
+        {
+          "name": "style",
+          "type": "StyleProp<ViewStyle>",
+          "required": false,
+          "doc": "custom style of the outer box (its width or flex in a row), merged after the design",
+          "kind": "array"
         },
         {
           "name": "testID",
@@ -1362,11 +1429,85 @@
       "doc": "",
       "props": [
         {
+          "name": "accessibilityElementsHidden",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "accessibilityHint",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string",
           "required": false,
           "doc": "",
           "kind": "string"
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "polite",
+            "assertive"
+          ]
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "accessibilityState",
+          "type": "{ disabled?: boolean | undefined; selected?: boolean | undefined; checked?: boolean | \"mixed\" | undefined; busy?: boolean | undefined; expanded?: boolean | undefined; }",
+          "required": false,
+          "doc": "",
+          "kind": "other"
+        },
+        {
+          "name": "autoCapitalize",
+          "type": "\"none\" | \"sentences\" | \"words\" | \"characters\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "sentences",
+            "words",
+            "characters"
+          ]
+        },
+        {
+          "name": "autoComplete",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "autoCorrect",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
         },
         {
           "name": "defaultValue",
@@ -1383,6 +1524,36 @@
           "kind": "boolean"
         },
         {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "auto",
+            "yes",
+            "no",
+            "no-hide-descendants"
+          ]
+        },
+        {
+          "name": "inputMode",
+          "type": "\"none\" | \"search\" | \"numeric\" | \"url\" | \"text\" | \"decimal\" | \"tel\" | \"email\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "search",
+            "numeric",
+            "url",
+            "text",
+            "decimal",
+            "tel",
+            "email"
+          ]
+        },
+        {
           "name": "invalid",
           "type": "boolean",
           "required": false,
@@ -1390,8 +1561,62 @@
           "kind": "boolean"
         },
         {
+          "name": "keyboardType",
+          "type": "\"default\" | \"email-address\" | \"numeric\" | \"phone-pad\" | \"number-pad\" | \"decimal-pad\" | \"url\" | \"visible-password\" | \"web-search\" | \"numbers-and-punctuation\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "default",
+            "email-address",
+            "numeric",
+            "phone-pad",
+            "number-pad",
+            "decimal-pad",
+            "url",
+            "visible-password",
+            "web-search",
+            "numbers-and-punctuation"
+          ]
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "required": false,
+          "doc": "several lines (a Textarea is the usual choice)",
+          "kind": "boolean"
+        },
+        {
+          "name": "onBlur",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
           "name": "onChangeText",
           "type": "((text: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "onFocus",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "onSubmitEditing",
+          "type": "(() => void)",
           "required": false,
           "doc": "",
           "kind": "function"
@@ -1404,6 +1629,21 @@
           "kind": "string"
         },
         {
+          "name": "returnKeyType",
+          "type": "\"default\" | \"search\" | \"done\" | \"go\" | \"next\" | \"send\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "default",
+            "search",
+            "done",
+            "go",
+            "next",
+            "send"
+          ]
+        },
+        {
           "name": "secureTextEntry",
           "type": "boolean",
           "required": false,
@@ -1411,7 +1651,21 @@
           "kind": "boolean"
         },
         {
+          "name": "spellCheck",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
           "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "textContentType",
           "type": "string",
           "required": false,
           "doc": "",
@@ -1697,11 +1951,51 @@
       "doc": "",
       "props": [
         {
+          "name": "accessibilityElementsHidden",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "accessibilityHint",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string",
           "required": false,
           "doc": "",
           "kind": "string"
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "polite",
+            "assertive"
+          ]
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "accessibilityState",
+          "type": "{ disabled?: boolean | undefined; selected?: boolean | undefined; checked?: boolean | \"mixed\" | undefined; busy?: boolean | undefined; expanded?: boolean | undefined; }",
+          "required": false,
+          "doc": "",
+          "kind": "other"
         },
         {
           "name": "children",
@@ -1711,11 +2005,45 @@
           "kind": "node"
         },
         {
+          "name": "delayLongPress",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "doc": "",
           "kind": "boolean"
+        },
+        {
+          "name": "hitSlop",
+          "type": "number | { top?: number | undefined; bottom?: number | undefined; left?: number | undefined; right?: number | undefined; }",
+          "required": false,
+          "doc": "",
+          "kind": "other"
+        },
+        {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "auto",
+            "yes",
+            "no",
+            "no-hide-descendants"
+          ]
+        },
+        {
+          "name": "onLongPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
         },
         {
           "name": "onPress",
@@ -2193,14 +2521,14 @@
       "props": [
         {
           "name": "style",
-          "type": "\"light\" | \"dark\" | \"auto\"",
+          "type": "\"auto\" | \"light\" | \"dark\"",
           "required": false,
           "doc": "'auto' follows the theme mode (default)",
           "kind": "enum",
           "options": [
+            "auto",
             "light",
-            "dark",
-            "auto"
+            "dark"
           ]
         }
       ],
@@ -2347,6 +2675,46 @@
       "doc": "",
       "props": [
         {
+          "name": "accessibilityElementsHidden",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "accessibilityHint",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "polite",
+            "assertive"
+          ]
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "accessibilityState",
+          "type": "{ disabled?: boolean | undefined; selected?: boolean | undefined; checked?: boolean | \"mixed\" | undefined; busy?: boolean | undefined; expanded?: boolean | undefined; }",
+          "required": false,
+          "doc": "",
+          "kind": "other"
+        },
+        {
           "name": "bold",
           "type": "boolean",
           "required": false,
@@ -2361,7 +2729,48 @@
           "kind": "node"
         },
         {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "auto",
+            "yes",
+            "no",
+            "no-hide-descendants"
+          ]
+        },
+        {
           "name": "isTruncated",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "numberOfLines",
+          "type": "number",
+          "required": false,
+          "doc": "lines before the text is cut (isTruncated is one line)",
+          "kind": "number"
+        },
+        {
+          "name": "onLongPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "selectable",
           "type": "boolean",
           "required": false,
           "doc": "",
@@ -2426,11 +2835,85 @@
       "doc": "",
       "props": [
         {
+          "name": "accessibilityElementsHidden",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "accessibilityHint",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
           "name": "accessibilityLabel",
           "type": "string",
           "required": false,
           "doc": "",
           "kind": "string"
+        },
+        {
+          "name": "accessibilityLiveRegion",
+          "type": "\"none\" | \"polite\" | \"assertive\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "polite",
+            "assertive"
+          ]
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "accessibilityState",
+          "type": "{ disabled?: boolean | undefined; selected?: boolean | undefined; checked?: boolean | \"mixed\" | undefined; busy?: boolean | undefined; expanded?: boolean | undefined; }",
+          "required": false,
+          "doc": "",
+          "kind": "other"
+        },
+        {
+          "name": "autoCapitalize",
+          "type": "\"none\" | \"sentences\" | \"words\" | \"characters\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "sentences",
+            "words",
+            "characters"
+          ]
+        },
+        {
+          "name": "autoComplete",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "autoCorrect",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
         },
         {
           "name": "defaultValue",
@@ -2447,6 +2930,36 @@
           "kind": "boolean"
         },
         {
+          "name": "importantForAccessibility",
+          "type": "\"auto\" | \"yes\" | \"no\" | \"no-hide-descendants\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "auto",
+            "yes",
+            "no",
+            "no-hide-descendants"
+          ]
+        },
+        {
+          "name": "inputMode",
+          "type": "\"none\" | \"search\" | \"numeric\" | \"url\" | \"text\" | \"decimal\" | \"tel\" | \"email\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "search",
+            "numeric",
+            "url",
+            "text",
+            "decimal",
+            "tel",
+            "email"
+          ]
+        },
+        {
           "name": "invalid",
           "type": "boolean",
           "required": false,
@@ -2454,8 +2967,55 @@
           "kind": "boolean"
         },
         {
+          "name": "keyboardType",
+          "type": "\"default\" | \"email-address\" | \"numeric\" | \"phone-pad\" | \"number-pad\" | \"decimal-pad\" | \"url\" | \"visible-password\" | \"web-search\" | \"numbers-and-punctuation\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "default",
+            "email-address",
+            "numeric",
+            "phone-pad",
+            "number-pad",
+            "decimal-pad",
+            "url",
+            "visible-password",
+            "web-search",
+            "numbers-and-punctuation"
+          ]
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false,
+          "doc": "",
+          "kind": "number"
+        },
+        {
+          "name": "onBlur",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
           "name": "onChangeText",
           "type": "((text: string) => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "onFocus",
+          "type": "(() => void)",
+          "required": false,
+          "doc": "",
+          "kind": "function"
+        },
+        {
+          "name": "onSubmitEditing",
+          "type": "(() => void)",
           "required": false,
           "doc": "",
           "kind": "function"
@@ -2468,6 +3028,21 @@
           "kind": "string"
         },
         {
+          "name": "returnKeyType",
+          "type": "\"default\" | \"search\" | \"done\" | \"go\" | \"next\" | \"send\"",
+          "required": false,
+          "doc": "",
+          "kind": "enum",
+          "options": [
+            "default",
+            "search",
+            "done",
+            "go",
+            "next",
+            "send"
+          ]
+        },
+        {
           "name": "rows",
           "type": "number",
           "required": false,
@@ -2475,7 +3050,21 @@
           "kind": "number"
         },
         {
+          "name": "spellCheck",
+          "type": "boolean",
+          "required": false,
+          "doc": "",
+          "kind": "boolean"
+        },
+        {
           "name": "testID",
+          "type": "string",
+          "required": false,
+          "doc": "",
+          "kind": "string"
+        },
+        {
+          "name": "textContentType",
           "type": "string",
           "required": false,
           "doc": "",
