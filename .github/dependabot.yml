@@ -13,6 +13,13 @@ updates:
     commit-message:
       prefix: "build"
       include: "scope"
+    ignore:
+      # typescript-eslint refuses TypeScript 7 for now
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # version 4 changes the types of the animations: to migrate by hand
+      - dependency-name: "react-native-reanimated"
+        update-types: ["version-update:semver-major"]
     groups:
       # one version for the two: apart, the coverage reads 0% and the tests fail
       vitest:
