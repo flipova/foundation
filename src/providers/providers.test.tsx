@@ -114,7 +114,8 @@ describe('Reusables: classes resolve to the recipe values', () => {
       it('Card', () => {
         for (const size of ['default', 'sm'] as const) {
           const cls = cardClasses({ size });
-          expect(cls).toContain('shadow-sm');
+          // the brand is flat: a hairline, never a shadow under a card
+          expect(cls).not.toContain('shadow');
           expectSameStyle(resolveClasses(cls, t), cardRecipe({ size }, t), `card ${size}`);
         }
       });

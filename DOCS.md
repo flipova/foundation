@@ -222,6 +222,7 @@ eslint.config.mjs/    ESLint
 corral.product.json/  Corral: the product
 corral.release.json/  Corral: the release
 ENVIRONMENT.md/       Corral: the environment
+SETUP.md/             What is set by hand, once, outside this repository
 CHANGES.md/           The changelog
 COMPONENTS.md/        Generated: the components and their coverage per provider
 DOCS.md/              The maintainer documentation (it holds the map below)
