@@ -106,6 +106,7 @@ const MAP = [
       'corral.product.json': { why: 'Corral: the product' },
       'corral.release.json': { why: 'Corral: the release' },
       'ENVIRONMENT.md': { why: 'Corral: the environment' },
+      'SETUP.md': { why: 'What is set by hand, once, outside this repository' },
       'CHANGES.md': { why: 'The changelog' },
       'COMPONENTS.md': { why: 'Generated: the components and their coverage per provider' },
       'DOCS.md': { why: 'The maintainer documentation (it holds the map below)' },

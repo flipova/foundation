@@ -2,6 +2,8 @@
 
 # @flipova/foundation
 
+> Réglages à faire à la main, une fois par environnement : [SETUP.md](SETUP.md).
+
 [![npm version](https://img.shields.io/npm/v/@flipova/foundation.svg)](https://www.npmjs.com/package/@flipova/foundation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
