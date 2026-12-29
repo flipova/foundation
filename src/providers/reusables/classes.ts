@@ -66,7 +66,7 @@ export function inputClasses({ disabled, invalid }: InputProps) {
 }
 
 export const cardClasses = ({ size = 'default' }: CardProps) =>
-  join('flex-col bg-card border border-border rounded-xl shadow-sm', size === 'sm' ? 'p-3 gap-3' : 'p-4 gap-6');
+  join('flex-col bg-card border border-border rounded-xl', size === 'sm' ? 'p-3 gap-3' : 'p-4 gap-6');
 
 export function badgeClasses({ variant = 'default' }: BadgeProps) {
   const bg = {
