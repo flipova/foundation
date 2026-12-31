@@ -1,13 +1,13 @@
-# Site de documentation
+# Documentation site
 
-Site [Docusaurus](https://docusaurus.io) de foundation, publié sur GitHub Pages : https://flipova.github.io/foundation/
+[Docusaurus](https://docusaurus.io) site of foundation, published on GitHub Pages: https://flipova.github.io/foundation/
 
-Il est **généré** à partir des documents publics de `documentation/` :
+It is **generated** from the public documents of `documentation/`:
 
 ```bash
-corral docs docusaurus --repo foundation          # régénère docs/, sidebars.ts, la charte et les images
-corral docs docusaurus --repo foundation --check  # exit 1 si le site n'est plus à jour (pour la CI)
+corral docs docusaurus --repo foundation          # generates docs/, sidebars.ts, the guidelines and the pictures again
+corral docs docusaurus --repo foundation --check  # exit 1 if the site is no longer up to date (for the CI)
 ```
 
-Ne modifiez pas `docs/`, `sidebars.ts`, `src/css/brand.css` ni `static/` : ils sont réécrits. `docusaurus.config.ts`,
-`package.json`, `src/css/custom.css` et le workflow vous appartiennent. Aperçu local : `npm install && npm start`.
+Do not edit `docs/`, `sidebars.ts`, `src/css/brand.css` nor `static/`: they are written again. `docusaurus.config.ts`,
+`package.json`, `src/css/custom.css` and the workflow are yours. Local preview: `npm install && npm start`.
